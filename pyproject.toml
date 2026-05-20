@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "muography-thesis-orchestrator"
+version = "0.1.0"
+description = "NPZ-contract orchestrator for characterization and FUENTES muography pipelines."
+requires-python = ">=3.9"
+dependencies = [
+  "numpy",
+  "scipy",
+  "pyyaml",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[tool.setuptools.packages.find]
+include = ["orchestrator*"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

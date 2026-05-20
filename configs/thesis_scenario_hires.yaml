@@ -1,0 +1,46 @@
+# High-resolution C-1-bis profile for final-quality figures.
+# Expected runtime is substantially longer than the 40x40x30 production
+# profile because sparse ray traversal and artifact IO scale with voxel count.
+geometry:
+  detector_geometry: hodoscope_na64_telescope
+  variant_label: F_nominal
+  D_mm: 150.0
+  d_mm: 3.0
+  n_channels: 16
+  bar_length_mm: 75.0
+  pixel_pitch_mm: 2.0
+  analytical_pair_limit: 64
+
+voxel_grid:
+  origin: detector_top_center
+  voxel_size_m: 0.25
+  n_voxels: [100, 100, 50]
+  oversample_n: 1
+  use_batched: true
+
+scenario:
+  name: borehole_cavity
+  detector_geometry: hodoscope_na64_telescope
+  cavity_radius_m: 2.0
+  cavity_distance_m: 8.0
+  overburden_m: 15.0
+  rho_host_g_cm3: 2.7
+  theta_cut_deg: 12.0
+  max_tracks: 1000
+  grid: 10
+  nBars: 16
+
+exposure_s: 2592000
+
+tolerances_1sigma:
+  sigma_D_mm: 0.5
+  sigma_tilt_x_mrad: 5.0
+  sigma_tilt_y_mrad: 5.0
+  sigma_dx_mm: 0.5
+  sigma_dy_mm: 0.5
+
+inversion:
+  lambda_strategy: L_curve
+  lambda: auto
+  prior: homogeneous_host
+  prior_path:

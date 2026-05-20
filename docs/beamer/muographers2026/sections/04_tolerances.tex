@@ -1,0 +1,59 @@
+\section{Tolerances}
+
+\begin{frame}{First-order tolerance formalism}
+\Large
+\[
+  \sigma_\Omega^2 =
+  \sum_i \left(\frac{\partial \Omega}{\partial \xi_i}\sigma_{\xi_i}\right)^2
+\]
+
+\vspace{0.2cm}
+\normalsize
+Computed derivatives:
+\[
+\frac{\partial\Omega}{\partial D},\quad
+\frac{\partial\Omega}{\partial \alpha_x},\quad
+\frac{\partial\Omega}{\partial \alpha_y},\quad
+\frac{\partial\Omega}{\partial x},\quad
+\frac{\partial\Omega}{\partial y}.
+\]
+\end{frame}
+
+\begin{frame}{Derivative maps}
+\begin{columns}[T]
+\begin{column}{0.33\textwidth}
+\centering
+\includegraphics[width=\linewidth]{map_dOmega_dD.png}
+
+\small $\partial\Omega/\partial D$
+\end{column}
+\begin{column}{0.33\textwidth}
+\centering
+\includegraphics[width=\linewidth]{map_dOmega_dtilt_x.png}
+
+\small $\partial\Omega/\partial \alpha_x$
+\end{column}
+\begin{column}{0.33\textwidth}
+\centering
+\includegraphics[width=\linewidth]{map_dOmega_ddx.png}
+
+\small $\partial\Omega/\partial x$
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Tilt kernel bias check}
+\begin{columns}[T]
+\begin{column}{0.38\textwidth}
+\begin{itemize}
+  \item General kernel used for tilted planes.
+  \item Parallel-kernel bias tested over $\pm20$ mrad.
+  \item Corner-to-corner max bias: 0.63\%.
+\end{itemize}
+\end{column}
+\begin{column}{0.60\textwidth}
+\centering
+\includegraphics[width=\linewidth]{tilt_kernel_corner_to_corner.png}
+\end{column}
+\end{columns}
+\end{frame}

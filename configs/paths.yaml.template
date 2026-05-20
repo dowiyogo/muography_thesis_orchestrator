@@ -1,0 +1,6 @@
+# Absolute paths to the two validated upstream pipelines.
+characterization_path: /path/to/meiga_repo/characterization
+fuentes_path: /path/to/Inversion3D_Muography
+
+# Optional. Leave empty to use the orchestrator interpreter for FUENTES subprocesses.
+fuentes_venv:

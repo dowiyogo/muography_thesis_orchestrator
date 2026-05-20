@@ -1,0 +1,7 @@
+{
+  "seed": 20260520,
+  "coverage_1sigma": 0.7351111111111112,
+  "coverage_2sigma": 0.9728888888888889,
+  "anomaly_idx": 1125,
+  "anomaly_within_3sigma": true
+}

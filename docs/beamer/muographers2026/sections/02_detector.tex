@@ -1,0 +1,37 @@
+\section{Detector}
+
+\begin{frame}{NA64-mini hodoscope geometry}
+\begin{columns}[T]
+\begin{column}{0.46\textwidth}
+\begin{itemize}
+  \item Two scintillating-bar stations.
+  \item Interleaved X/Y readout: 16x16 pixels.
+  \item Bars: 75x3x1 mm.
+  \item Baseline separation: $D=150$ mm.
+\end{itemize}
+\end{column}
+\begin{column}{0.50\textwidth}
+\centering
+\includegraphics[width=\linewidth]{phaseC1_frame_convention.png}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Engineering tolerances propagated}
+\begin{table}
+\centering
+\begin{tabular}{lc}
+\toprule
+Source & One-sigma value \\
+\midrule
+Station separation & $\sigma_D=0.5$ mm \\
+Tilt about x & $\sigma_{\alpha_x}=5.0$ mrad \\
+Tilt about y & $\sigma_{\alpha_y}=5.0$ mrad \\
+Lateral x & $\sigma_{dx}=0.5$ mm \\
+Lateral y & $\sigma_{dy}=0.5$ mm \\
+\bottomrule
+\end{tabular}
+\end{table}
+\vspace{0.2cm}
+\footnotesize Source: \texttt{configs/thesis\_scenario.yaml}.
+\end{frame}

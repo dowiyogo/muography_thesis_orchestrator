@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "Muography Thesis Orchestrator"
+message: >
+  If you use this software, please cite it using the
+  metadata in this file.
+type: software
+authors:
+  - family-names: "Ríos Torres"
+    given-names: "René"
+    affiliation: "Universidad de La Serena"
+repository-code: >
+  https://github.com/dowiyogo/muography_thesis_orchestrator
+date-released: "2026-06-01"
+keywords:
+  - muography
+  - hodoscope
+  - NA64
+  - Bayesian inversion
+  - detector characterization
+license: MIT

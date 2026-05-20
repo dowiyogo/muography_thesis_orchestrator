@@ -1,0 +1,32 @@
+\section{Forward Model and Inversion}
+
+\begin{frame}{Sparse DDA forward operator}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{itemize}
+  \item Sparse matrix $F$ stores path lengths in cm.
+  \item Numba DDA build: 1.19 s.
+  \item Python reference: 164.88 s.
+  \item Speedup: $137.98\times$.
+\end{itemize}
+\end{column}
+\begin{column}{0.49\textwidth}
+\centering
+\includegraphics[width=\linewidth]{phaseC1_borehole_distance_curve.png}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{MAP inversion orchestrated with FUENTES}
+\Large
+\[
+\hat{\rho} =
+\arg\min_\rho
+(\gamma-F\rho)^T W_\gamma(\gamma-F\rho)
++ \lambda(\rho-\rho_0)^T R(\rho-\rho_0)
+\]
+
+\vspace{0.4cm}
+\normalsize
+The orchestrator passes NPZ artifacts between characterization and the MUYSC-based FUENTES pipeline; the codebases are not merged.
+\end{frame}

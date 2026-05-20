@@ -1,0 +1,41 @@
+\documentclass[10pt,aspectratio=169]{beamer}
+
+\IfFileExists{beamerthememetropolis.sty}{
+  \usetheme[numbering=fraction,progressbar=frametitle]{metropolis}
+}{
+  \usetheme{Madrid}
+  \usecolortheme{dove}
+}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{xcolor}
+
+\graphicspath{{figures/}}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{caption}{\raggedright\insertcaption\par}
+
+\title{Characterization of a Compact 16x16 Interleaved Scintillating Bar Detector}
+\subtitle{Muographers 2026, Detector Developments}
+\author{Rene Rios Torres \and F. Helo \and C. Soto \and J. Ulloa}
+\institute{Universidad de La Serena}
+\date{1--5 June 2026}
+
+\begin{document}
+
+\maketitle
+
+\include{sections/01_motivation}
+\include{sections/02_detector}
+\include{sections/03_characterization}
+\include{sections/04_tolerances}
+\include{sections/05_forward_inversion}
+\include{sections/06_central_result}
+\include{sections/07_limitations}
+\include{sections/08_conclusions}
+
+\end{document}

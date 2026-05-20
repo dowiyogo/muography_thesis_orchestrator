@@ -1,0 +1,18 @@
+# Snapshot of upstream pipeline state at Muographers 2026.
+# To reproduce this orchestrator's results, check out the
+# upstream repositories at the recorded SHAs.
+muographers_2026:
+  date: "2026-06-01"
+  characterization:
+    repo_hint: meiga
+    local_path_hint: /path/to/meiga_repo
+    branch: master
+    sha: "bd06c5d7c95c82a2f5fab23d167e63a7b019118b"
+    tag: muographers-2026
+  fuentes:
+    repo_hint: Inversion3D_Muography
+    upstream: https://github.com/Juan-Caimanque/Inversion3D_Muography
+    local_path_hint: /path/to/Inversion3D_Muography
+    branch: feature/hodoscope-na64-geometry
+    sha: "a23590a3a76b36537c9ec8d5874e7e7cafea0f38"
+    tag: muographers-2026

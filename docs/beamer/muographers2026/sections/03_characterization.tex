@@ -1,0 +1,53 @@
+\section{Characterization}
+
+\begin{frame}{Transmission acceptance scan}
+\begin{columns}[T]
+\begin{column}{0.42\textwidth}
+\begin{itemize}
+  \item Phase A estimates geometric transmission.
+  \item Acceptance changes with station separation.
+  \item Full per-pair heatmap is listed as missing.
+\end{itemize}
+\end{column}
+\begin{column}{0.56\textwidth}
+\centering
+\includegraphics[width=\linewidth]{mean_T_vs_D.png}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Solid angle scan}
+\begin{columns}[T]
+\begin{column}{0.42\textwidth}
+\begin{itemize}
+  \item Pixel-pair $\Omega$ is the geometric kernel.
+  \item Units are steradian.
+  \item Phase A compares analytical and MC estimates.
+\end{itemize}
+\end{column}
+\begin{column}{0.56\textwidth}
+\centering
+\includegraphics[width=\linewidth]{mean_Omega_vs_D.png}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{General-orientation kernel validation}
+\Large
+At zero tilt, the Gauss--Legendre general kernel matches the parallel-rectangle limit.
+
+\vspace{0.5cm}
+\begin{table}
+\centering
+\begin{tabular}{lc}
+\toprule
+Pair & Relative difference \\
+\midrule
+Center & $2.33\times10^{-16}$ \\
+Edge & $2.33\times10^{-16}$ \\
+Corner-to-corner & $3.28\times10^{-16}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\footnotesize Source: \texttt{REPORT\_phaseB.md}.
+\end{frame}
