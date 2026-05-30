@@ -1,43 +1,54 @@
 \section{Central Result}
 
 \begin{frame}{Anomaly voxel variance budget}
-\begin{table}
+\textbf{Claim:} station separation is the tolerance that reaches the Poisson floor.
+
 \centering
-\begin{tabular}{lc}
-\toprule
-Component & Fraction of total variance \\
-\midrule
-Poisson & 56.86\% \\
-$\sigma_D$ & 42.63\% \\
-$\sigma_{\rm tilt}$ & 0.21\% \\
-$\sigma_{xy}$ & 0.30\% \\
-\bottomrule
-\end{tabular}
-\end{table}
-\vspace{0.2cm}
-\Large $\sigma_D$ is the dominant tolerance and is comparable to Poisson.
+\includegraphics[width=0.88\linewidth]{central_result_panel.png}
+
+\vspace{0.08cm}
+\textbf{Why:} $\Omega\propto D^{-2}$, so baseline error coherently shifts many rows.
+
+\textbf{Operational consequence:} reducing $\sigma_D$ below 0.5 mm buys real precision.
+\note{The headline is not that tolerance beats Poisson; it is that the leading tolerance is already comparable to Poisson at the anomaly. Once exposure increases, Poisson falls but this geometric floor does not. Anticipated question: should we improve tilt first? Answer: no, the variance table says baseline metrology is the first engineering target.}
 \end{frame}
 
 \begin{frame}{Spatial uncertainty structure}
-\centering
-\includegraphics[width=0.98\linewidth]{sigma_rho_decomposition_central_slice.png}
+\textbf{Claim:} Poisson dominates globally, but tolerances surface where signal exists.
 
-\vspace{0.12cm}
-\includegraphics[width=0.45\linewidth]{dominant_noise_source_central_slice.png}
+\begin{columns}[T]
+\begin{column}{0.66\textwidth}
+\centering
+\includegraphics[width=\linewidth]{sigma_rho_decomposition_central_slice.png}
+\end{column}
+\begin{column}{0.32\textwidth}
+\centering
+\includegraphics[width=\linewidth]{dominant_noise_source_central_slice.png}
+\end{column}
+\end{columns}
+
+\vspace{0.06cm}
+\begin{block}{Operational reading}
+\footnotesize Away from the anomaly: little signal, count noise dominates. At the anomaly: $\sigma_D=42.63\%$ of variance. Medium profile shown; the 15 min hi-res tolerance pass timed out.
+\end{block}
+\note{The dominant-source map is uniform because the field of view includes many voxels with weak signal. That does not contradict the anomaly budget: systematic geometry matters precisely where the target response is strong. Anticipated question: do tolerances dominate any voxel? Answer: not as the largest single component in this run, but they are a co-limiting floor at the anomaly.}
 \end{frame}
 
 \begin{frame}{Calibrated precision envelope}
 \begin{columns}[T]
 \begin{column}{0.52\textwidth}
+\textbf{Claim:} the posterior is slightly conservative.
 \begin{itemize}
-  \item Recovery: 73.5\% within $1\sigma$.
-  \item Recovery: 97.3\% within $2\sigma$.
-  \item Borehole 30 d effective 5$\sigma$ range: 19.5 m.
+  \item 73.5\% within $1\sigma$; Gaussian ideal: 68\%.
+  \item 97.3\% within $2\sigma$; Gaussian ideal: 95\%.
+  \item 2 m cavity, 2.7 g/cm$^3$ rock: 19.5 m at 5$\sigma$ in 30 d.
 \end{itemize}
+\textbf{Consequence:} calibrated close-range operating regime: borehole scales of order 5--50 m.
 \end{column}
 \begin{column}{0.46\textwidth}
 \centering
 \includegraphics[width=\linewidth]{phaseC1_operational_exposure_curves.png}
 \end{column}
 \end{columns}
+\note{The recovery rates are deliberately compared to Gaussian reference values. Conservative coverage is acceptable for field deployment because it overstates uncertainty rather than understating it. Anticipated question: where does 19.5 m come from? Answer: Phase C-1 borehole-cavity benchmark, 30-day exposure, 5-sigma aggregate significance.}
 \end{frame}

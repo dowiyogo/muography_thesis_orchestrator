@@ -3,11 +3,14 @@
 \begin{frame}{Why compact muography?}
 \begin{columns}[T]
 \begin{column}{0.52\textwidth}
+\textbf{Claim:} close targets move geometry into the error budget.
 \begin{itemize}
-  \item Small and medium mines need close-range density imaging.
-  \item Boreholes and galleries favor compact detectors.
-  \item Detector geometry now sets the precision envelope.
+  \item Mining targets include veins, cavities, stopes, and pillars.
+  \item Boreholes and galleries demand compact, deployable telescopes.
+  \item As aperture shrinks, tolerance errors approach Poisson noise.
 \end{itemize}
+\textbf{Consequence:} we must characterize the precision floor, not only the count rate.
+% TODO(traceability): requested ore-vein 0.5--2 m, cavity/stope 1--5 m, footprint <10 cm, and mass <50 kg numbers were not found in configs or REPORT files, so they are not shown.
 \end{column}
 \begin{column}{0.45\textwidth}
 \centering
@@ -24,13 +27,42 @@
 \end{tikzpicture}
 \end{column}
 \end{columns}
+\note{Large surface muography instruments are usually dominated by exposure, topography, or flux modeling. In a borehole-scale detector, the same mechanical tolerances that look small in the lab can shift the reconstructed ray geometry enough to matter. Anticipated question: why not just make the detector larger? Answer: the intended deployment environment is the constraint; the detector must fit close to the target.}
 \end{frame}
 
 \begin{frame}{Question for this detector}
-\Large
-Can a compact 16x16 interleaved bar telescope deliver calibrated density precision for close mining targets?
+\Large\textbf{Where does the precision floor live?}
 
 \vspace{0.7cm}
 \normalsize
-We characterize acceptance, tolerances, sparse forward modeling, and inversion uncertainty in one reproducible chain.
+For a hodoscope this compact: detector tolerances, counting statistics, or something else?
+
+\vspace{0.35cm}
+\textbf{Preview:} at 30-day exposure on a close target, $\sigma_D$ is already at the Poisson scale.
+\note{This question sets up the whole talk. The detector may have enough acceptance for the target, but that does not guarantee that the density estimate is limited by counting noise. Anticipated question: what is the observable? Answer: opacity $\gamma$, inferred from the angular count deficit and then inverted to density $\hat{\rho}$.}
+\end{frame}
+
+\begin{frame}{What we built}
+\centering
+\textbf{Claim:} every detector quantity is propagated to density uncertainty.
+
+\vspace{0.35cm}
+\begin{tikzpicture}[node distance=1.3cm, >=latex]
+  \tikzstyle{box}=[draw, rounded corners, align=center, minimum width=1.65cm, minimum height=0.75cm]
+  \node[box] (g) {Geometry};
+  \node[box, right of=g] (to) {$T,\Omega$};
+  \node[box, right of=to] (f) {$F$};
+  \node[box, right of=f] (ga) {$\gamma$};
+  \node[box, right of=ga] (map) {MAP};
+  \node[box, right of=map] (rho) {$\hat{\rho},\sigma_{\hat{\rho}}$};
+  \draw[->] (g) -- (to);
+  \draw[->] (to) -- (f);
+  \draw[->] (f) -- (ga);
+  \draw[->] (ga) -- (map);
+  \draw[->] (map) -- (rho);
+\end{tikzpicture}
+
+\vspace{0.35cm}
+\textbf{Consequence:} the final number is not only ``can we see it?'', but ``what sets the error bar?''
+\note{The point of the orchestrator is the controlled handoff: characterization computes $T$, $\Omega$, tolerance derivatives, and $F$; FUENTES supplies the forward and MAP machinery; the report combines them as NPZ artifacts. Anticipated question: are the two codebases merged? Answer: no, they remain independent and are called through explicit contracts.}
 \end{frame}

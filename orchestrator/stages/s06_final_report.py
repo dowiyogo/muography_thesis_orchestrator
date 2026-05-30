@@ -12,6 +12,7 @@ import numpy as np
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from mpl_toolkits.axes_grid1.inset_locator import inset_axes, mark_inset
 
 from orchestrator.contracts import (
     AcceptanceArtifact,
@@ -64,21 +65,23 @@ def _slice(arr: np.ndarray, shape: tuple[int, int, int], anomaly_idx: int) -> np
 def _save_sigma_panels(err: ErrorPropagationArtifact, shape: tuple[int, int, int], anomaly_idx: int, outdir: Path) -> Path:
     panels = [
         ("Poisson", err.sigma_rho_from_Poisson),
-        ("D", err.sigma_rho_from_D),
+        ("station separation D", err.sigma_rho_from_D),
         ("tilt", err.sigma_rho_from_tilt),
-        ("xy", err.sigma_rho_from_xy),
+        ("lateral xy", err.sigma_rho_from_xy),
         ("total", err.total),
     ]
-    fig, axes = plt.subplots(1, 5, figsize=(15, 3.2), constrained_layout=True)
-    vmax = max(float(np.nanmax(values)) for _name, values in panels) or 1.0
+    fig, axes = plt.subplots(1, 5, figsize=(16, 3.6), constrained_layout=True)
     for ax, (name, values) in zip(axes, panels):
-        im = ax.imshow(_slice(values, shape, anomaly_idx), origin="lower", cmap="viridis", vmin=0.0, vmax=vmax)
-        ax.set_title(f"sigma_rho_{name}")
-        ax.set_xticks([])
-        ax.set_yticks([])
-    fig.colorbar(im, ax=axes.ravel().tolist(), shrink=0.75, label="g/cm^3")
+        data = _slice(values, shape, anomaly_idx)
+        vmax = float(np.nanmax(data)) or 1.0
+        im = ax.imshow(data, origin="lower", cmap="viridis", vmin=0.0, vmax=vmax)
+        ax.set_title(name, fontsize=10)
+        ax.set_xlabel("voxel y index")
+        ax.set_ylabel("voxel z index")
+        fig.colorbar(im, ax=ax, shrink=0.78, label=r"$\sigma(\hat{\rho})$ [g/cm$^3$]")
+    fig.suptitle("Central slice density-uncertainty decomposition")
     path = outdir / "sigma_rho_decomposition_central_slice.png"
-    fig.savefig(path, dpi=160)
+    fig.savefig(path, dpi=220)
     plt.close(fig)
     return path
 
@@ -90,16 +93,30 @@ def _save_dominant_map(err: ErrorPropagationArtifact, shape: tuple[int, int, int
     numeric = np.zeros(data[ix].T.shape, dtype=int)
     for idx, label in enumerate(labels):
         numeric[data[ix].T == label] = idx
-    fig, ax = plt.subplots(figsize=(5, 4), constrained_layout=True)
+    fig, ax = plt.subplots(figsize=(6.2, 4.8), constrained_layout=True)
     cmap = plt.get_cmap("tab10", len(labels))
     im = ax.imshow(numeric, origin="lower", cmap=cmap, vmin=-0.5, vmax=len(labels) - 0.5)
-    ax.set_title("Dominant noise source")
-    ax.set_xticks([])
-    ax.set_yticks([])
+    ax.set_title("Dominant noise source, central slice")
+    ax.set_xlabel("voxel y index")
+    ax.set_ylabel("voxel z index")
+    iy, _iz = np.unravel_index(anomaly_idx, shape)[1:]
+    iz = np.unravel_index(anomaly_idx, shape)[2]
+    ax.scatter([iy], [iz], marker="x", s=70, color="black", linewidths=1.4, label="anomaly voxel")
+    ax.legend(loc="upper right", fontsize=8)
     cbar = fig.colorbar(im, ax=ax, ticks=range(len(labels)))
     cbar.ax.set_yticklabels(labels)
+    inset = inset_axes(ax, width="34%", height="34%", loc="lower left", borderpad=1.0)
+    inset.imshow(numeric, origin="lower", cmap=cmap, vmin=-0.5, vmax=len(labels) - 0.5)
+    inset.scatter([iy], [iz], marker="x", s=50, color="black", linewidths=1.2)
+    half_window = 3
+    inset.set_xlim(max(iy - half_window, -0.5), min(iy + half_window, numeric.shape[1] - 0.5))
+    inset.set_ylim(max(iz - half_window, -0.5), min(iz + half_window, numeric.shape[0] - 0.5))
+    inset.set_xticks([])
+    inset.set_yticks([])
+    inset.set_title("anomaly zoom", fontsize=8)
+    mark_inset(ax, inset, loc1=2, loc2=4, fc="none", ec="0.4", linewidth=0.8)
     path = outdir / "dominant_noise_source_central_slice.png"
-    fig.savefig(path, dpi=160)
+    fig.savefig(path, dpi=220)
     plt.close(fig)
     return path
 
@@ -153,6 +170,7 @@ def main() -> None:
     dominant, count = np.unique(err.dominant_source, return_counts=True)
     dominant_table = dict(zip(dominant.tolist(), count.tolist()))
     dominant_source = max(dominant_table, key=dominant_table.get) if dominant_table else "unknown"
+    non_poisson_count = int(sum(value for key, value in dominant_table.items() if key != "Poisson"))
     lines = [
         "# Consolidated Muography Thesis Report",
         "",
@@ -173,6 +191,12 @@ def main() -> None:
         "## Default Scenario Error Comment",
         "",
         f"In the default scenario, the dominant sigma_rho contribution is `{dominant_source}` for {dominant_table.get(dominant_source, 0)} voxels. Mean contributions are Poisson={np.mean(err.sigma_rho_from_Poisson):.4g}, D={np.mean(err.sigma_rho_from_D):.4g}, tilt={np.mean(err.sigma_rho_from_tilt):.4g}, xy={np.mean(err.sigma_rho_from_xy):.4g} g/cm^3; under the stage-05 linearization this means `{dominant_source}` sets the practical uncertainty floor.",
+        "",
+        (
+            f"The central-slice dominant-source map contains {non_poisson_count} voxels where a tolerance source is the largest single contribution."
+            if non_poisson_count
+            else "No voxel in this discretized field of view has a tolerance source as the largest single contribution; tolerances instead appear as a co-limiting floor at the anomaly voxel."
+        ),
         "",
         "## Sigma_Rho Decomposition",
         "",

@@ -3,40 +3,46 @@
 \begin{frame}{Transmission acceptance scan}
 \begin{columns}[T]
 \begin{column}{0.42\textwidth}
+\textbf{Claim:} compact acceptance follows aperture scaling.
 \begin{itemize}
-  \item Phase A estimates geometric transmission.
-  \item Acceptance changes with station separation.
-  \item Full per-pair heatmap is listed as missing.
+  \item Far field: $T\sim d^2/D^2$.
+  \item Near field deviates when $D$ is only a few pixel widths.
+  \item Per-pair $T$ weights which rows of $F$ matter most.
 \end{itemize}
+\textbf{Consequence:} shrinking the detector raises the value of precise geometry.
 \end{column}
 \begin{column}{0.56\textwidth}
 \centering
 \includegraphics[width=\linewidth]{mean_T_vs_D.png}
 \end{column}
 \end{columns}
+\note{This plot is a mean over pixel pairs, so it hides pair-to-pair angular structure. The missing heatmap is recorded in FIGURES\_MISSING.md; the physics point still follows from the scaling and the Phase-A scan. Anticipated question: why use mean $T$? Answer: it is a compact diagnostic of the $D$ scaling before moving to the full matrix.}
 \end{frame}
 
 \begin{frame}{Solid angle scan}
 \begin{columns}[T]
 \begin{column}{0.42\textwidth}
+\textbf{Claim:} $\Omega$ is the multiplicative exposure kernel.
 \begin{itemize}
-  \item Pixel-pair $\Omega$ is the geometric kernel.
-  \item Units are steradian.
-  \item Phase A compares analytical and MC estimates.
+  \item Far field: mean $\Omega\sim d^2/D^2$.
+  \item Phase A confirms the expected $1/D^2$ trend.
+  \item $N_0(\theta,\phi)$ is multiplied by $\Omega$.
 \end{itemize}
+\textbf{Consequence:} uncertainty in $\Omega$ contaminates opacity $\gamma$.
+% TODO(traceability): requested central-pair Omega at D=150 mm was not present in configs or REPORT files, so it is not shown.
 \end{column}
 \begin{column}{0.56\textwidth}
 \centering
 \includegraphics[width=\linewidth]{mean_Omega_vs_D.png}
 \end{column}
 \end{columns}
+\note{In muography, the no-absorber expectation is not just flux; it is flux times detector geometry. That is why $\Omega$ is not a decorative detector quantity but part of the statistical model. Anticipated question: where is the absolute central $\Omega$? Answer: not in the traceable report artifacts for $D=150$ mm, so it is intentionally omitted.}
 \end{frame}
 
 \begin{frame}{General-orientation kernel validation}
-\Large
-At zero tilt, the Gauss--Legendre general kernel matches the parallel-rectangle limit.
+\textbf{Question:} at zero tilt, does the general kernel become the parallel one?
 
-\vspace{0.5cm}
+\vspace{0.3cm}
 \begin{table}
 \centering
 \begin{tabular}{lc}
@@ -49,5 +55,8 @@ Corner-to-corner & $3.28\times10^{-16}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
+\textbf{Consequence:} machine-precision agreement anchors the tilt analysis.
+
 \footnotesize Source: \texttt{REPORT\_phaseB.md}.
+\note{The parallel-rectangle kernel is the trusted limiting case. If the general Gauss--Legendre kernel failed here, any finite-tilt derivative would be suspect. Anticipated question: why not keep only the parallel kernel? Answer: because mechanical tilt makes planes non-parallel, and the derivative budget needs the correct geometry.}
 \end{frame}

@@ -18,6 +18,8 @@ This report assembles detector characterization, tolerance propagation, forward 
 
 In the default scenario, the dominant sigma_rho contribution is `Poisson` for 1000 voxels. Mean contributions are Poisson=0.0264, D=0.02286, tilt=0.001615, xy=0.001925 g/cm^3; under the stage-05 linearization this means `Poisson` sets the practical uncertainty floor.
 
+No voxel in this discretized field of view has a tolerance source as the largest single contribution; tolerances instead appear as a co-limiting floor at the anomaly voxel.
+
 ## Sigma_Rho Decomposition
 
 ![Five-panel sigma_rho decomposition](sigma_rho_decomposition_central_slice.png)
@@ -37,6 +39,10 @@ At the anomaly voxel, the variance decomposition is:
 ## Recovery Coverage
 
 Mean coverage: 0.735 at 1 sigma; worst-case coverage: 0.973 at 2 sigma.
+
+## Figure Refresh Note
+
+The high-resolution profile `configs/thesis_scenario_hires.yaml` was attempted with a 15 min budget and was terminated during `s02_tolerance_budget` before producing a valid tolerance artifact. The refreshed sigma-rho figures in this snapshot therefore use the tractable thesis profile. The dominant-source map has zero non-Poisson-dominant voxels; tolerances are visible as a co-limiting anomaly-voxel contribution rather than as the largest single component anywhere in the field of view.
 
 ## Embedded Figures
 

@@ -1,10 +1,25 @@
 \section{Limitations}
 
 \begin{frame}{Known limitations}
+\textbf{Claim:} the current error bar is calibrated, not complete.
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}
+\textbf{Methodological}
 \begin{itemize}
-  \item Density-error bridge uses first-order linearization.
-  \item Tolerance values are engineering nominal.
-  \item Prior is homogeneous host rock.
-  \item Multiple scattering is not in the forward model.
+  \item First-order tolerance-to-density bridge.
+  \item Gaussian posterior approximation.
+  \item Engineering tolerances not yet measured.
 \end{itemize}
+\end{column}
+\begin{column}{0.49\textwidth}
+\textbf{Physical}
+\begin{itemize}
+  \item Homogeneous prior; site prior next.
+  \item No multiple scattering or straggling.
+  \item No aging, drift, or electronics noise.
+\end{itemize}
+\end{column}
+\end{columns}
+\textbf{Consequence:} next validation is metrology plus Geant4/site-prior checks.
+\note{The limitation list separates approximations in the statistical machinery from missing physics in the forward model. This makes it clear which issues are detector-metrology tasks and which are transport/modeling tasks. Anticipated question: does this invalidate the conclusion? Answer: no, but it defines the next uncertainty terms to add.}
 \end{frame}

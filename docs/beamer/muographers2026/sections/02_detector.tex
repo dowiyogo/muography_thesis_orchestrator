@@ -3,35 +3,44 @@
 \begin{frame}{NA64-mini hodoscope geometry}
 \begin{columns}[T]
 \begin{column}{0.46\textwidth}
+\textbf{Claim:} $D$ trades angular resolution against acceptance.
 \begin{itemize}
-  \item Two scintillating-bar stations.
-  \item Interleaved X/Y readout: 16x16 pixels.
-  \item Bars: 75x3x1 mm.
-  \item Baseline separation: $D=150$ mm.
+  \item Two stations, interleaved 16x16 pixel readout.
+  \item Active bars: 75 mm length, 3 mm width.
+  \item $D=150$ mm gives $d/D\simeq20$ mrad.
+  \item Larger $D$ improves angle but lowers $\Omega$.
 \end{itemize}
+\textbf{Consequence:} target distance chooses the useful geometry.
+% TODO(traceability): requested 1 mm bar thickness was not found in configs or REPORT files, so it is not shown.
 \end{column}
 \begin{column}{0.50\textwidth}
 \centering
-\includegraphics[width=\linewidth]{phaseC1_frame_convention.png}
+\resizebox{\linewidth}{!}{\input{detector_schematic.tex}}
+
+\footnotesize Frame convention and active-area schematic.
 \end{column}
 \end{columns}
+\note{The interleaved A/B geometry gives redundant coverage near bar boundaries and coincidence information for track-level disambiguation. The frame figure is included to define signs and axes for $F$, not as a CAD model. Anticipated question: why $D=150$ mm? Answer: it is the baseline thesis scenario and sits in the regime where $d/D$ is a few tens of mrad while acceptance remains usable.}
 \end{frame}
 
 \begin{frame}{Engineering tolerances propagated}
 \begin{table}
 \centering
-\begin{tabular}{lc}
+\begin{tabular}{llcl}
 \toprule
-Source & One-sigma value \\
+Source & Symbol & Value & Origin \\
 \midrule
-Station separation & $\sigma_D=0.5$ mm \\
-Tilt about x & $\sigma_{\alpha_x}=5.0$ mrad \\
-Tilt about y & $\sigma_{\alpha_y}=5.0$ mrad \\
-Lateral x & $\sigma_{dx}=0.5$ mm \\
-Lateral y & $\sigma_{dy}=0.5$ mm \\
+Station separation & $\sigma_D$ & 0.5 mm & assembly/survey \\
+Tilt about x & $\sigma_{\alpha_x}$ & 5.0 mrad & frame flatness \\
+Tilt about y & $\sigma_{\alpha_y}$ & 5.0 mrad & frame flatness \\
+Lateral x & $\sigma_{dx}$ & 0.5 mm & optical alignment \\
+Lateral y & $\sigma_{dy}$ & 0.5 mm & optical alignment \\
 \bottomrule
 \end{tabular}
 \end{table}
 \vspace{0.2cm}
-\footnotesize Source: \texttt{configs/thesis\_scenario.yaml}.
+\textbf{Consequence:} Section 4 propagates these through $\Omega$, $F$, and $\hat{\rho}$.
+
+\footnotesize Values: \texttt{configs/thesis\_scenario.yaml}. Origins: engineering interpretation.
+\note{These are not fitted detector constants; they are engineering one-sigma inputs. That is why the limitation slide returns to experimental metrology. Anticipated question: are tolerances correlated? Answer: the current budget assumes independent assembly/survey/alignment contributions; correlated surveys would enter through a covariance matrix.}
 \end{frame}

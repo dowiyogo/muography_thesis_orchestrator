@@ -13,21 +13,30 @@
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{tikz}
+\usepackage{siunitx}
 \usepackage{xcolor}
 
 \graphicspath{{figures/}}
+\ifdefined\shownotes
+  \setbeameroption{show notes on second screen=right}
+\else
+  \setbeameroption{hide notes}
+\fi
 \setbeamertemplate{navigation symbols}{}
 \setbeamertemplate{caption}{\raggedright\insertcaption\par}
 
 \title{Characterization of a Compact 16x16 Interleaved Scintillating Bar Detector}
-\subtitle{Muographers 2026, Detector Developments}
+\subtitle{Geometric tolerances as a precision floor for compact close-range muography\\\small Muographers 2026, Detector Developments}
 \author{Rene Rios Torres \and F. Helo \and C. Soto \and J. Ulloa}
 \institute{Universidad de La Serena}
 \date{1--5 June 2026}
 
 \begin{document}
 
-\maketitle
+\begin{frame}
+\titlepage
+\note{The central message is not only that this compact detector works, but that geometry has become part of the uncertainty model. Anticipated question: is this a detector talk or an inversion talk? Short answer: it is a detector-characterization talk whose endpoint is the density precision that field muographers need.}
+\end{frame}
 
 \include{sections/01_motivation}
 \include{sections/02_detector}
