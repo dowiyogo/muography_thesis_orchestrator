@@ -1,0 +1,121 @@
+\documentclass[10pt,aspectratio=169]{beamer}
+
+\IfFileExists{beamerthememetropolis.sty}{
+  \usetheme[numbering=fraction,progressbar=frametitle]{metropolis}
+}{
+  \usetheme{Madrid}
+  \usecolortheme{dove}
+}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usepackage{siunitx}
+\usepackage{xcolor}
+
+% Provenance labels for every figure/claim in the deck.
+\newcommand{\tagexp}{\textcolor{blue!75!black}{\footnotesize\textsf{[EXPERIMENTAL]}}}
+\newcommand{\tagsim}{\textcolor{teal}{\footnotesize\textsf{[SIMULATION]}}}
+\newcommand{\tagdesign}{\textcolor{violet!80!black}{\footnotesize\textsf{[DESIGN]}}}
+\newcommand{\tagongoing}{\textcolor{orange!90!black}{\footnotesize\textsf{[ONGOING]}}}
+\newcommand{\tagfuture}{\textcolor{orange!90!black}{\footnotesize\textsf{[FUTURE WORK]}}}
+\newcommand{\tagillus}{\textcolor{orange!85!black}{\footnotesize\textsf{[ILLUSTRATIVE]}}}
+
+\graphicspath{{figures/}{cosmic_figures/}}
+\ifdefined\shownotes
+  \setbeameroption{show notes on second screen=right}
+\else
+  \setbeameroption{hide notes}
+\fi
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{caption}{\raggedright\insertcaption\par}
+
+% ULS color palette (extracted from logo)
+\definecolor{ulsgreen}{RGB}{71,112,76}
+\definecolor{ulsblue}{RGB}{0,44,131}
+\definecolor{ulsred}{RGB}{208,12,39}
+
+\title[Compact 16x16 scintillating-bar detector]{Characterization of a Compact 16x16 Interleaved Scintillating Bar Detector}
+\subtitle{Experimental heritage and a compact detector path toward close-range muography\\\small Muographers 2026, Detector Developments}
+\author[R. Rios Torres et al.]{René Ríos Torres \and Pablo Ulloa \and Orlando Soto \and Juan Carlos Helo \and Rocío Carrera}
+\institute[ULS]{Departamento de Física, Facultad de Ciencias\\Universidad de La Serena, Chile}
+\date{1 de junio de 2026}
+
+\begin{document}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+% Fondo con colores ULS
+\fill[color=white] (current page.south west) rectangle (current page.north east);
+\fill[color=ulsblue,opacity=0.05] (current page.south west) rectangle (current page.north east);
+% Línea decorativa superior en verde ULS
+\draw[line width=4pt,color=ulsgreen] (current page.north west) -- (current page.north east);
+\end{tikzpicture}
+
+\vspace{2cm}
+
+\centering
+{\Large \textcolor{ulsblue}{\textbf{Characterization of a Compact 16×16\\Interleaved Scintillating Bar Detector}}}
+
+\vspace{1.5cm}
+
+{\normalsize \textcolor{ulsblue}{Experimental heritage and a compact detector path\\toward close-range muography}}
+
+\vspace{2.5cm}
+
+{\small
+\textbf{René Ríos Torres} \quad \textbf{Pablo Ulloa} \quad \textbf{Orlando Soto}\\[0.2cm]
+\textbf{Juan Carlos Helo} \quad \textbf{Rocío Carrera}
+}
+
+\vspace{1cm}
+
+{\small
+Departamento de Física, Facultad de Ciencias\\
+Universidad de La Serena, Chile
+}
+
+\vspace{1.5cm}
+
+% Logo ULS
+\includegraphics[height=1cm]{cosmic_figures/uls_logo.png}
+
+\vspace{1.5cm}
+
+{\small Muographers 2026 — Detector Developments\\1 de junio de 2026}
+
+\note{The central message is that NA64 beam data provide a strong experimental baseline for a compact detector lineage, while geometry studies and reconstruction prototypes define the next muography-characterization steps. Cosmic muons have been confirmed in both hodoscopes with time synchronization. We report non-uniform efficiency in hod2019 (4/16 strips) and a corrective path using Vikuiti reflector. Anticipated question: is this a detector talk or an inversion talk? Short answer: it is a detector-characterization talk with an honest analysis roadmap, now including validated cosmic data.}
+\end{frame}
+
+\include{sections/01_motivation}
+\include{sections/03_sipm_fom}
+\include{sections/02_detector}
+\include{sections/03_characterization}
+\include{sections/04_tolerances}
+\include{sections/05_forward_inversion}
+\include{sections/06_central_result}
+\include{sections/07_limitations}
+\include{sections/08_conclusions}
+
+% === COSMIC CHARACTERIZATION SECTION (NEW) ===
+\begin{frame}
+\centering
+\Large\textbf{\textcolor{ulsblue}{Cosmic-Muon Characterization}}
+\end{frame}
+
+\include{sections/09_cosmic_characterization}
+
+% === BACKUP SECTION ===
+\begin{frame}
+\centering
+\Huge\textbf{\textcolor{ulsblue}{Backup}}
+\end{frame}
+
+\InputIfFileExists{sections/fom_backup_generated.tex}{}{}
+\InputIfFileExists{sections/fuentes_backup_generated.tex}{}{}
+
+\end{document}

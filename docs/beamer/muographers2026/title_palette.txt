@@ -1,0 +1,62 @@
+================================================================================
+ULS COLOR PALETTE — Title Page Identity
+================================================================================
+
+SOURCE
+------
+Colors extracted from official ULS logo (Nuevo logo de la Universidad de La Serena)
+Downloaded from: https://upload.wikimedia.org/wikipedia/commons/c/ce/Nuevo_logo_de_la_ULS.png
+
+EXTRACTION METHOD
+-----------------
+Python PIL + numpy color analysis (see acceptance_viz_complete.py reference).
+Filtered out white (RGB > 240) and black (RGB < 15) pixels.
+Top 5 dominant colors identified; top 3 selected for palette.
+
+PRIMARY PALETTE
+---------------
+
+1. ULS Green (ulsgreen)
+   RGB: (71, 112, 76)
+   Hex: #47704c
+   Usage: decorative line above title, emphasis elements
+   LaTeX: \definecolor{ulsgreen}{RGB}{71,112,76}
+
+2. ULS Blue (ulsblue)
+   RGB: (0, 44, 131)
+   Hex: #002c83
+   Usage: main title text, section dividers, logo accent
+   LaTeX: \definecolor{ulsblue}{RGB}{0,44,131}
+
+3. ULS Red (ulsred)
+   RGB: (208, 12, 39)
+   Hex: #d00c27
+   Usage: accent for secondary elements (currently unused in main deck)
+   LaTeX: \definecolor{ulsred}{RGB}{208,12,39}
+
+APPLICATION IN BEAMER
+---------------------
+
+Title Page (sections/main.tex):
+  - Title text: \textcolor{ulsblue}{...}
+  - Decorative line: \draw[color=ulsgreen] (beamer coordinates)
+  - Background tint: fill with ulsblue, opacity=0.05
+  - Logo placement: cosmic_figures/uls_logo.png at bottom center
+
+Section Dividers:
+  - "Cosmic-Muon Characterization": \textcolor{ulsblue}{...}
+  - "Backup": \textcolor{ulsblue}{...}
+
+Rest of Deck:
+  - Theme colors unchanged (metropolis/Madrid defaults)
+  - ULS palette limited to title page and dividers (as specified)
+  - Consistency with prior slides maintained
+
+NOTES
+-----
+- Colors chosen from logo to ensure institutional consistency
+- RGB values used for maximum beamer compatibility
+- Palette reflects primary branding: green (nature/earth sciences),
+  blue (institution/academia), red (accent/energy)
+
+================================================================================

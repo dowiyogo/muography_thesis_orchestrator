@@ -1,0 +1,127 @@
+{
+  "experimental_event_level_input_available": false,
+  "mapping_xlsx": "/mnt/d/hodo/Disposicion Correcta Hodoscopios.xlsx",
+  "meiga_serialized_simulation_events_available": true,
+  "reported_hod2019_v8_efficiency": 0.021,
+  "alternative_efficiencies": [
+    {
+      "metric": "epsilon_trigger",
+      "formula": "hod2019 hit / total triggers",
+      "numerator": null,
+      "denominator": null,
+      "value": null,
+      "maturity": "EXPERIMENTAL_UNAVAILABLE",
+      "note": "Requires event-level Hod2019 input column `trigger_total`."
+    },
+    {
+      "metric": "epsilon_given_hod2018",
+      "formula": "hod2019 hit / valid Hod2018 events",
+      "numerator": null,
+      "denominator": null,
+      "value": null,
+      "maturity": "EXPERIMENTAL_UNAVAILABLE",
+      "note": "Requires event-level Hod2019 input column `hod2018_valid`."
+    },
+    {
+      "metric": "epsilon_given_track",
+      "formula": "hod2019 hit / reconstructed tracks",
+      "numerator": null,
+      "denominator": null,
+      "value": null,
+      "maturity": "EXPERIMENTAL_UNAVAILABLE",
+      "note": "Requires event-level Hod2019 input column `track_reconstructed`."
+    },
+    {
+      "metric": "epsilon_given_geometric_crossing",
+      "formula": "hod2019 hit / tracks crossing Hod2019 active area",
+      "numerator": null,
+      "denominator": null,
+      "value": null,
+      "maturity": "EXPERIMENTAL_UNAVAILABLE",
+      "note": "Requires event-level Hod2019 input column `geometric_crossing_hod2019`."
+    },
+    {
+      "metric": "epsilon_charge_threshold",
+      "formula": "Hod2019 signal with Q > threshold / Hod2019 signals",
+      "numerator": null,
+      "denominator": null,
+      "value": null,
+      "maturity": "EXPERIMENTAL_UNAVAILABLE",
+      "note": "Requires event-level Hod2019 input column `hod2019_signal`."
+    },
+    {
+      "metric": "epsilon_channel_expected",
+      "formula": "observed expected channel / tracks pointing to a known expected channel",
+      "numerator": null,
+      "denominator": null,
+      "value": null,
+      "maturity": "EXPERIMENTAL_UNAVAILABLE",
+      "note": "Requires event-level Hod2019 input column `expected_channel`."
+    }
+  ],
+  "simulation_only_efficiencies": [
+    {
+      "metric": "simulation_lower_x_hit",
+      "formula": "Meiga events with LOWER_X active-bar hit / generated events",
+      "numerator": 771,
+      "denominator": 1000,
+      "value": 0.771,
+      "maturity": "SIMULATION_ONLY",
+      "note": "Meiga NA64-mini active-bar threshold is 0.1 MeV; this is not an experimental Hod2019 efficiency."
+    },
+    {
+      "metric": "simulation_lower_y_hit",
+      "formula": "Meiga events with LOWER_Y active-bar hit / generated events",
+      "numerator": 785,
+      "denominator": 1000,
+      "value": 0.785,
+      "maturity": "SIMULATION_ONLY",
+      "note": "Meiga NA64-mini active-bar threshold is 0.1 MeV; this is not an experimental Hod2019 efficiency."
+    },
+    {
+      "metric": "simulation_upper_x_hit",
+      "formula": "Meiga events with UPPER_X active-bar hit / generated events",
+      "numerator": 770,
+      "denominator": 1000,
+      "value": 0.77,
+      "maturity": "SIMULATION_ONLY",
+      "note": "Meiga NA64-mini active-bar threshold is 0.1 MeV; this is not an experimental Hod2019 efficiency."
+    },
+    {
+      "metric": "simulation_upper_y_hit",
+      "formula": "Meiga events with UPPER_Y active-bar hit / generated events",
+      "numerator": 785,
+      "denominator": 1000,
+      "value": 0.785,
+      "maturity": "SIMULATION_ONLY",
+      "note": "Meiga NA64-mini active-bar threshold is 0.1 MeV; this is not an experimental Hod2019 efficiency."
+    },
+    {
+      "metric": "simulation_lower_xy_coincidence",
+      "formula": "Meiga LOWER_XY coincidence / generated events",
+      "numerator": 569,
+      "denominator": 1000,
+      "value": 0.569,
+      "maturity": "SIMULATION_ONLY",
+      "note": "Meiga NA64-mini active-bar threshold is 0.1 MeV; this is not an experimental Hod2019 efficiency."
+    },
+    {
+      "metric": "simulation_upper_xy_coincidence",
+      "formula": "Meiga UPPER_XY coincidence / generated events",
+      "numerator": 568,
+      "denominator": 1000,
+      "value": 0.568,
+      "maturity": "SIMULATION_ONLY",
+      "note": "Meiga NA64-mini active-bar threshold is 0.1 MeV; this is not an experimental Hod2019 efficiency."
+    },
+    {
+      "metric": "simulation_four_plane_coincidence",
+      "formula": "Meiga four-plane coincidence / generated events",
+      "numerator": 567,
+      "denominator": 1000,
+      "value": 0.567,
+      "maturity": "SIMULATION_ONLY",
+      "note": "Meiga NA64-mini active-bar threshold is 0.1 MeV; this is not an experimental Hod2019 efficiency."
+    }
+  ]
+}

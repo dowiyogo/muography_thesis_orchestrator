@@ -1,13 +1,100 @@
-\section{Conclusions}
+\section{Compactness and Conclusions}
 
 \begin{frame}{Take-home messages}
-\textbf{Claim:} compact-detector tolerances are now a density-precision term.
+\textbf{\tagexp\ Experimental achievements}
 \begin{itemize}
-  \item At 30 d, $\sigma_D=0.5$ mm gives 43\% of anomaly-voxel variance.
-  \item Calibrated 5$\sigma$ range: 19.5 m for 2 m cavities in 2.7 g/cm$^3$ rock.
-  \item Next: measure $\sigma_D$, $\sigma_{\rm tilt}$, $\sigma_{xy}$ and add a site prior.
+  \item NA64 beam-test lineage for a compact MPPC-scintillator hodoscope.
+  \item Beam-test system efficiency: 99.28\% for run 3661.
+  \item 16 X + 16 Y active channels; relative response means of 62/67 ADC.
+  \item 2D beam-impact map with an explicit beam-width caveat.
 \end{itemize}
-\vspace{0.2cm}
-\footnotesize Thanks to Helo, Soto, Ulloa, and Universidad de La Serena.
-\note{The operational answer is that the compact hodoscope is viable for close-range targets, but the mechanical baseline must be treated as part of the precision budget. Anticipated question: what is the single design recommendation? Answer: invest first in station-separation metrology and stability.}
+
+\textbf{\tagsim\ Simulation and analysis achievements}
+\begin{itemize}
+  \item Geometry/acceptance scan (1/$D^2$ scaling) simulated; tomographic inversion is future work.
+\end{itemize}
+
+\textbf{\tagfuture\ Next measurements and work in progress:}
+SiPM bench, cosmic-muon efficiency, spatial/timing resolution, metrology.
+
+\vspace{0.08cm}
+\footnotesize Thanks to P. Ulloa, O. Soto, J. C. Helo, R. Carrera, and Universidad de La Serena.
+\note{%
+\textbf{Idea central.}
+El mensaje central de la charla tiene tres partes:
+(1) base experimental NA64 real y trazable,
+(2) pipeline de an\'{a}lisis que corre de extremo a extremo,
+(3) roadmap claro de lo que sigue.
+\par\medskip
+\textbf{Qu\'{e} decir.}
+``La base experimental es real: 99.28\% de eficiencia de sistema en NA64.
+El pipeline de an\'{a}lisis corre de extremo a extremo.
+Lo que sigue es la caracterizaci\'{o}n completa del detector f\'{i}sico
+y la validaci\'{o}n de la reconstrucci\'{o}n.
+Esta es una charla de caracterizaci\'{o}n del detector con un roadmap de an\'{a}lisis honesto.''
+\par\medskip
+\textbf{No afirmar.}
+No decir que la inversi\'{o}n est\'{a} validada.
+No decir que hay incertidumbre de densidad cerrada.
+No decir que la eficiencia de haz aplica a muones c\'{o}smicos.
+\par\medskip
+\textbf{En simple.}
+``Tecnolog\'{i}a probada en el CERN, pipeline que funciona,
+y un plan claro para lo que sigue.''
+}
+\end{frame}
+
+\appendix
+
+% === BACKUP SECTION DIVIDER ===
+\begin{frame}
+\centering
+\Huge\textbf{\textcolor{ulsblue}{Backup}}
+\end{frame}
+
+\begin{frame}{Backup: SiPM bench characterization plan \tagfuture}
+\textbf{Dedicated SiPM bench measurements are ongoing/planned:}
+\begin{itemize}
+  \item Breakdown voltage $V_\text{br}$ and gain versus over-voltage.
+  \item Dark count rate (DCR).
+  \item Optical crosstalk.
+  \item Photon-detection efficiency (PDE) at the WLS-sensitive wavelength.
+\end{itemize}
+
+\begin{block}{}
+\footnotesize These component-level quantities are distinct from the closed HOD2 beam-test system-efficiency result. Numerical bench results are intentionally omitted until the DAQ export is available.
+\end{block}
+\note{%
+\textbf{Idea central.}
+Esta diapositiva de respaldo nombra las mediciones de SiPM que est\'{a}n planificadas.
+Son mediciones a nivel de componente -- distintas del resultado de eficiencia
+de sistema cerrado del beam-test HOD2.
+\par\medskip
+\textbf{Qu\'{e} decir.}
+``El SiPM (detector de fotones) necesita caracterizaci\'{o}n propia:
+voltaje de ruptura, ganancia, tasa de cuentas oscuras, crosstalk \'{o}ptico.
+Esas mediciones son independientes del resultado de eficiencia del beam-test.
+Los valores num\'{e}ricos se presentar\'{a}n cuando est\'{e}n disponibles.''
+\par\medskip
+\textbf{No afirmar.}
+No mezclar la eficiencia del sistema (99.28\%) con las propiedades del SiPM individual.
+Son cosas distintas.
+\par\medskip
+\textbf{En simple.}
+``Los SiPMs necesitan su propia calibraci\'{o}n, separada de la eficiencia del sistema.''
+}
+\end{frame}
+
+\begin{frame}[allowframebreaks]{Backup: parameters and provenance}
+\footnotesize
+\begin{tabular}{ll}
+\toprule
+Parameter & Value \\
+\midrule
+$D$ & 150 mm \\
+Bar width $d$ & 3 mm \\
+Bar length & 75 mm (corrected; abstract had typo) \\
+$n_\text{channels}$ & 16 \\
+\bottomrule
+\end{tabular}
 \end{frame}

@@ -8,6 +8,10 @@ This repository orchestrates two already validated muography pipelines, `charact
 configs/*.yaml
    |
    v
+s00 import optional Meiga FoM -> manifest, audit, Markdown/Beamer inputs
+   |
+   +--> optional FUENTES diagnostics import -> manifest, audit, Markdown/Beamer inputs
+
 s01 detector chars  -> AcceptanceArtifact
    |                         |
    v                         v
@@ -49,7 +53,68 @@ make thesis
 make thesis CONFIG=configs/smoke_scenario.yaml
 ```
 
-Useful smaller targets are `make s01`, `make s03`, `make test`, and `make lint`. All intermediate handoffs are `.npz` files under `data/intermediate/`, and each stage validates its inputs and outputs.
+Useful smaller targets are `make s01`, `make s03`, `make fuentes`, `make test`, and `make lint`. All intermediate handoffs are `.npz` files under `data/intermediate/`, and each stage validates its inputs and outputs.
+
+## Hod2019 Response Calibration
+
+The optional Hod2019 study adds a configurable phenomenological detector-response layer without changing geometry:
+
+```bash
+make hod2019-response
+```
+
+It models deposited-energy proxy -> scintillation photons -> effective optical transport/coupling/PDE -> MPPC photoelectrons -> integrated ADC charge plus pedestal -> threshold decision. The sweep compares simulated MPV, pedestal width, SNR, and emergent efficiency against the recent v7/v8 Hod2019X constraints. It does not impose the measured `2.1%` efficiency.
+
+See `docs/hod2019_experimental_constraints.md`. Outputs are written under `outputs/hod2019_response_calibration/`.
+
+The follow-up efficiency-definition audit intentionally keeps the reported low efficiency separate from the electronic response model:
+
+```bash
+make hod2019-efficiency-audit
+```
+
+It reads the literal Hod2019 channel map from the operator XLSX, records which alternative experimental denominators cannot be evaluated without event-level TTrees, and exports simulation-only Meiga active-bar factors separately. See `docs/hod2019_efficiency_definition_audit.md`. Optional event input can be supplied with `HOD2019_EVENTS_CSV=/path/to/hod2019_events.csv`.
+
+## Optional Meiga Figures Of Merit
+
+The Meiga aggregator complements the existing Phase A/B/C and FUENTES products; it does not replace them. Run it before the orchestrator when refreshed figures of merit are available:
+
+```bash
+cd /path/to/meiga
+make figures-of-merit
+
+cd /home/reriosto/muography_thesis_orchestrator
+make fom
+make thesis
+```
+
+`make fom` discovers `data/results/figures_of_merit/` from the Meiga checkout configured in `configs/paths.yaml`, copies available CSV/JSON/Markdown and PNG/PDF artifacts into `data/results/figures_of_merit/`, and writes `FOM_ARTIFACTS_MANIFEST.json` plus `FOM_AUDIT.md`. It also generates optional Muographers backup slides when prioritized PNG figures exist. Missing FoM artifacts emit warnings and do not fail the thesis pipeline.
+
+## Optional FUENTES Diagnostics
+
+The FUENTES import layer mirrors the FoM workflow, but it reads the conservative inversion diagnostics already generated in `Inversion3D_Muography`:
+
+```bash
+cd /home/reriosto/Inversion3D_Muography
+python fuentes_diagnostics/run_inversion_diagnostics.py
+
+cd /home/reriosto/muography_thesis_orchestrator
+FUENTES_REPO=/home/reriosto/Inversion3D_Muography make fuentes
+make thesis
+```
+
+`make fuentes` discovers `DATA/results/fuentes_diagnostics/` from `FUENTES_REPO`, from `configs/paths.yaml`, or from `--fuentes-root`, copies the curated CSV/JSON/Markdown manifests and the PNG/PDF figures into `data/results/fuentes_diagnostics/`, writes `FUENTES_IMPORT_MANIFEST.json` plus `FUENTES_AUDIT.md`, and emits optional Beamer backup slides when figures exist. Missing FUENTES artifacts emit warnings and do not fail the thesis pipeline.
+
+The final `REPORT.md` adds a conservative `## FUENTES inversion diagnostics` section that summarizes the imported metrics without converting missing or future-work quantities into closed results.
+
+To override the Meiga checkout without editing `configs/paths.yaml`, set `MEIGA_REPO=/path/to/meiga` or run:
+
+```bash
+python -m orchestrator.stages.s00_import_fom \
+  --meiga-root /path/to/meiga \
+  --output-dir data/results/figures_of_merit \
+  --beamer-dir docs/beamer/muographers2026
+```
 
 ## Validation Layers
 
@@ -61,7 +126,7 @@ Useful smaller targets are `make s01`, `make s03`, `make test`, and `make lint`.
 
 ## Upstream Safety
 
-The orchestrator never writes into `/home/reriosto/Inversion3D_Muography`. The only upstream characterization change made for thesis readiness is the public API promotion of `forward.trajectories.fast_pair_kinematics`, with `_fast_pair_kinematics` retained as a deprecation alias. Configuration is passed through imports for characterization and environment variables plus subprocess arguments for FUENTES.
+The orchestrator never writes into `/home/reriosto/Inversion3D_Muography`. The only upstream characterization change made for thesis readiness is the public API promotion of `forward.trajectories.fast_pair_kinematics`, with `_fast_pair_kinematics` retained as a deprecation alias. Configuration is passed through imports for characterization and environment variables plus subprocess arguments for FUENTES. Use `FUENTES_REPO` or `configs/paths.yaml` to point at the upstream `Inversion3D_Muography` checkout.
 
 ## First-time setup
 

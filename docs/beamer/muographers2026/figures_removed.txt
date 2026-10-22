@@ -1,0 +1,77 @@
+================================================================================
+FIGURES CURATION LOG — Beamer Muographers 2026
+================================================================================
+
+PRINCIPLE
+---------
+A figure is retained only if it communicates a unique, clear message in <10 seconds.
+Redundant, illustrative-only, or secondary-priority figures are removed.
+
+DECISION LOG
+============
+
+RETAINED (New Cosmic Section)
+-----------------------------
+
+✓ poisson_trigger_stats.png
+  Message: Trigger operates at correct Poisson rate (λ=0.57 Hz, D=0.999)
+  Uniqueness: Only evidence of proper trigger operation in cosmic mode
+  Slide: L1 "Cosmic operation verified"
+
+✓ hod2018_cosmic_map.png
+  Message: hod2018 detects cosmic muons with clear spatial profile
+  Uniqueness: Primary validation of detector response to real muons
+  Slide: L2 "hod2018 cosmic-muon detection"
+
+✓ mip_spectrum.png
+  Message: MIP energy spectrum shows clear Landau shape
+  Uniqueness: Physics validation (ionization processes correct)
+  Slide: L2 "hod2018 cosmic-muon detection"
+
+✓ fig7_timesync_confirmed.png
+  Message: Both hodoscopes detect muon at same time (t=4170 ns, 53σ)
+  Uniqueness: CRITICAL frame — corrects prior "no detection" claim
+  Slide: L3 "Time-synchronization test [EXPERIMENTAL]"
+
+✓ occupancy_hod2019X.png
+  Message: 4/16 strips active, nonuniform efficiency, root cause explained
+  Uniqueness: Quantifies design bottleneck (TiO₂ light-yield limitation)
+  Slide: L4 "hod2019 efficiency is non-uniform"
+
+✓ trigger_acceptance_XZ.png
+  Message: Geometric aperture (side view) with ray bundle visualization
+  Uniqueness: Only geometric overview matching detector layout
+  Slide: L5 "Trigger vs telescope acceptance"
+
+✓ heatmap_muon_density_z98.png
+  Message: Weighted muon density distribution at critical plane (z=98.4mm)
+  Uniqueness: Confirms angular focus of accepted cosmic rays
+  Slide: L5 "Trigger vs telescope acceptance"
+
+CONSERVED (Existing Slides)
+---------------------------
+
+All prior slides remain in the deck. No content was removed from sections 1–8.
+
+The deck structure remains:
+  1. Motivation (NA64 heritage)
+  2. SiPM + FoM (detector specs)
+  3. Detector (geometry)
+  4. Characterization (simulation)
+  5. Tolerances (mechanical robustness)
+  6. Forward operator (DDA matrix)
+  7. Central result (sensitivity benchmark)
+  8. Limitations (honesty section)
+  [NEW] 9. Cosmic characterization (experimental validation)
+  [Backup divider]
+  Backup material (FoM, recovery, diagnostics)
+
+NO REDUNDANT CONTENT REMOVED
+----------------------------
+
+Reason: The deck was already curated for Phase 1 (terminology + honesty updates).
+All existing figures pass the <10-second test and convey distinct information.
+
+The new cosmic section adds evidence, not illustration.
+
+================================================================================

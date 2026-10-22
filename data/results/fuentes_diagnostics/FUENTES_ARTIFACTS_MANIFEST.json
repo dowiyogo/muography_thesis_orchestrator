@@ -1,0 +1,241 @@
+{
+  "generated_at": "2026-05-31T05:13:29Z",
+  "command": "python fuentes_diagnostics/run_inversion_diagnostics.py",
+  "git_commit": "a23590a",
+  "git_describe": "muographers-2026-dirty",
+  "run_folder": "/home/reriosto/Inversion3D_Muography/DATA/run_01_gauss_10x10x10_vxls",
+  "output_root": "/home/reriosto/Inversion3D_Muography/DATA/results/fuentes_diagnostics",
+  "artifacts": [
+    {
+      "kind": "output",
+      "input_path": null,
+      "output_path": "/home/reriosto/Inversion3D_Muography/DATA/results/fuentes_diagnostics/fuentes_summary.csv",
+      "size_bytes": 7781,
+      "sha256": "70701ef44d13aadbe443e79d57390b1e2502229a607fd5da19a8611d75d92e93",
+      "generated_at": "2026-05-31T05:13:29Z",
+      "command": "python fuentes_diagnostics/run_inversion_diagnostics.py",
+      "git_commit": "a23590a",
+      "git_describe": "muographers-2026-dirty"
+    },
+    {
+      "kind": "output",
+      "input_path": null,
+      "output_path": "/home/reriosto/Inversion3D_Muography/DATA/results/fuentes_diagnostics/fuentes_summary.json",
+      "size_bytes": 18578,
+      "sha256": "7e249912ac30d7bc0112768fd7be6e487562f5c0a2020f4f5d075d55d9fb470f",
+      "generated_at": "2026-05-31T05:13:29Z",
+      "command": "python fuentes_diagnostics/run_inversion_diagnostics.py",
+      "git_commit": "a23590a",
+      "git_describe": "muographers-2026-dirty"
+    },
+    {
+      "kind": "output",
+      "input_path": null,
+      "output_path": "/home/reriosto/Inversion3D_Muography/DATA/results/fuentes_diagnostics/fuentes_report.md",
+      "size_bytes": 7480,
+      "sha256": "a70a96e3bb1892d665459cbc4ca00a240bafb930d8b76149aab2fa3733cb52b5",
+      "generated_at": "2026-05-31T05:13:29Z",
+      "command": "python fuentes_diagnostics/run_inversion_diagnostics.py",
+      "git_commit": "a23590a",
+      "git_describe": "muographers-2026-dirty"
+    },
+    {
+      "kind": "output",
+      "input_path": null,
+      "output_path": "/home/reriosto/Inversion3D_Muography/DATA/results/fuentes_diagnostics/figures/rho_true_vs_reco_scatter.png",
+      "size_bytes": 44537,
+      "sha256": "08b8a1f07e542129773d4fec8ad6d633ab962f45dd8e166c03f516400e9d35bc",
+      "generated_at": "2026-05-31T05:13:29Z",
+      "command": "python fuentes_diagnostics/run_inversion_diagnostics.py",
+      "git_commit": "a23590a",
+      "git_describe": "muographers-2026-dirty"
+    },
+    {
+      "kind": "output",
+      "input_path": null,
+      "output_path": "/home/reriosto/Inversion3D_Muography/DATA/results/fuentes_diagnostics/figures/rho_true_vs_reco_scatter.pdf",
+      "size_bytes": 12928,
+      "sha256": "21ebd79f39799d7c1410102855ec536b7c891cebefe9064201d0f58a095d12dc",
+      "generated_at": "2026-05-31T05:13:29Z",
+      "command": "python fuentes_diagnostics/run_inversion_diagnostics.py",
+      "git_commit": "a23590a",
+      "git_describe": "muographers-2026-dirty"
+    },
+    {
+      "kind": "output",
+      "input_path": null,
+      "output_path": "/home/reriosto/Inversion3D_Muography/DATA/results/fuentes_diagnostics/figures/rho_true_reco_maps.png",
+      "size_bytes": 31916,
+      "sha256": "239daa3f5b08b7782273954a287ee9cb6d41823927470aec38dce5e2b0d56f89",
+      "generated_at": "2026-05-31T05:13:29Z",
+      "command": "python fuentes_diagnostics/run_inversion_diagnostics.py",
+      "git_commit": "a23590a",
+      "git_describe": "muographers-2026-dirty"
+    },
+    {
+      "kind": "output",
+      "input_path": null,
+      "output_path": "/home/reriosto/Inversion3D_Muography/DATA/results/fuentes_diagnostics/figures/rho_true_reco_maps.pdf",
+      "size_bytes": 17789,
+      "sha256": "50b960d72c9d8938acb9788b4ac552bd2f3b7e85b7831553418c692e955a04f2",
+      "generated_at": "2026-05-31T05:13:29Z",
+      "command": "python fuentes_diagnostics/run_inversion_diagnostics.py",
+      "git_commit": "a23590a",
+      "git_describe": "muographers-2026-dirty"
+    },
+    {
+      "kind": "output",
+      "input_path": null,
+      "output_path": "/home/reriosto/Inversion3D_Muography/DATA/results/fuentes_diagnostics/figures/rho_residual_map.png",
+      "size_bytes": 36312,
+      "sha256": "983a863610cc6ed3364238a927867b587f7364c0b546d5f56169b6015414e5fd",
+      "generated_at": "2026-05-31T05:13:29Z",
+      "command": "python fuentes_diagnostics/run_inversion_diagnostics.py",
+      "git_commit": "a23590a",
+      "git_describe": "muographers-2026-dirty"
+    },
+    {
+      "kind": "output",
+      "input_path": null,
+      "output_path": "/home/reriosto/Inversion3D_Muography/DATA/results/fuentes_diagnostics/figures/rho_residual_map.pdf",
+      "size_bytes": 15428,
+      "sha256": "ab12f90e01e392974e7d49785c6b1eb6bb3f4d7c466e7ccca5ae5c2e7c2be0ac",
+      "generated_at": "2026-05-31T05:13:29Z",
+      "command": "python fuentes_diagnostics/run_inversion_diagnostics.py",
+      "git_commit": "a23590a",
+      "git_describe": "muographers-2026-dirty"
+    },
+    {
+      "kind": "output",
+      "input_path": null,
+      "output_path": "/home/reriosto/Inversion3D_Muography/DATA/results/fuentes_diagnostics/figures/voxel_coverage_histogram.png",
+      "size_bytes": 44802,
+      "sha256": "1add95b957eba0824cc37f1431cb8943e34931fbeda30f03e03e185f5be92214",
+      "generated_at": "2026-05-31T05:13:29Z",
+      "command": "python fuentes_diagnostics/run_inversion_diagnostics.py",
+      "git_commit": "a23590a",
+      "git_describe": "muographers-2026-dirty"
+    },
+    {
+      "kind": "output",
+      "input_path": null,
+      "output_path": "/home/reriosto/Inversion3D_Muography/DATA/results/fuentes_diagnostics/figures/voxel_coverage_histogram.pdf",
+      "size_bytes": 13747,
+      "sha256": "699085659b21898908c9afa78c3e38ba82e3c9d7491e30b6a78393199feb548f",
+      "generated_at": "2026-05-31T05:13:29Z",
+      "command": "python fuentes_diagnostics/run_inversion_diagnostics.py",
+      "git_commit": "a23590a",
+      "git_describe": "muographers-2026-dirty"
+    },
+    {
+      "kind": "output",
+      "input_path": null,
+      "output_path": "/home/reriosto/Inversion3D_Muography/DATA/results/fuentes_diagnostics/figures/voxel_coverage_map.png",
+      "size_bytes": 35905,
+      "sha256": "077e5fae586ba98a151bd6370dad10716902d41ed74cd666ffbfe5b852e12aed",
+      "generated_at": "2026-05-31T05:13:29Z",
+      "command": "python fuentes_diagnostics/run_inversion_diagnostics.py",
+      "git_commit": "a23590a",
+      "git_describe": "muographers-2026-dirty"
+    },
+    {
+      "kind": "output",
+      "input_path": null,
+      "output_path": "/home/reriosto/Inversion3D_Muography/DATA/results/fuentes_diagnostics/figures/voxel_coverage_map.pdf",
+      "size_bytes": 13564,
+      "sha256": "aca0f68da8052254e68a17314dc94c697c818994e0b01c71a5d9ca754b77cb0e",
+      "generated_at": "2026-05-31T05:13:29Z",
+      "command": "python fuentes_diagnostics/run_inversion_diagnostics.py",
+      "git_commit": "a23590a",
+      "git_describe": "muographers-2026-dirty"
+    },
+    {
+      "kind": "output",
+      "input_path": null,
+      "output_path": "/home/reriosto/Inversion3D_Muography/DATA/results/fuentes_diagnostics/figures/gamma_residuals.png",
+      "size_bytes": 74619,
+      "sha256": "4d3abf24279978b273b14313e7ccaae8cb2af3addd273405a8e5e1897a9019a5",
+      "generated_at": "2026-05-31T05:13:29Z",
+      "command": "python fuentes_diagnostics/run_inversion_diagnostics.py",
+      "git_commit": "a23590a",
+      "git_describe": "muographers-2026-dirty"
+    },
+    {
+      "kind": "output",
+      "input_path": null,
+      "output_path": "/home/reriosto/Inversion3D_Muography/DATA/results/fuentes_diagnostics/figures/gamma_residuals.pdf",
+      "size_bytes": 20714,
+      "sha256": "d293a5d0692257b07a133be6743a828f0378346947becce2540f980e081d1777",
+      "generated_at": "2026-05-31T05:13:29Z",
+      "command": "python fuentes_diagnostics/run_inversion_diagnostics.py",
+      "git_commit": "a23590a",
+      "git_describe": "muographers-2026-dirty"
+    },
+    {
+      "kind": "input",
+      "input_path": "/home/reriosto/Inversion3D_Muography/DATA/run_01_gauss_10x10x10_vxls/fase_1_outputs/volumen_voxelizado_con_anomalia.npz",
+      "output_path": null,
+      "size_bytes": 3438,
+      "sha256": "e83ab0cbf6e514ce83ecb31e20dc71f0a5cd54aaa4c9f5b5478784892e451cbf",
+      "generated_at": "2026-05-31T05:13:29Z",
+      "command": "python fuentes_diagnostics/run_inversion_diagnostics.py",
+      "git_commit": "a23590a",
+      "git_describe": "muographers-2026-dirty"
+    },
+    {
+      "kind": "input",
+      "input_path": "/home/reriosto/Inversion3D_Muography/DATA/run_01_gauss_10x10x10_vxls/fase_2_outputs/fase_2.2_outputs/matriz_F.npz",
+      "output_path": null,
+      "size_bytes": 25168,
+      "sha256": "002af63ced5e40b910c3b1986df6efd8c52bc2cd614f3ac909f8f4e24108690f",
+      "generated_at": "2026-05-31T05:13:29Z",
+      "command": "python fuentes_diagnostics/run_inversion_diagnostics.py",
+      "git_commit": "a23590a",
+      "git_describe": "muographers-2026-dirty"
+    },
+    {
+      "kind": "input",
+      "input_path": "/home/reriosto/Inversion3D_Muography/DATA/run_01_gauss_10x10x10_vxls/fase_2_outputs/fase_2.2_outputs/datos_para_inversion.npz",
+      "output_path": null,
+      "size_bytes": 8082,
+      "sha256": "db6a65ce523de339f958dc4a15bf68b337a063574a820f2299e20a258c9c0a0e",
+      "generated_at": "2026-05-31T05:13:29Z",
+      "command": "python fuentes_diagnostics/run_inversion_diagnostics.py",
+      "git_commit": "a23590a",
+      "git_describe": "muographers-2026-dirty"
+    },
+    {
+      "kind": "input",
+      "input_path": "/home/reriosto/Inversion3D_Muography/DATA/run_01_gauss_10x10x10_vxls/fase_2_outputs/fase_2.2_outputs/densidad_reconstruida.npz",
+      "output_path": null,
+      "size_bytes": 1340,
+      "sha256": "094048b5ee338905412b40126fd618ee65a717d20fd91479af3bfad0e4d35e7c",
+      "generated_at": "2026-05-31T05:13:29Z",
+      "command": "python fuentes_diagnostics/run_inversion_diagnostics.py",
+      "git_commit": "a23590a",
+      "git_describe": "muographers-2026-dirty"
+    },
+    {
+      "kind": "input",
+      "input_path": "/home/reriosto/Inversion3D_Muography/DATA/run_01_gauss_10x10x10_vxls/fase_2_outputs/fase_2.2_outputs/gamma_medido_y_esperado.npz",
+      "output_path": null,
+      "size_bytes": 3054,
+      "sha256": "776e3cf253ed4d758458a6ba1f0d18f9fe164687ac5cb384c16594e0ed9bd8cf",
+      "generated_at": "2026-05-31T05:13:29Z",
+      "command": "python fuentes_diagnostics/run_inversion_diagnostics.py",
+      "git_commit": "a23590a",
+      "git_describe": "muographers-2026-dirty"
+    },
+    {
+      "kind": "input",
+      "input_path": "/home/reriosto/Inversion3D_Muography/DATA/run_01_gauss_10x10x10_vxls/fase_2_outputs/fase_2.2_outputs/W_gamma.npz",
+      "output_path": null,
+      "size_bytes": 7470,
+      "sha256": "a78ec8d0ddfdae476b20246f02a8b0cc98aea57adde89499c03dc5d6fe5a08a4",
+      "generated_at": "2026-05-31T05:13:29Z",
+      "command": "python fuentes_diagnostics/run_inversion_diagnostics.py",
+      "git_commit": "a23590a",
+      "git_describe": "muographers-2026-dirty"
+    }
+  ]
+}

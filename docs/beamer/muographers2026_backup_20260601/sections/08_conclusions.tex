@@ -1,0 +1,233 @@
+\section{Compactness and Conclusions}
+
+\begin{frame}{Compactness as a design direction \tagdesign}
+\begin{columns}[T]
+\begin{column}{0.54\textwidth}
+\textbf{Design direction:} an $\approx33\times33$ mm$^2$ active area supports compact deployment studies.
+\begin{itemize}
+  \item Compact active area for constrained environments.
+  \item Two-station design: single housing with WLS fibers + SiPM.
+  \item $D=150$ mm baseline; adjustable for range--resolution trade.
+  \item NA64-heritage design adapted for geophysical targets.
+\end{itemize}
+\textbf{Operational scope} \tagsim
+\begin{itemize}
+  \item 5$\sigma$ range at 30 d: 19.5 m (2 m cavity, 2.7 g/cm$^3$).
+  \item Target class: veins, stopes, drainage cavities.
+  \item The benchmark motivates close-range detector development.
+\end{itemize}
+\end{column}
+\begin{column}{0.44\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.78]
+  \fill[gray!18] (-2.8,-1.3) rectangle (2.8,2.0);
+  \fill[white] (1.4,0.35) circle (0.48);
+  \draw[thick] (1.4,0.35) circle (0.48);
+  \draw[very thick,blue!60!black] (-2.5,-1.3) rectangle (-1.9,2.0);
+  \fill[blue!20] (-2.5,-1.3) rectangle (-1.9,2.0);
+  \node[anchor=north,font=\scriptsize] at (-2.2,-1.35) {$\approx\!33$ mm};
+  \draw[<->,thin] (-2.5,-1.5) -- (-1.9,-1.5);
+  \foreach \y in {-0.7,-0.15,0.4,0.95,1.5}
+    \draw[->,gray,thick] (-1.9,\y) -- (1.0,0.35);
+  \node at (1.4,-0.3) {target};
+\end{tikzpicture}
+
+\footnotesize Borehole deployment schematic (illustrative).
+\end{column}
+\end{columns}
+\note{%
+\textbf{Idea central.}
+El argumento de dise\~{n}o es que el \'{a}rea activa de $\approx$33$\times$33 mm$^2$
+soporta estudios de despliegue en entornos compactos.
+El benchmark de 19.5 m a 5$\sigma$ es una motivaci\'{o}n de dise\~{n}o,
+no un resultado experimental.
+\par\medskip
+\textbf{Qu\'{e} decir.}
+``La compacidad del detector lo hace apto para sondajes y galer\'{i}as mineras.
+La simulaci\'{o}n dice que puede ver cavidades a 19.5 m en 30 d\'{i}as.
+Ese resultado motiva el trabajo de caracterizaci\'{o}n detallada que presentamos.''
+\par\medskip
+\textbf{No afirmar.}
+No decir que el prototipo ya est\'{a} validado para sondaje.
+No decir que el benchmark de 19.5 m es una medici\'{o}n.
+\par\medskip
+\textbf{En simple.}
+``Peque\~{n}o, manejable, y seg\'{u}n simulaci\'{o}n capaz de detectar cavidades cercanas.
+Ese es el punto de partida del trabajo.''
+}
+\end{frame}
+
+\begin{frame}{Take-home messages}
+\textbf{\tagexp\ Experimental achievements}
+\begin{itemize}
+  \item NA64 beam-test lineage for a compact MPPC-scintillator hodoscope.
+  \item Beam-test system efficiency: 99.28\% for run 3661.
+  \item 16 X + 16 Y active channels; relative response means of 62/67 ADC.
+  \item 2D beam-impact map with an explicit beam-width caveat.
+\end{itemize}
+
+\textbf{\tagsim\ Simulation and analysis achievements}
+\begin{itemize}
+  \item Geometry scans, derivative maps, sparse $F$, and 3D inversion smoke-test output exist.
+  \item Phase-C1 benchmark: 19.5 m at 5$\sigma$ for the stated 30-day cavity scenario.
+\end{itemize}
+
+\textbf{\tagfuture\ Next measurements:} SiPM bench, cosmic-muon efficiency, spatial/timing resolution, metrology, and shared-grid reconstruction validation.
+
+\vspace{0.08cm}
+\footnotesize Thanks to F.~Helo, C.~Soto, J.~Ulloa, and Universidad de La Serena.
+\note{%
+\textbf{Idea central.}
+El mensaje central de la charla tiene tres partes:
+(1) base experimental NA64 real y trazable,
+(2) pipeline de an\'{a}lisis que corre de extremo a extremo,
+(3) roadmap claro de lo que sigue.
+\par\medskip
+\textbf{Qu\'{e} decir.}
+``La base experimental es real: 99.28\% de eficiencia de sistema en NA64.
+El pipeline de an\'{a}lisis corre de extremo a extremo.
+Lo que sigue es la caracterizaci\'{o}n completa del detector f\'{i}sico
+y la validaci\'{o}n de la reconstrucci\'{o}n.
+Esta es una charla de caracterizaci\'{o}n del detector con un roadmap de an\'{a}lisis honesto.''
+\par\medskip
+\textbf{No afirmar.}
+No decir que la inversi\'{o}n est\'{a} validada.
+No decir que hay incertidumbre de densidad cerrada.
+No decir que la eficiencia de haz aplica a muones c\'{o}smicos.
+\par\medskip
+\textbf{En simple.}
+``Tecnolog\'{i}a probada en el CERN, pipeline que funciona,
+y un plan claro para lo que sigue.''
+}
+\end{frame}
+
+\appendix
+
+\begin{frame}{Backup: SiPM bench characterization plan \tagfuture}
+\textbf{Dedicated SiPM bench measurements are ongoing/planned:}
+\begin{itemize}
+  \item Breakdown voltage $V_\text{br}$ and gain versus over-voltage.
+  \item Dark count rate (DCR).
+  \item Optical crosstalk.
+  \item Photon-detection efficiency (PDE) at the WLS-sensitive wavelength.
+\end{itemize}
+
+\begin{block}{}
+\footnotesize These component-level quantities are distinct from the closed HOD2 beam-test system-efficiency result. Numerical bench results are intentionally omitted until the DAQ export is available.
+\end{block}
+\note{%
+\textbf{Idea central.}
+Esta diapositiva de respaldo nombra las mediciones de SiPM que est\'{a}n planificadas.
+Son mediciones a nivel de componente -- distintas del resultado de eficiencia
+de sistema cerrado del beam-test HOD2.
+\par\medskip
+\textbf{Qu\'{e} decir.}
+``El SiPM (detector de fotones) necesita caracterizaci\'{o}n propia:
+voltaje de ruptura, ganancia, tasa de cuentas oscuras, crosstalk \'{o}ptico.
+Esas mediciones son independientes del resultado de eficiencia del beam-test.
+Los valores num\'{e}ricos se presentar\'{a}n cuando est\'{e}n disponibles.''
+\par\medskip
+\textbf{No afirmar.}
+No mezclar la eficiencia del sistema (99.28\%) con las propiedades del SiPM individual.
+Son cosas distintas.
+\par\medskip
+\textbf{En simple.}
+``Los SiPMs necesitan su propia calibraci\'{o}n, separada de la eficiencia del sistema.''
+}
+\end{frame}
+
+\begin{frame}{Backup: illustrative uncertainty-propagation prototype \tagillus}
+\begin{columns}[T]
+\begin{column}{0.66\textwidth}
+\centering
+\includegraphics[width=\linewidth]{sigma_rho_decomposition_central_slice.png}
+\end{column}
+\begin{column}{0.32\textwidth}
+\centering
+\includegraphics[width=\linewidth]{dominant_noise_source_central_slice.png}
+\end{column}
+\end{columns}
+
+\vspace{0.06cm}
+\begin{alertblock}{\small \tagillus\ Pipeline demonstration --- not a closed result}
+\footnotesize The current components derive from a $1\%$ $|\hat\rho|$ floor and tolerance-source norm rescaling. Absolute magnitudes and percentage splits are placeholders pending shared-grid posterior-covariance propagation.
+\end{alertblock}
+\note{%
+\textbf{Idea central.}
+Este panel muestra la estructura de propagaci\'{o}n de incertidumbre que tenemos en mente,
+pero los valores actuales son placeholders -- derivados de un piso del 1\% de $|\hat\rho|$.
+No son resultados cerrados.
+\par\medskip
+\textbf{Qu\'{e} decir.}
+``Esta figura de respaldo muestra c\'{o}mo se estructurar\'{i}a la descomposici\'{o}n
+de incertidumbre de densidad en fuentes. Los valores actuales son ilustrativos.
+La propagaci\'{o}n real queda pendiente hasta tener la gr\'{i}lla compartida.''
+\par\medskip
+\textbf{No afirmar.}
+No decir que los porcentajes son resultados reales.
+No decir que hay una descomposici\'{o}n de error validada.
+\par\medskip
+\textbf{En simple.}
+``Esta es la forma en que queremos presentar la incertidumbre cuando est\'{e} calculada.
+Todav\'{i}a no est\'{a}.''
+}
+\end{frame}
+
+\begin{frame}{Backup: synthetic integration check \tagillus}
+\textbf{Pipeline integration test, not detector calibration}
+\begin{itemize}
+  \item Fixed seed: 20260520.
+  \item Synthetic Gaussian perturbation, not a Poisson count reconstruction.
+  \item Coverage in this test: 73.5\% within $1\sigma$, 97.3\% within $2\sigma$.
+  \item Useful for regression testing only.
+\end{itemize}
+\begin{block}{}
+\footnotesize \tagfuture\ Validate uncertainty coverage with a consistent shared-grid reconstruction and simulated counts before presenting voxel-level precision as a physics result.
+\end{block}
+\note{%
+\textbf{Idea central.}
+Los n\'{u}meros 73.5\% / 97.3\% vienen de un test de integraci\'{o}n con
+perturbaci\'{o}n sint\'{e}tica gaussiana y semilla fija 20260520.
+No son cobertura de incertidumbre f\'{i}sica; son trazabilidad del pipeline.
+\par\medskip
+\textbf{Qu\'{e} decir.}
+``Este slide de respaldo preserva los n\'{u}meros del test de regresi\'{o}n.
+Son \'{u}tiles para verificar que el c\'{o}digo no cambi\'{o} entre versiones,
+no para afirmar precisi\'{o}n de densidad v\'{o}xel a v\'{o}xel.''
+\par\medskip
+\textbf{No afirmar.}
+No decir que 73.5\% / 97.3\% son resultados de incertidumbre f\'{i}sica.
+\par\medskip
+\textbf{En simple.}
+``Estos n\'{u}meros son para verificar que el c\'{o}digo funciona,
+no para describir la precisi\'{o}n de la reconstrucci\'{o}n.''
+}
+\end{frame}
+
+\begin{frame}[allowframebreaks]{Backup: parameters and provenance}
+\footnotesize
+\begin{tabular}{lll}
+\toprule
+Parameter & Value & Source \\
+\midrule
+$D$ & 150 mm & \texttt{thesis\_scenario.yaml} \\
+Bar width $d$ & 3 mm & \texttt{thesis\_scenario.yaml} \\
+Bar length & 75 mm & confirmed by operator (abstract had typo) \\
+$n_\text{channels}$ & 4 (virtual) / 16 (physical) & \texttt{thesis\_scenario.yaml} \\
+$\sigma_D$ & 0.5 mm & \texttt{thesis\_scenario.yaml} (estimate) \\
+$\sigma_\alpha$ & 5.0 mrad & \texttt{thesis\_scenario.yaml} (estimate) \\
+$\sigma_{xy}$ & 0.5 mm & \texttt{thesis\_scenario.yaml} (estimate) \\
+$\lambda$ (MAP) & 0.1 (auto L-curve) & inversion diagnostics JSON \\
+$\rho_0$ (prior) & 2.7 g/cm$^3$ & \texttt{thesis\_scenario.yaml} \\
+$F$ shape & (256, 48\,000) & \texttt{s03\_system\_matrix.npz} \\
+$\hat\rho$ shape & (1\,000,) & \texttt{s04\_reconstruction.npz} \\
+CRF (smoke) & 3.2\% & inversion diagnostics \texttt{smoke\_metrics.json} \\
+Coverage $1\sigma$ & 73.5\% \tagillus & \texttt{recovery\_metrics.json} (seed 20260520) \\
+Coverage $2\sigma$ & 97.3\% \tagillus & \texttt{recovery\_metrics.json} (seed 20260520) \\
+5$\sigma$ range & 19.5 m \tagsim & \texttt{REPORT\_phaseC1.md} \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.3cm}
+Full audit: \texttt{data/results/AUDIT\_for\_beamer.md}
+\end{frame}

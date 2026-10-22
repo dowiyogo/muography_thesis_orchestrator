@@ -1,0 +1,100 @@
+\section{Sensitivity and Analysis Roadmap}
+
+\begin{frame}{Sensitivity at 5$\sigma$: operational range \tagsim}
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+\textbf{Simulation benchmark:} compact geometry is evaluated for close-range targets.
+\begin{itemize}
+  \item 2 m cavity in 2.7 g/cm$^3$ host rock.
+  \item 30-day exposure, $D=150$ mm, $\sigma_D=0.5$ mm.
+  \item 5$\sigma$ detection range: \textbf{19.5 m}.
+  \item $Z_{\rm agg}$ aggregates significance over anomaly-seeing pairs.
+\end{itemize}
+\textbf{Interpretation:} this benchmark motivates continued close-range detector studies.
+
+\footnotesize \tagsim\ characterization Phase C-1 simulation;\\
+source: \texttt{REPORT\_phaseC1.md}.
+\end{column}
+\begin{column}{0.46\textwidth}
+\centering
+\includegraphics[width=\linewidth]{phaseC1_operational_exposure_curves.png}
+
+\footnotesize \tagsim\ Exposure [days] vs range [m] at fixed $\sigma$ thresholds.
+\end{column}
+\end{columns}
+\note{%
+\textbf{Idea central.}
+19.5 m es el alcance m\'{a}ximo calculado por simulaci\'{o}n para detectar
+una cavidad de 2 m a 5$\sigma$ con 30 d\'{i}as de exposici\'{o}n.
+Es un benchmark de dise\~{n}o -- una motivaci\'{o}n para el trabajo de caracterizaci\'{o}n --
+no una medici\'{o}n experimental.
+\par\medskip
+\textbf{Qu\'{e} decir.}
+``La simulaci\'{o}n dice que, bajo este escenario espec\'{i}fico de geometr\'{i}a y exposici\'{o}n,
+podr\'{i}amos detectar una cavidad de 2 m a hasta 19.5 m.
+Cavidad de 2 m, roca de 2.7 g/cm$^3$, 30 d\'{i}as, $D=150$ mm.
+Ese n\'{u}mero motiva el desarrollo del detector compacto para blancos de corto alcance.''
+\par\medskip
+\textbf{No afirmar.}
+No decir que ya se detect\'{o} una cavidad.
+No decir que 19.5 m es el alcance medido.
+No extrapolar a geometr\'{i}as o blancos diferentes sin nueva simulaci\'{o}n.
+\par\medskip
+\textbf{Si preguntan si el alcance es realista:}
+``Es realista para el escenario de benchmark espec\'{i}fico declarado.
+Cambiar cualquiera de los par\'{a}metros (tama\~{n}o de cavidad, densidad,
+exposici\'{o}n) cambia el alcance.''
+\par\medskip
+\textbf{En simple.}
+``La simulaci\'{o}n dice que podr\'{i}amos llegar a 19.5 m en condiciones ideales.
+Es el punto de partida para dise\~{n}ar la medici\'{o}n real.''
+}
+\end{frame}
+
+\begin{frame}{Toward a consistent density-reconstruction model}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\textbf{\tagsim\ Available now}
+\begin{itemize}
+  \item Geometry and acceptance scans.
+  \item General-orientation kernel validation.
+  \item Sparse DDA forward operator.
+  \item 3D inversion smoke-test reconstruction output.
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{\tagongoing\ Analysis roadmap}
+\begin{itemize}
+  \item Align $F$ and $\hat\rho$ on one voxelization.
+  \item Propagate MAP posterior covariance.
+  \item Validate the uncertainty model with consistent simulated counts.
+  \item Replace geometry estimates with surveyed values.
+\end{itemize}
+\end{column}
+\end{columns}
+\vspace{0.25cm}
+\begin{block}{}
+\footnotesize The current deck treats posterior uncertainty and final voxel-level density precision as follow-up work, not as closed results.
+\end{block}
+\note{%
+\textbf{Idea central.}
+Esta diapositiva separa honestamente lo que est\'{a} hecho de lo que falta.
+El pipeline existe y corre; la incertidumbre final de densidad
+(v\'{o}xel a v\'{o}xel) no est\'{a} cerrada.
+\par\medskip
+\textbf{Qu\'{e} decir.}
+``Tenemos todas las piezas del pipeline:
+geometr\'{i}a y aceptancia, operador directo $F$, opacidad $\gamma$,
+y un smoke test de inversi\'{o}n MAP.
+Lo que falta es juntar esas piezas en una gr\'{i}lla com\'{u}n
+y propagar la incertidumbre de forma coherente.''
+\par\medskip
+\textbf{No afirmar.}
+No decir que hay incertidumbre de densidad calculada.
+No decir que la covarianza posterior es conocida.
+\par\medskip
+\textbf{En simple.}
+``Tenemos las herramientas. Falta el \'{u}ltimo paso: conectarlas en
+una gr\'{i}lla unificada y calcular la incertidumbre final.''
+}
+\end{frame}

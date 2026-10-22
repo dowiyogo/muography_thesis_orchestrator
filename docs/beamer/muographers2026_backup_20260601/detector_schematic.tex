@@ -1,0 +1,32 @@
+\begin{tikzpicture}[font=\scriptsize, >=stealth]
+  \begin{scope}[xshift=-3.0cm]
+    \node[anchor=west] at (-1.8,2.0) {\textbf{Side view}};
+    \draw[fill=gray!12, draw=black] (-1.8,1.1) rectangle (1.8,1.55);
+    \node at (0,1.33) {geology / voxel grid};
+    \draw[step=0.45, gray!45] (-1.8,1.1) grid (1.8,1.55);
+    \draw[fill=blue!35, draw=black] (-1.35,0.18) rectangle (1.35,0.36);
+    \draw[fill=orange!45, draw=black] (-1.35,-0.82) rectangle (1.35,-0.64);
+    \node[right] at (1.45,0.27) {top station};
+    \node[right] at (1.45,-0.73) {bottom station};
+    \draw[<->, thick] (-1.58,0.18) -- (-1.58,-0.64)
+      node[midway,left] {$D=\SI{150}{mm}$};
+    \draw[->, thick] (0,0.36) -- (0,0.95) node[midway,right] {$z$ up};
+    \draw[->, thick] (-1.35,-1.08) -- (-0.55,-1.08) node[right] {$x$};
+  \end{scope}
+
+  \begin{scope}[xshift=2.4cm]
+    \node[anchor=west] at (-1.45,2.0) {\textbf{Top view}};
+    \draw[fill=gray!5, draw=black] (-1.45,-1.45) rectangle (1.45,1.45);
+    \foreach \i in {-7,...,8} {
+      \pgfmathsetmacro{\x}{\i*0.18}
+      \draw[blue!55, line width=0.6pt] (\x,-1.45) -- (\x,1.45);
+      \draw[orange!70, line width=0.6pt] (-1.45,\x) -- (1.45,\x);
+    }
+    \draw[step=0.18, gray!30] (-1.44,-1.44) grid (1.44,1.44);
+    \draw[<->] (-1.45,-1.72) -- (1.45,-1.72)
+      node[midway,below] {\SI{75}{mm}};
+    \node[align=center] at (0,1.72) {16$\times$16 effective pixels\\interleaved X/Y bars};
+    \node[align=left, anchor=west] at (-1.45,-2.2)
+      {bar: \SI{75}{mm} $\times$ \SI{3}{mm} $\times$ \SI{1}{mm}};
+  \end{scope}
+\end{tikzpicture}

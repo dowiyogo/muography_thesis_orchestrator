@@ -1,0 +1,143 @@
+\section{Geometric Characterization}
+
+\begin{frame}{From muon tracks to acceptance \tagsim}
+\begin{columns}[T]
+\begin{column}{0.42\textwidth}
+\textbf{Acceptance $T$ (dimensionless):}
+\[T(\theta,\phi) = \Omega(\theta,\phi)\big/1\,\text{sr}\]
+$T$ is the dimensionless fraction used to weight track pairs.
+Physical acceptance $= \Omega\cdot A_\text{bar}$ has units sr$\cdot$cm$^2$, but only $T$ and $\Omega$ [sr] are stored.
+\begin{itemize}
+  \item Far field: $T\sim d^2/D^2$.
+  \item Near field: deviates when $D$ is few pixel widths.
+  \item Per-pair $T$ weights rows of $F$.
+\end{itemize}
+\textbf{Consequence:} shrinking the detector raises the value of precise geometry.
+\end{column}
+\begin{column}{0.56\textwidth}
+\centering
+\includegraphics[width=\linewidth]{mean_T_vs_D.png}
+
+\footnotesize \tagsim\ characterization Phase A; \texttt{thesis\_scenario.yaml}
+\end{column}
+\end{columns}
+\note{%
+\textbf{Idea central.}
+$T$ es la aceptancia adimensional: la fracci\'{o}n del \'{a}ngulo s\'{o}lido que
+cubre un par de p\'{i}xeles, normalizada a 1 sr.
+Se usa como peso por trayectoria en la matriz $F$.
+No es la aceptancia f\'{i}sica completa en cm$^2\cdot$sr.
+\par\medskip
+\textbf{Qu\'{e} decir.}
+``Cada par de p\'{i}xeles `ve' una peque\~{n}a fracci\'{o}n del cielo.
+Esa fracci\'{o}n, $T = \Omega / 1\,\text{sr}$, es adimensional y pesa
+cu\'{a}nto contribuye cada trayectoria al sistema.
+En campo lejano se aproxima como $d^2/D^2$, pero en campo cercano
+hay correcciones geom\'{e}tricas.''
+\par\medskip
+\textbf{No afirmar.}
+No decir que $T$ es la aceptancia f\'{i}sica completa.
+No decir que $T$ incluye el \'{a}rea de la barra.
+\par\medskip
+\textbf{Si preguntan si $T$ es lo mismo que la aceptancia geom\'{e}trica:}
+``No exactamente. $T$ es adimensional: el cociente $\Omega / 1\,\text{sr}$.
+La aceptancia f\'{i}sica requiere multiplicar adem\'{a}s por el \'{a}rea activa de la barra.''
+\par\medskip
+\textbf{En simple.}
+``$T$ dice cu\'{a}nto del cielo `ve' cada par de detectores.
+Muones que van en ese \'{a}ngulo pueden ser registrados.''
+}
+\end{frame}
+
+\begin{frame}{Solid angle scan \tagsim}
+\begin{columns}[T]
+\begin{column}{0.42\textwidth}
+\textbf{Claim:} $\Omega$ [sr] is the multiplicative exposure kernel.
+\begin{itemize}
+  \item Far field: mean $\Omega\sim d^2/D^2$.
+  \item Phase A confirms the expected $1/D^2$ trend.
+  \item $N_0(\theta,\phi)$ is multiplied by $\Omega$.
+\end{itemize}
+\textbf{Consequence:} $\Omega$ is part of the simulated exposure model for opacity $\gamma$.
+
+\footnotesize Pair-level absolute values are omitted here; the traceable Phase-A scan is shown as the current result.
+\end{column}
+\begin{column}{0.56\textwidth}
+\centering
+\includegraphics[width=\linewidth]{mean_Omega_vs_D.png}
+
+\footnotesize \tagsim\ characterization Phase A; \texttt{thesis\_scenario.yaml}
+\end{column}
+\end{columns}
+\note{%
+\textbf{Idea central.}
+$\Omega$ [sr] es el \'{a}ngulo s\'{o}lido del par detector-detector:
+cu\'{a}nto cielo `abarca' ese par.
+A campo lejano cae como $1/D^2$.
+La fase A de simulaci\'{o}n confirma esa tendencia.
+$\Omega$ entra en el modelo estad\'{i}stico como un kernel multiplicativo.
+\par\medskip
+\textbf{Qu\'{e} decir.}
+``$\Omega$ no es un detalle est\'{e}tico del detector; es parte del modelo de exposici\'{o}n.
+Si los muones incidentes se distribuyen uniformemente en el cielo,
+el n\'{u}mero esperado de muones en cada par es proporcional a $\Omega$.
+Por eso aparece en la ecuaci\'{o}n de opacidad $\gamma$.''
+\par\medskip
+\textbf{No afirmar.}
+No citar el valor absoluto central de $\Omega$ para $D=150$ mm
+(no est\'{a} en los artefactos trazables del reporte).
+\par\medskip
+\textbf{Si preguntan el valor central de $\Omega$:}
+``No est\'{a} en los artefactos trazables del reporte para ese $D$ espec\'{i}fico,
+por eso se omite deliberadamente.''
+\par\medskip
+\textbf{En simple.}
+``$\Omega$ es cu\'{a}nto del cielo ve el par detector-detector.
+A m\'{a}s distancia entre estaciones, menos cielo abarcan juntos.''
+}
+\end{frame}
+
+\begin{frame}{General-orientation kernel validation \tagsim}
+\textbf{Question:} at zero tilt, does the general kernel reduce to the parallel-planes case?
+
+\vspace{0.3cm}
+\begin{table}
+\centering
+\begin{tabular}{lc}
+\toprule
+Pair & Relative difference \\
+\midrule
+Center & $2.33\times10^{-16}$ \\
+Edge & $2.33\times10^{-16}$ \\
+Corner-to-corner & $3.28\times10^{-16}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\textbf{Consequence:} machine-precision agreement anchors the tilt derivative analysis.
+
+\footnotesize \tagsim\ Source: \texttt{REPORT\_phaseB.md} (characterization Phase B Gauss--Legendre kernel).
+\note{%
+\textbf{Idea central.}
+El kernel general (Gauss-Legendre) que calcula $\Omega$ con inclinaci\'{o}n
+arbitraria debe reducirse al kernel de planos paralelos cuando la inclinaci\'{o}n
+es cero. La tabla confirma que la diferencia relativa es $\sim 10^{-16}$,
+que es error de redondeo num\'{e}rico -- precisi\'{o}n de m\'{a}quina.
+\par\medskip
+\textbf{Qu\'{e} decir.}
+``Antes de confiar en las derivadas de inclinaci\'{o}n, verificamos que el
+kernel general se comporta correctamente en el caso l\'{i}mite conocido:
+inclinaci\'{o}n cero, planos paralelos. La diferencia es numericamente cero.
+Si fallara aqu\'{i}, todas las derivadas de tolerancia ser\'{i}an sospechosas.''
+\par\medskip
+\textbf{No afirmar.}
+No decir que el kernel est\'{a} validado experimentalmente.
+\par\medskip
+\textbf{Si preguntan por qu\'{e} no usar solo el kernel paralelo:}
+``Porque la inclinaci\'{o}n mec\'{a}nica hace los planos no paralelos,
+y el presupuesto de derivadas necesita la geometr\'{i}a correcta.''
+\par\medskip
+\textbf{En simple.}
+``Cuando la inclinaci\'{o}n es cero, el m\'{e}todo general da el mismo resultado
+que el m\'{e}todo simple. Si no fuera as\'{i}, todas las derivadas de tolerancia ser\'{i}an sospechosas.''
+}
+\end{frame}

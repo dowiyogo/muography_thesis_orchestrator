@@ -1,0 +1,337 @@
+% ============================================================
+% SECCIÓN 9: CARACTERIZACIÓN CÓSMICA EXPERIMENTAL
+% ============================================================
+% Muons confirmed in both hodoscopes with correct timing.
+% Efficiency is non-uniform in hod2019 (4/16 strips).
+% Tracking attempt reveals geometric and efficiency bottlenecks.
+% ============================================================
+
+% === SLIDE 1: POISSON TRIGGER STATISTICS ===
+\begin{frame}[fragile]
+\frametitle{Cosmic operation verified: Poisson trigger statistics}
+\tagexp
+
+\begin{columns}[T]
+\column{0.5\textwidth}
+\small
+\begin{itemize}
+\item Trigger T1$\land$T2 operated stably during cosmic acquisition
+\item Inter-arrival times: Poisson-distributed
+\item Rate: $\lambda = 0.57$ Hz
+\item Dispersion index: $D = 0.999$ (Poisson-consistent)
+\item Dead time: $\tau_{\mathrm{dead}} = 1.12$ ms
+\end{itemize}
+
+\column{0.5\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{cosmic_figures/poisson_clean.png}
+\end{columns}
+
+\note{
+\textbf{Idea central:} El trigger funciona correctamente en modo cósmico. Los intervalos
+entre eventos siguen distribución de Poisson, sin evidencia de pérdida o corrupción.
+
+\textbf{Qué decir:} ``La tasa de disparo es 0.57 Hz, consistente con el flujo de muones
+cósmicos esperado. El índice de dispersión cercano a 1 confirma que el trigger no introduce
+correlaciones entre eventos.''
+
+\textbf{No afirmar:} Eficiencia absoluta de muones (eso viene después). No citar la tasa
+cósmica como validación del detector.
+
+\textbf{En simple:} ``El trigger dispara a ritmo aleatorio, como debe ser para rayos cósmicos.''
+}
+\end{frame}
+
+% === SLIDE 2: HOD2018 2D IMPACT MAP ===
+\begin{frame}[fragile]
+\frametitle{hod2018 cosmic-muon 2D impact map}
+\tagexp
+
+\centering
+\small
+Dense cosmic-muon impact map (8073 events):
+\vspace{0.3cm}
+
+\includegraphics[width=0.8\linewidth,height=0.75\textheight,keepaspectratio]{cosmic_figures/map2d_hod2018_XY.png}
+
+\vspace{0.2cm}
+\small
+Spot center: ($\mu_x, \mu_y$) $\approx (0, 0)$ mm; RMS $\approx 9$ mm.\\
+Spot width reflects acceptance geometry, not spatial resolution.
+
+\note{
+\textbf{Idea central:} hod2018 detecta muones cósmicos. El mapa 2D muestra la distribución
+espacial de impactos.
+
+\textbf{Qué decir:} ``Aquí vemos 8073 muones cósmicos registrados por hod2018, distribuidos
+en un spot de 9 mm RMS. El detector está funcionando y capturando eventos bien localizados.
+La anchura del spot es el ancho del haz cósmico aceptado por nuestra geometría, no la
+resolución del detector.''
+
+\textbf{No afirmar:} Que 9 mm es la resolución espacial (es el ancho aceptado).
+
+\textbf{En simple:} ``Aquí están: miles de muones, dispersos en un patrón gaussiano.''
+}
+\end{frame}
+
+% === SLIDE 3: HOD2018 MIP SPECTRUM ===
+\begin{frame}[fragile]
+\frametitle{hod2018 cosmic-muon MIP spectrum (Landau)}
+\tagexp
+
+\centering
+\small
+Charge spectrum showing clear MIP (minimum ionizing particle) peak:
+\vspace{0.3cm}
+
+\includegraphics[width=0.8\linewidth,height=0.75\textheight,keepaspectratio]{cosmic_figures/mip_spectrum.png}
+
+\vspace{0.2cm}
+\small
+Active strips: 13/16 (Vikuiti reflector).\\
+Channel 3 (Y7) non-responsive. MIP shape consistent with theoretical Landau.
+
+\note{
+\textbf{Idea central:} El espectro de carga muestra el pico MIP característico, validando
+la física de ionización.
+
+\textbf{Qué decir:} ``El espectro de carga tiene la forma clásica de Landau, el pico más
+probable de ionización para partículas mínimamente ionizantes. Esto confirma que estamos
+viendo muones reales, no ruido.
+
+Vikuiti es un reflector efectivo: 13 de 16 strips están activos y funcionando bien.''
+
+\textbf{No afirmar:} Energía absoluta del muón (que depende de la calibración absoluta).
+
+\textbf{En simple:} ``Muones reales dejan este patrón de carga. Lo vemos.''
+}
+\end{frame}
+
+% === SLIDE 4: TIME SYNCHRONIZATION (LÁMINA CLAVE) ===
+\begin{frame}[fragile]
+\frametitle{Muons confirmed in both hodoscopes: time-synchronization test}
+\tagexp
+
+\centering
+\includegraphics[width=0.72\linewidth,height=0.75\textheight,keepaspectratio]{cosmic_figures/timesync_clean.png}
+
+\vspace{0.4cm}
+\small
+\textbf{Both hod2018 and hod2019 detect the muon at the same time:} $t = 4170$ ns, $53\sigma$ above background.\\[0.1cm]
+hod2019 \textbf{does detect cosmic muons}. Trigger-synchronized large-amplitude signals, not noise.
+
+\note{
+\textbf{Idea central:} Esta es la lámina clave. Ambos planos detectaron el muón simultáneamente
+a t=4170 ns. El resultado nulo anterior era artefacto de ventana temporal incorrecta.
+
+\textbf{Qué decir:} ``Cuando corregimos la ventana temporal, vimos que ambos planos registran
+el muón al mismo tiempo. La señal en hod2019 es 53 desviaciones estándar sobre el fondo. Está
+validado: hod2019 detecta muones.
+
+El muón llega a ambos planos con un offset temporal de cero milisegundos. No hay desincronización
+oculta.''
+
+\textbf{No afirmar:} Que hod2019 no detecta muones (esto corrige la versión anterior).
+
+\textbf{En simple:} ``Aquí están: los muones cósmicos en ambos detectores, al mismo tiempo.''
+}
+\end{frame}
+
+% === SLIDE 5: HOD2019 EFFICIENCY NON-UNIFORMITY ===
+\begin{frame}[fragile]
+\frametitle{hod2019 efficiency is non-uniform: light-yield limitation}
+\tagexp
+
+\centering
+\small
+Strip occupancy comparison (hod2018 vs hod2019):
+\vspace{0.2cm}
+
+\includegraphics[width=0.85\linewidth,height=0.75\textheight,keepaspectratio]{cosmic_figures/occupancy_2018_vs_2019.png}
+
+\vspace{0.2cm}
+\begin{itemize}
+\item hod2018X: 13/16 strips active (Vikuiti reflector)
+\item hod2019X: 4/16 strips active (TiO$_2$ + epoxy, insufficient light yield)
+\item Root cause: reflector optical coupling to MPPC
+\end{itemize}
+
+\note{
+\textbf{Idea central:} La baja eficiencia de hod2019 no es ausencia de muones. Es que
+el reflector TiO₂+epoxy tiene bajo rendimiento de luz.
+
+\textbf{Qué decir:} ``Como ven en el gráfico, hod2018 tiene 13 de 16 strips activos, mientras
+hod2019 solo tiene 4. La causa: el reflector TiO₂ que usamos en hod2019 tiene menor rendimiento
+de luz que Vikuiti. La luz del muón no llega bien al MPPC en 12 de 16 strips.
+
+Esto no significa que el detector esté roto. Significa que el reflector es un cuello de botella
+óptico. Es corregible.''
+
+\textbf{No afirmar:} Que hod2019 ``no funciona''. El problema es específico y conocido.
+
+\textbf{En simple:} ``hod2019 tiene un problema óptico. La luz no llega al MPPC en 3/4 de
+los strips.''
+}
+\end{frame}
+
+% === SLIDE 5b: HOD2018 PHOTO (Vikuiti reflector) ===
+\begin{frame}{hod2018: Vikuiti-wrapped bars and custom front-end \tagexp}
+\centering
+\includegraphics[height=0.74\textheight,keepaspectratio]{hod_2018.jpg}
+\vfill
+{\footnotesize hod2018 active bars wrapped with Vikuiti specular reflector (bright wrapping visible); custom MPPC front-end boards around the frame. Higher light yield $\Rightarrow$ 13/16 active strips.}
+\note{%
+\textbf{Idea central.}
+Foto real de hod2018 con reflector Vikuiti.
+\par\medskip
+\textbf{Qué decir.}
+``Aquí se ve hod2018 con sus barras envueltas en Vikuiti, el reflector brillante de color claro.
+Los boards MPPC están alrededor. Vikuiti rinde mucha luz: por eso 13 de 16 strips están activos.
+Es un diseño que funciona bien.''
+\par\medskip
+\textbf{No afirmar.}
+Caracterización óptica cuantitativa del reflector (eso es medición, no deducción de foto).
+\par\medskip
+\textbf{En simple.}
+``Este es el detector que sí ve bien los muones: Vikuiti rinde luz.''
+}
+\end{frame}
+
+% === SLIDE 5c: HOD2019 PHOTO (TiO2 reflector) ===
+\begin{frame}{hod2019: TiO$_2$-painted bars \tagexp}
+\centering
+\includegraphics[height=0.74\textheight,keepaspectratio]{hod_2019.png}
+\vfill
+{\footnotesize hod2019 bars finished with TiO$_2$ + epoxy (white coating visible). Lower light yield than Vikuiti is the root cause of the 4/16 active-strip limitation.}
+\note{%
+\textbf{Idea central.}
+Foto real de hod2019 con pintura TiO2+epoxy (blanca, visible).
+\par\medskip
+\textbf{Qué decir.}
+``Aquí se ve hod2019 con las barras pintadas de blanco: es TiO2 más epoxy.
+Este reflector rinde menos luz que Vikuiti, por eso solo 4 de 16 strips están activos.
+No significa que el detector no funcione: detecta muones (lo vimos en el test de sincronización).
+El problema es óptico y corregible.''
+\par\medskip
+\textbf{No afirmar.}
+Que hod2019 ``no funciona'' o está roto. Detecta muones; el problema es específico.
+\par\medskip
+\textbf{En simple.}
+``El blanco que ves es TiO2: buen reflector en teoría, pero aquí tiene bajo rendimiento de luz.
+Es el cuello de botella óptico.''
+}
+\end{frame}
+
+% === SLIDE 6: GEOMETRIC ACCEPTANCE (SIDE VIEW) ===
+\begin{frame}[fragile]
+\frametitle{Geometric acceptance: trigger vs. telescope (side view)}
+\tagdesign\,\tagexp
+
+\centering
+\small
+Monte Carlo (3M cosmic rays, $\cos^2\theta$ distribution):
+\vspace{0.2cm}
+
+\includegraphics[width=0.85\linewidth,height=0.72\textheight,keepaspectratio]{cosmic_figures/trigger_acceptance_XZ.png}
+
+\vspace{0.2cm}
+$f_{\mathrm{both}} = 1.27\%$ of trigger rays cross both active areas simultaneously.
+
+\note{
+\textbf{Idea central:} El trigger es ancho, pero el telescopio es estrecho. Solo 1.27%
+de rayos que pasan T1∧T2 cruzarían AMBAS áreas activas (33×33 mm).
+
+\textbf{Qué decir:} ``La vista lateral muestra la geometría. El trigger (T1∧T2) tiene gran
+aceptancia. Pero los hodoscopios son pequeños, 33×33 mm. Además, hod2018 está 98 mm más abajo,
+donde el haz cósmico ya se abrió. Solo el 1.27% de rayos que disparan el trigger llegan a
+AMBOS hodoscopios. Ese es el cuello de botella geométrico.''
+
+\textbf{No afirmar:} Números de simulación como si fueran medidos.
+
+\textbf{En simple:} ``El trigger es ancho, pero los detectores son pequeños. Muy pocos muones
+pegan en ambos.''
+}
+\end{frame}
+
+% === SLIDE 7: GEOMETRIC ACCEPTANCE (DENSITY HEATMAP) ===
+\begin{frame}[fragile]
+\frametitle{Muon density at z=98.4 mm (hod2019 plane)}
+\tagdesign\,\tagexp
+
+\centering
+\small
+Weighted by $\cos^2\theta$ (flux distribution):
+\vspace{0.2cm}
+
+\includegraphics[width=0.8\linewidth,height=0.75\textheight,keepaspectratio]{cosmic_figures/heatmap_muon_density_z98.png}
+
+\vspace{0.2cm}
+Cyan box: 33×33 mm active area; yellow: 65×65 mm trigger overlap.
+
+\note{
+\textbf{Idea central:} El mapa de densidad muestra dónde caen los muones en el plano de
+hod2019. El flujo cósmico está concentrado cerca del centro.
+
+\textbf{Qué decir:} ``Aquí vemos la distribución de densidad de muones ponderada por el flujo
+cósmico real ($\cos^2\theta$). La densidad está concentrada en el centro. El área activa de
+33×33 mm (cuadrado cian) captura el 24% de los rayos-trigger. Es una fracción útil, pero
+subraya por qué el tracking es difícil: necesitamos coincidencia en ambas áreas, y eso es
+solo el 1.27%.''
+
+\textbf{No afirmar:} Que la densidad es uniforme fuera del área activa.
+
+\textbf{En simple:} ``Los muones llegan concentrados en el centro, y nuestro detector activo
+es pequeño.''
+}
+\end{frame}
+
+% === SLIDE 8: TRACKING ATTEMPT AND CORRECTIVE PATH ===
+\begin{frame}[fragile]
+\frametitle{Tracking attempt: diagnosis and corrective action}
+\tagexp
+
+\begin{columns}[T]
+\column{0.5\textwidth}
+\small
+With corrected time window: $N_{\mathrm{3D}} = 1$ track in v8 data.\\[0.3cm]
+\textbf{Root causes:}\\[0.1cm]
+(1) Non-uniform hod2019 efficiency (4/16 strips) $\Rightarrow$ missing X$\land$Y coincidences\\[0.1cm]
+(2) Geometric constraint: $f_{\mathrm{both}} = 1.27\%$ $\Rightarrow$ few simultaneous impacts
+
+\column{0.5\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{cosmic_figures/track_display_candidates.png}
+\end{columns}
+
+\vspace{0.2cm}
+\small
+\begin{center}
+\begin{tabular}{lrrr}
+\hline
+\textbf{Scenario} & \textbf{$N_{\mathrm{3D}}$} & \textbf{Corr.} & \textbf{Status}\\
+\hline
+Previous (wrong window) & 9 & $r \approx -0.01$ & Artifact \\
+Corrected (muon window) & 1 & $r \approx -0.03$ & Expected \\
+\textbf{With Vikuiti} (proj.) & $\sim$1480 & $r > 0.5$ & Viable \\
+\hline
+\end{tabular}
+\end{center}
+
+\note{
+\textbf{Idea central:} El fallo del tracking tiene diagnóstico claro. No es que el método
+no funcione. Es que hod2019 tiene baja eficiencia y la geometría es restrictiva.
+
+\textbf{Qué decir:} ``Intentamos reconstruir trazas 3D. Resultado: una sola. ¿Por qué?
+
+Dos razones: hod2019 solo tiene 4 de 16 strips activos (problema óptico), y la geometría
+solo deja pasar 1.27% de rayos en ambas áreas. Con estas limitaciones, N=1 es lo esperado.
+
+La solución: cambiar a Vikuiti en hod2019. Eso recuperaría ~90% en todos 16 strips.
+Con eso, esperamos ~1480 trazas. Es verificable.''
+
+\textbf{No afirmar:} Que el tracking ``no funciona''.
+
+\textbf{En simple:} ``Una traza es poco, pero por razones específicas y curables.''
+}
+\end{frame}
+

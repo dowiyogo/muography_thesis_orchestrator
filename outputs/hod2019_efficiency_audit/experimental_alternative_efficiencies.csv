@@ -1,0 +1,7 @@
+metric,formula,numerator,denominator,value,maturity,note
+epsilon_trigger,hod2019 hit / total triggers,,,,EXPERIMENTAL_UNAVAILABLE,Requires event-level Hod2019 input column `trigger_total`.
+epsilon_given_hod2018,hod2019 hit / valid Hod2018 events,,,,EXPERIMENTAL_UNAVAILABLE,Requires event-level Hod2019 input column `hod2018_valid`.
+epsilon_given_track,hod2019 hit / reconstructed tracks,,,,EXPERIMENTAL_UNAVAILABLE,Requires event-level Hod2019 input column `track_reconstructed`.
+epsilon_given_geometric_crossing,hod2019 hit / tracks crossing Hod2019 active area,,,,EXPERIMENTAL_UNAVAILABLE,Requires event-level Hod2019 input column `geometric_crossing_hod2019`.
+epsilon_charge_threshold,Hod2019 signal with Q > threshold / Hod2019 signals,,,,EXPERIMENTAL_UNAVAILABLE,Requires event-level Hod2019 input column `hod2019_signal`.
+epsilon_channel_expected,observed expected channel / tracks pointing to a known expected channel,,,,EXPERIMENTAL_UNAVAILABLE,Requires event-level Hod2019 input column `expected_channel`.

@@ -1,0 +1,62 @@
+\documentclass[10pt,aspectratio=169]{beamer}
+
+\IfFileExists{beamerthememetropolis.sty}{
+  \usetheme[numbering=fraction,progressbar=frametitle]{metropolis}
+}{
+  \usetheme{Madrid}
+  \usecolortheme{dove}
+}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usepackage{siunitx}
+\usepackage{xcolor}
+
+% Provenance labels for every figure/claim in the deck.
+\newcommand{\tagexp}{\textcolor{blue!75!black}{\footnotesize\textsf{[EXPERIMENTAL]}}}
+\newcommand{\tagsim}{\textcolor{teal}{\footnotesize\textsf{[SIMULATION]}}}
+\newcommand{\tagdesign}{\textcolor{violet!80!black}{\footnotesize\textsf{[DESIGN]}}}
+\newcommand{\tagongoing}{\textcolor{orange!90!black}{\footnotesize\textsf{[ONGOING]}}}
+\newcommand{\tagfuture}{\textcolor{orange!90!black}{\footnotesize\textsf{[FUTURE WORK]}}}
+\newcommand{\tagillus}{\textcolor{orange!85!black}{\footnotesize\textsf{[ILLUSTRATIVE]}}}
+
+\graphicspath{{figures/}}
+\ifdefined\shownotes
+  \setbeameroption{show notes on second screen=right}
+\else
+  \setbeameroption{hide notes}
+\fi
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{caption}{\raggedright\insertcaption\par}
+
+\title[Compact 16x16 scintillating-bar detector]{Characterization of a Compact 16x16 Interleaved Scintillating Bar Detector}
+\subtitle{Experimental heritage and a compact detector path toward close-range muography\\\small Muographers 2026, Detector Developments}
+\author[R. Rios Torres et al.]{Rene Rios Torres \and F. Helo \and C. Soto \and J. Ulloa}
+\institute[ULS]{Universidad de La Serena}
+\date{1--5 June 2026}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\note{The central message is that NA64 beam data provide a strong experimental baseline for a compact detector lineage, while geometry studies and reconstruction prototypes define the next muography-characterization steps. Anticipated question: is this a detector talk or an inversion talk? Short answer: it is a detector-characterization talk with an honest analysis roadmap.}
+\end{frame}
+
+\include{sections/01_motivation}
+\include{sections/03_sipm_fom}
+\include{sections/02_detector}
+\include{sections/03_characterization}
+\include{sections/04_tolerances}
+\include{sections/05_forward_inversion}
+\include{sections/06_central_result}
+\include{sections/07_limitations}
+\include{sections/08_conclusions}
+\InputIfFileExists{sections/fom_backup_generated.tex}{}{}
+\InputIfFileExists{sections/fuentes_backup_generated.tex}{}{}
+
+\end{document}

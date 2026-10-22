@@ -1,0 +1,144 @@
+{
+  "aggregator": "Inversion3D_Muography/fuentes_diagnostics/run_inversion_diagnostics.py",
+  "artifact_root": "DATA/results/fuentes_diagnostics",
+  "source_root": "/home/reriosto/Inversion3D_Muography/DATA/results/fuentes_diagnostics",
+  "destination_root": "data/results/fuentes_diagnostics",
+  "generated_at": "2026-05-31T05:44:38Z",
+  "artifacts": [
+    {
+      "source_file": "/home/reriosto/Inversion3D_Muography/DATA/results/fuentes_diagnostics/fuentes_summary.csv",
+      "destination_file": "data/results/fuentes_diagnostics/fuentes_summary.csv",
+      "state": "copied",
+      "imported_at": "2026-05-31T05:44:38Z",
+      "size_bytes": 7781,
+      "sha256": "70701ef44d13aadbe443e79d57390b1e2502229a607fd5da19a8611d75d92e93"
+    },
+    {
+      "source_file": "/home/reriosto/Inversion3D_Muography/DATA/results/fuentes_diagnostics/fuentes_summary.json",
+      "destination_file": "data/results/fuentes_diagnostics/fuentes_summary.json",
+      "state": "copied",
+      "imported_at": "2026-05-31T05:44:38Z",
+      "size_bytes": 18578,
+      "sha256": "7e249912ac30d7bc0112768fd7be6e487562f5c0a2020f4f5d075d55d9fb470f"
+    },
+    {
+      "source_file": "/home/reriosto/Inversion3D_Muography/DATA/results/fuentes_diagnostics/fuentes_report.md",
+      "destination_file": "data/results/fuentes_diagnostics/fuentes_report.md",
+      "state": "copied",
+      "imported_at": "2026-05-31T05:44:38Z",
+      "size_bytes": 7480,
+      "sha256": "a70a96e3bb1892d665459cbc4ca00a240bafb930d8b76149aab2fa3733cb52b5"
+    },
+    {
+      "source_file": "/home/reriosto/Inversion3D_Muography/DATA/results/fuentes_diagnostics/FUENTES_ARTIFACTS_MANIFEST.json",
+      "destination_file": "data/results/fuentes_diagnostics/FUENTES_ARTIFACTS_MANIFEST.json",
+      "state": "copied",
+      "imported_at": "2026-05-31T05:44:38Z",
+      "size_bytes": 10955,
+      "sha256": "4b26c0e23fb013c4caf085ad14690e1138bf93ec5e9ef11a5a99db81e6dae4c0"
+    },
+    {
+      "source_file": "/home/reriosto/Inversion3D_Muography/DATA/results/fuentes_diagnostics/figures/rho_true_vs_reco_scatter.png",
+      "destination_file": "data/results/fuentes_diagnostics/figures/rho_true_vs_reco_scatter.png",
+      "state": "copied",
+      "imported_at": "2026-05-31T05:44:38Z",
+      "size_bytes": 44537,
+      "sha256": "08b8a1f07e542129773d4fec8ad6d633ab962f45dd8e166c03f516400e9d35bc"
+    },
+    {
+      "source_file": "/home/reriosto/Inversion3D_Muography/DATA/results/fuentes_diagnostics/figures/rho_true_vs_reco_scatter.pdf",
+      "destination_file": "data/results/fuentes_diagnostics/figures/rho_true_vs_reco_scatter.pdf",
+      "state": "copied",
+      "imported_at": "2026-05-31T05:44:38Z",
+      "size_bytes": 12928,
+      "sha256": "21ebd79f39799d7c1410102855ec536b7c891cebefe9064201d0f58a095d12dc"
+    },
+    {
+      "source_file": "/home/reriosto/Inversion3D_Muography/DATA/results/fuentes_diagnostics/figures/rho_true_reco_maps.png",
+      "destination_file": "data/results/fuentes_diagnostics/figures/rho_true_reco_maps.png",
+      "state": "copied",
+      "imported_at": "2026-05-31T05:44:38Z",
+      "size_bytes": 31916,
+      "sha256": "239daa3f5b08b7782273954a287ee9cb6d41823927470aec38dce5e2b0d56f89"
+    },
+    {
+      "source_file": "/home/reriosto/Inversion3D_Muography/DATA/results/fuentes_diagnostics/figures/rho_true_reco_maps.pdf",
+      "destination_file": "data/results/fuentes_diagnostics/figures/rho_true_reco_maps.pdf",
+      "state": "copied",
+      "imported_at": "2026-05-31T05:44:38Z",
+      "size_bytes": 17789,
+      "sha256": "50b960d72c9d8938acb9788b4ac552bd2f3b7e85b7831553418c692e955a04f2"
+    },
+    {
+      "source_file": "/home/reriosto/Inversion3D_Muography/DATA/results/fuentes_diagnostics/figures/rho_residual_map.png",
+      "destination_file": "data/results/fuentes_diagnostics/figures/rho_residual_map.png",
+      "state": "copied",
+      "imported_at": "2026-05-31T05:44:38Z",
+      "size_bytes": 36312,
+      "sha256": "983a863610cc6ed3364238a927867b587f7364c0b546d5f56169b6015414e5fd"
+    },
+    {
+      "source_file": "/home/reriosto/Inversion3D_Muography/DATA/results/fuentes_diagnostics/figures/rho_residual_map.pdf",
+      "destination_file": "data/results/fuentes_diagnostics/figures/rho_residual_map.pdf",
+      "state": "copied",
+      "imported_at": "2026-05-31T05:44:38Z",
+      "size_bytes": 15428,
+      "sha256": "ab12f90e01e392974e7d49785c6b1eb6bb3f4d7c466e7ccca5ae5c2e7c2be0ac"
+    },
+    {
+      "source_file": "/home/reriosto/Inversion3D_Muography/DATA/results/fuentes_diagnostics/figures/gamma_residuals.png",
+      "destination_file": "data/results/fuentes_diagnostics/figures/gamma_residuals.png",
+      "state": "copied",
+      "imported_at": "2026-05-31T05:44:38Z",
+      "size_bytes": 74619,
+      "sha256": "4d3abf24279978b273b14313e7ccaae8cb2af3addd273405a8e5e1897a9019a5"
+    },
+    {
+      "source_file": "/home/reriosto/Inversion3D_Muography/DATA/results/fuentes_diagnostics/figures/gamma_residuals.pdf",
+      "destination_file": "data/results/fuentes_diagnostics/figures/gamma_residuals.pdf",
+      "state": "copied",
+      "imported_at": "2026-05-31T05:44:38Z",
+      "size_bytes": 20714,
+      "sha256": "d293a5d0692257b07a133be6743a828f0378346947becce2540f980e081d1777"
+    },
+    {
+      "source_file": "/home/reriosto/Inversion3D_Muography/DATA/results/fuentes_diagnostics/figures/voxel_coverage_histogram.png",
+      "destination_file": "data/results/fuentes_diagnostics/figures/voxel_coverage_histogram.png",
+      "state": "copied",
+      "imported_at": "2026-05-31T05:44:38Z",
+      "size_bytes": 44802,
+      "sha256": "1add95b957eba0824cc37f1431cb8943e34931fbeda30f03e03e185f5be92214"
+    },
+    {
+      "source_file": "/home/reriosto/Inversion3D_Muography/DATA/results/fuentes_diagnostics/figures/voxel_coverage_histogram.pdf",
+      "destination_file": "data/results/fuentes_diagnostics/figures/voxel_coverage_histogram.pdf",
+      "state": "copied",
+      "imported_at": "2026-05-31T05:44:38Z",
+      "size_bytes": 13747,
+      "sha256": "699085659b21898908c9afa78c3e38ba82e3c9d7491e30b6a78393199feb548f"
+    },
+    {
+      "source_file": "/home/reriosto/Inversion3D_Muography/DATA/results/fuentes_diagnostics/figures/voxel_coverage_map.png",
+      "destination_file": "data/results/fuentes_diagnostics/figures/voxel_coverage_map.png",
+      "state": "copied",
+      "imported_at": "2026-05-31T05:44:38Z",
+      "size_bytes": 35905,
+      "sha256": "077e5fae586ba98a151bd6370dad10716902d41ed74cd666ffbfe5b852e12aed"
+    },
+    {
+      "source_file": "/home/reriosto/Inversion3D_Muography/DATA/results/fuentes_diagnostics/figures/voxel_coverage_map.pdf",
+      "destination_file": "data/results/fuentes_diagnostics/figures/voxel_coverage_map.pdf",
+      "state": "copied",
+      "imported_at": "2026-05-31T05:44:38Z",
+      "size_bytes": 13564,
+      "sha256": "aca0f68da8052254e68a17314dc94c697c818994e0b01c71a5d9ca754b77cb0e"
+    }
+  ],
+  "missing": [],
+  "beamer_figures": [
+    "rho_true_vs_reco_scatter",
+    "rho_true_reco_maps",
+    "gamma_residuals",
+    "voxel_coverage_histogram"
+  ]
+}

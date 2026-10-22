@@ -1,0 +1,41 @@
+name,section,value,unit,status,source/input,comment
+lambda_selected,[SIMULATION] Regularization / Bayesian diagnostics,1.000000e-15,,available,densidad_reconstruida.npz::lambda_prior,Serialized regularization value in the reconstruction output.
+rho_true_shape,[SIMULATION] Available reconstruction metrics,"[10, 10, 10]",,available,volumen_voxelizado_con_anomalia.npz::density,Synthetic ground truth shape discovered from the serialized voxel volume.
+rho_reco_shape,[SIMULATION] Available reconstruction metrics,"[10, 10, 10]",,available,densidad_reconstruida.npz::rho_hat,Shape reconstructed from the serialized density output.
+rho_reco_min_g_cm3,[SIMULATION] Available reconstruction metrics,-0.201227,g/cm^3,available,densidad_reconstruida.npz::rho_hat,Minimum reconstructed density.
+rho_reco_max_g_cm3,[SIMULATION] Available reconstruction metrics,2.65,g/cm^3,available,densidad_reconstruida.npz::rho_hat,Maximum reconstructed density.
+rho_reco_mean_g_cm3,[SIMULATION] Available reconstruction metrics,0.841131,g/cm^3,available,densidad_reconstruida.npz::rho_hat,Mean reconstructed density.
+rho_reco_std_g_cm3,[SIMULATION] Available reconstruction metrics,1.229099,g/cm^3,available,densidad_reconstruida.npz::rho_hat,Standard deviation of the reconstructed density.
+rho_prior_value_g_cm3,[SIMULATION] Regularization / Bayesian diagnostics,,g/cm^3,missing,datos_para_inversion.npz::rho_prior,"The serialized prior is a voxel vector, not a scalar prior density."
+mae_g_cm3,[SIMULATION] Available reconstruction metrics,0.10192,g/cm^3,available,volumen_voxelizado_con_anomalia.npz::density + densidad_reconstruida.npz::rho_hat,Mean absolute error between reconstructed and true density on the shared voxel grid.
+rmse_g_cm3,[SIMULATION] Available reconstruction metrics,0.496881,g/cm^3,available,volumen_voxelizado_con_anomalia.npz::density + densidad_reconstruida.npz::rho_hat,Root-mean-square error between reconstructed and true density on the shared voxel grid.
+bias_g_cm3,[SIMULATION] Available reconstruction metrics,-0.091669,g/cm^3,available,volumen_voxelizado_con_anomalia.npz::density + densidad_reconstruida.npz::rho_hat,Signed mean reconstruction bias.
+relative_rmse,[SIMULATION] Available reconstruction metrics,0.532676,ratio,available,volumen_voxelizado_con_anomalia.npz::density + densidad_reconstruida.npz::rho_hat,RMSE normalized by the mean absolute true density in g/cm^3.
+true_contrast_g_cm3,[FUTURE WORK] Missing inputs and non-closed metrics,,g/cm^3,missing,volumen_voxelizado_con_anomalia.npz,No explicit anomaly/host masks were serialized; masks are not inferred from zero-density voxels.
+reco_contrast_g_cm3,[FUTURE WORK] Missing inputs and non-closed metrics,,g/cm^3,missing,volumen_voxelizado_con_anomalia.npz,No explicit anomaly/host masks were serialized; masks are not inferred from zero-density voxels.
+contrast_recovery_fraction,[FUTURE WORK] Missing inputs and non-closed metrics,,ratio,missing,volumen_voxelizado_con_anomalia.npz,No explicit anomaly/host masks were serialized; masks are not inferred from zero-density voxels.
+contrast_bias_g_cm3,[FUTURE WORK] Missing inputs and non-closed metrics,,g/cm^3,missing,volumen_voxelizado_con_anomalia.npz,No explicit anomaly/host masks were serialized; masks are not inferred from zero-density voxels.
+cnr,[FUTURE WORK] Missing inputs and non-closed metrics,,ratio,missing,volumen_voxelizado_con_anomalia.npz,No explicit anomaly/host masks were serialized; masks are not inferred from zero-density voxels.
+anomaly_mean_true,[FUTURE WORK] Missing inputs and non-closed metrics,,g/cm^3,missing,volumen_voxelizado_con_anomalia.npz,No explicit anomaly/host masks were serialized; masks are not inferred from zero-density voxels.
+anomaly_mean_reco,[FUTURE WORK] Missing inputs and non-closed metrics,,g/cm^3,missing,volumen_voxelizado_con_anomalia.npz,No explicit anomaly/host masks were serialized; masks are not inferred from zero-density voxels.
+host_mean_true,[FUTURE WORK] Missing inputs and non-closed metrics,,g/cm^3,missing,volumen_voxelizado_con_anomalia.npz,No explicit anomaly/host masks were serialized; masks are not inferred from zero-density voxels.
+host_mean_reco,[FUTURE WORK] Missing inputs and non-closed metrics,,g/cm^3,missing,volumen_voxelizado_con_anomalia.npz,No explicit anomaly/host masks were serialized; masks are not inferred from zero-density voxels.
+n_tracks,[SIMULATION] Forward consistency,529,tracks,available,matriz_F.npz::matriz_F,Number of measurement rows in the forward matrix.
+n_voxels,[SIMULATION] Forward consistency,1000,voxels,available,matriz_F.npz::matriz_F,Number of reconstruction voxels in the forward matrix.
+nnz,[SIMULATION] Forward consistency,5819,nonzero_entries,available,matriz_F.npz::matriz_F,Non-zero entries in the dense forward matrix.
+sparsity,[SIMULATION] Forward consistency,0.989,ratio,available,matriz_F.npz::matriz_F,1 - nnz / (n_tracks * n_voxels).
+covered_voxels,[SIMULATION] Forward consistency,76,voxels,available,matriz_F.npz::matriz_F,Voxels crossed by at least one ray.
+voxel_coverage_fraction,[SIMULATION] Forward consistency,0.076,ratio,available,matriz_F.npz::matriz_F,covered_voxels / n_voxels.
+track_coverage_fraction,[SIMULATION] Forward consistency,1,ratio,available,matriz_F.npz::matriz_F,Tracks with at least one non-zero voxel intersection / total tracks.
+voxel_hits_per_voxel_stats,[SIMULATION] Forward consistency,"{""max"": 276.0, ""mean"": 5.819, ""median"": 0.0, ""min"": 0.0, ""p95"": 21.0, ""unit"": ""tracks_per_voxel""}",tracks_per_voxel,available,matriz_F.npz::matriz_F,Distribution of the number of rays per voxel.
+voxels_crossed_per_track_stats,[SIMULATION] Forward consistency,"{""max"": 13.0, ""mean"": 11.0, ""median"": 11.0, ""min"": 10.0, ""p95"": 12.0, ""unit"": ""voxels_per_track""}",voxels_per_track,available,matriz_F.npz::matriz_F,Distribution of the number of voxels crossed by each track.
+forward_residual_norm,[SIMULATION] Forward consistency,1.960745e-04,kg/m^2,available,matriz_F.npz::matriz_F + reconstruction + gamma_obs,Unweighted L2 norm of F rho_reco - gamma_obs.
+gamma_mae_g_cm2,[SIMULATION] Forward consistency,1.625961e-07,g/cm^2,available,matriz_F.npz::matriz_F + gamma bundle,Mean absolute forward-model residual after converting kg/m^2 to g/cm^2.
+gamma_rmse_g_cm2,[SIMULATION] Forward consistency,8.524978e-07,g/cm^2,available,matriz_F.npz::matriz_F + gamma bundle,Root-mean-square forward-model residual after converting kg/m^2 to g/cm^2.
+reduced_chi2_gamma,[SIMULATION] Forward consistency,2.391921e-19,ratio,available,datos_para_inversion.npz::W_gamma,Computed from the diagonal sigma implied by W_gamma.
+data_misfit_norm,[SIMULATION] Regularization / Bayesian diagnostics,1.960745e-04,kg/m^2,available,matriz_F.npz::matriz_F + gamma bundle,Unweighted L2 data misfit in gamma units.
+regularization_norm,[SIMULATION] Regularization / Bayesian diagnostics,17.604369,g/cm^3,available,densidad_reconstruida.npz::rho_hat + prior,L2 norm of rho_reco - rho_prior in density units converted to g/cm^3.
+prior_norm,[SIMULATION] Regularization / Bayesian diagnostics,50.280215,g/cm^3,available,datos_para_inversion.npz::rho_prior,L2 norm of the serialized prior density vector converted to g/cm^3.
+lambda_selection_method,[FUTURE WORK] Missing inputs and non-closed metrics,,,future_work,densidad_reconstruida.npz,The reconstruction output does not serialize the lambda selection method.
+posterior_uncertainty_status,[FUTURE WORK] Missing inputs and non-closed metrics,,,future_work,densidad_reconstruida.npz,No posterior covariance consistent with the reconstruction grid was serialized.
+l_curve_points,[FUTURE WORK] Missing inputs and non-closed metrics,,points,future_work,missing,No lambda sweep or L-curve file was found in the selected bundle.

@@ -1,0 +1,8 @@
+diagnostic,status,required_input
+experimental_hod2019_occupancy,UNAVAILABLE,Hod2019 event-level `observed_channel`
+experimental_hod2018_occupancy_same_events,UNAVAILABLE,Hod2018 event-level `hod2018_observed_channel`
+projected_tracks_on_hod2019,UNAVAILABLE,"track projections `projected_x_mm`, `projected_y_mm` and measured Hod2019 placement"
+expected_vs_observed_channel_matrix,UNAVAILABLE,event-level `expected_channel` and `observed_channel`
+experimental_efficiency_by_channel,UNAVAILABLE,event-level `expected_channel` and `observed_channel`
+experimental_Q_by_channel,UNAVAILABLE,event-level `observed_channel` and `hod2019_q_adcns`
+missing_signal_for_expected_crossing,UNAVAILABLE,"event-level `geometric_crossing_hod2019`, `expected_channel`, and `hod2019_signal`"

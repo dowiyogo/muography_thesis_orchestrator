@@ -1,0 +1,173 @@
+\section{Forward Model and Inversion}
+
+\begin{frame}{Sparse DDA forward operator \tagsim}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\textbf{System matrix $F$ [cm] (path lengths):}
+\begin{itemize}
+  \item Rows: pixel-pair trajectories; columns: voxels.
+  \item DDA ray traversal: only crossed voxels filled.
+  \item Build time: 1.19 s (DDA) vs 164.88 s (Python ref).
+  \item Speedup: $137.98\times$.
+\end{itemize}
+\textbf{Forward relation:} $\gamma = F\rho$ [g/cm$^2$] = [cm][g/cm$^3$]\\
+\textbf{Consequence:} fast $F$ supports practical geometry-perturbed forward-model studies.
+
+\footnotesize \tagsim\ Source: \texttt{REPORT\_phaseC1.md} characterization Phase C-1.
+\end{column}
+\begin{column}{0.49\textwidth}
+\centering
+\includegraphics[width=\linewidth]{phaseC1_borehole_distance_curve.png}
+
+\footnotesize \tagsim\ Aggregated $Z$-significance vs target distance [m].\\
+5$\sigma$ at 19.5 m; 30-day exposure; 2 m cavity in 2.7 g/cm$^3$ host.
+\end{column}
+\end{columns}
+\note{%
+\textbf{Idea central.}
+$F$ es la matriz que conecta densidades con opacidades: $\gamma = F\rho$.
+Cada fila de $F$ corresponde a un rayo (par de p\'{i}xeles);
+cada columna a un v\'{o}xel.
+El elemento $F_{ij}$ es la longitud [cm] del rayo $i$ dentro del v\'{o}xel $j$.
+El algoritmo DDA llena solo los v\'{o}xeles cruzados, por eso la matriz es dispersa.
+\par\medskip
+\textbf{Qu\'{e} decir.}
+``Si un rayo cruza un v\'{o}xel de 2 cm con densidad $\rho$, ese v\'{o}xel
+aporta $2\,\text{cm} \times \rho$ g/cm$^2$ a la opacidad total del rayo.
+La matriz $F$ codifica esa geometr\'{i}a para todos los pares.
+DDA es 138 veces m\'{a}s r\'{a}pido que el m\'{e}todo de referencia en Python,
+lo que hace pr\'{a}cticos los estudios de geometr\'{i}a perturbada.''
+\par\medskip
+\textbf{No afirmar.}
+No decir que $F$ incluye dispersi\'{o}n m\'{u}ltiple.
+No decir que hay incertidumbre sistem\'{a}tica en $F$ calculada.
+\par\medskip
+\textbf{Si preguntan por dispersi\'{o}n m\'{u}ltiple:}
+``No est\'{a} incluida. Es una limitaci\'{o}n expl\'{i}cita de este prototipo,
+listada en la diapositiva de limitaciones.''
+\par\medskip
+\textbf{En simple.}
+``$F$ es una tabla que dice: si la densidad en cada pedacito del espacio es $\rho$,
+el rayo que pasa por ah\'{i} ver\'{a} esta opacidad total.''
+}
+\end{frame}
+
+\begin{frame}{MAP inversion workflow: implemented prototype \tagsim}
+\textbf{Concept:} the inversion combines opacity, geometry, and a geological prior.
+
+\large
+\[
+\hat{\rho} =
+\arg\min_\rho
+(\gamma-F\rho)^T W_\gamma(\gamma-F\rho)
++ \lambda(\rho-\rho_0)^T R(\rho-\rho_0)
+\]
+
+\vspace{-0.05cm}
+\normalsize
+\begin{itemize}
+  \item $\gamma$ [g/cm$^2$] modeled opacity; $F$ [cm] system matrix.
+  \item $W_\gamma$: Poisson-weighted inverse-variance matrix.
+  \item $\lambda$ (dimensionless): regularization strength, selected via L-curve.
+  \item $\rho_0=2.7$ g/cm$^3$: homogeneous host-rock prior (thesis scenario).
+  \item $R=I$: Tikhonov shrinkage.
+\end{itemize}
+\footnotesize \tagsim\ MAP inversion prototype; $\lambda=0.1$ (auto-selected).\\
+\tagongoing\ Shared-grid integration and posterior-covariance propagation remain follow-up work.
+\note{%
+\textbf{Idea central.}
+Queremos reconstruir $\rho$ (densidad 3D) a partir de $\gamma$ (opacidades).
+El problema es subdeterminado: m\'{a}s inc\'{o}gnitas que datos \'{u}tiles.
+El prior $\rho_0$ y el par\'{a}metro $\lambda$ estabilizan la soluci\'{o}n.
+MAP da la estimaci\'{o}n m\'{a}s probable bajo datos + prior geol\'{o}gico.
+\par\medskip
+\textbf{Glosario r\'{a}pido de la ecuaci\'{o}n.}
+$\rho$ [g/cm$^3$]: densidad en cada v\'{o}xel -- lo que queremos encontrar.
+$\hat{\rho}$: la estimaci\'{o}n MAP de esa densidad.
+$\gamma$ [g/cm$^2$]: opacidad de cada rayo = materia integrada a lo largo del rayo.
+$F$ [cm]: matriz geom\'{e}trica. Fila $i$ = rayo $i$; columna $j$ = v\'{o}xel $j$;
+$F_{ij}$ = longitud del rayo $i$ dentro del v\'{o}xel $j$.
+La relaci\'{o}n $\gamma = F\rho$ dice: opacidad = densidad $\times$ longitud, sumada
+sobre v\'{o}xeles cruzados.
+$W_\gamma$: pesos de confianza por par (inversa de la varianza Poisson).
+$\rho_0 = 2.7$ g/cm$^3$: prior geol\'{o}gico = roca homog\'{e}nea est\'{a}ndar.
+$\lambda = 0.1$: balance entre confiar en los datos vs.\ forzar hacia el prior.
+$R = I$: regularizaci\'{o}n Tikhonov simple (sin correlaciones espaciales en el prior).
+\par\medskip
+\textbf{Qu\'{e} decir.}
+``La inversi\'{o}n hace el camino inverso de $\gamma = F\rho$:
+desde opacidades medidas hacia densidad 3D.
+Como hay poca cobertura, necesitamos un prior.
+$\lambda=0.1$ significa que confiamos bastante en los datos
+pero no nos alejamos demasiado de roca est\'{a}ndar.''
+\par\medskip
+\textbf{No afirmar.}
+No decir que esto es una inversi\'{o}n bayesiana completa con covarianza posterior.
+No decir que MAP aqu\'{i} es equivalente a Bayes completo.
+No decir que el resultado es una densidad validada experimentalmente.
+\par\medskip
+\textbf{Si preguntan si MAP es lo mismo que Bayes:}
+``MAP es la estimaci\'{o}n puntual: el m\'{a}ximo de la posterior.
+Bayes completo dar\'{i}a toda la distribuci\'{o}n posterior, incluyendo la incertidumbre.
+Eso queda como trabajo futuro.''
+\par\medskip
+\textbf{En simple.}
+``Buscamos la imagen de densidad que mejor explica lo que el detector ve,
+sin alejarnos demasiado de lo que esperamos de roca normal.
+$\lambda$ dice cu\'{a}nto nos aferramos al prior.''
+}
+\end{frame}
+
+\begin{frame}{Smoke-test reconstruction output \tagsim}
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}
+\textbf{Current result:} the reconstruction path runs end to end inside the 3D inversion smoke test.
+\begin{itemize}
+  \item $\rho_0=2.7$ g/cm$^3$ host, cavity $\rho=0$ g/cm$^3$.
+  \item $\lambda=0.1$ (L-curve auto-selected).
+  \item Contrast recovery fraction (CRF): 3.2\%.
+  \item Only 6.7\% of voxels are covered by any track.
+\end{itemize}
+\begin{alertblock}{\small Interpretation}
+\footnotesize CRF=3.2\% means this benchmark does \textbf{not yet recover the cavity contrast}. The figure is a reconstruction smoke test, not a field-readiness result.
+\end{alertblock}
+\end{column}
+\begin{column}{0.43\textwidth}
+\centering
+\includegraphics[width=0.93\linewidth]{true_vs_reco_smoke.png}
+
+\footnotesize \tagsim\ 3D inversion smoke test; config: \texttt{thesis\_scenario.yaml}.\\
+True vs reconstructed density [g/cm$^3$].
+\end{column}
+\end{columns}
+\note{%
+\textbf{Idea central.}
+CRF = 3.2\% significa que la inversi\'{o}n recupera apenas el 3.2\% del contraste
+real de la cavidad.
+Con solo el 6.7\% de los v\'{o}xeles cubiertos por alg\'{u}n rayo,
+la reconstrucci\'{o}n no puede localizar bien la anomal\'{i}a.
+Esto es un smoke test -- verificaci\'{o}n de que el pipeline corre
+de extremo a extremo -- no un resultado de campo.
+\par\medskip
+\textbf{Qu\'{e} decir.}
+``El pipeline corre de extremo a extremo: entra la geometr\'{i}a, sale una
+imagen de densidad. Pero con 500 trayectorias cubriendo apenas el 6.7\%
+de los v\'{o}xeles, el contraste de la cavidad queda casi invisible.
+CRF=3.2\% es honesto: la cavidad no se recupera bien en este benchmark.
+El objetivo aqu\'{i} es mostrar que el pipeline existe, no que la cavidad ya se detecta.''
+\par\medskip
+\textbf{No afirmar.}
+No decir que la cavidad se detecta.
+No decir que el pipeline est\'{a} validado para campo.
+No decir que el CRF subir\'{i}a solo cambiando $\lambda$.
+\par\medskip
+\textbf{Si preguntan por qu\'{e} el CRF es tan bajo:}
+``Porque la cobertura es baja: 500 trayectorias en una grilla de miles de v\'{o}xeles
+dejan la mayor\'{i}a sin datos. Para subir el CRF hay que aumentar la exposici\'{o}n
+o mejorar el dise\~{n}o de la grilla de rayos.''
+\par\medskip
+\textbf{En simple.}
+``El pipeline arranca y termina. Pero la imagen es borrosa porque hay
+muy pocos rayos para cubrir todo el volumen.''
+}
+\end{frame}

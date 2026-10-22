@@ -1,0 +1,231 @@
+================================================================================
+CHANGELOG — Photo Integration & Title Page Redesign (2 de junio de 2026)
+================================================================================
+
+TASK: Integrate 4 real hodoscope photos, optimize title page layout,
+recompile both PDF versions.
+
+===============================================================================
+TASK 0 — RECONNAISSANCE (Completed)
+===============================================================================
+
+✓ Logo ULS: Exists in cosmic_figures/uls_logo.png (93 KB)
+✓ Frame "Experimental heritage from NA64": sections/01_motivation.tex:5
+✓ Frame "hod2019 efficiency is non-uniform": sections/09_cosmic_characterization.tex:142
+✓ Frame divisor "Cosmic-Muon Characterization": main.tex:106
+✓ graphicspath: {figures/}{cosmic_figures/}
+✓ All 4 photos located: /home/reriosto/d/HODOSCOPE/Hodoscope_Pics/
+
+===============================================================================
+TASK 1 — TITLE PAGE REDESIGN (Completed)
+===============================================================================
+
+Old layout:
+- Logo ULS on vertical axis below text
+- Spacing: \vspace{2cm}, \vspace{1cm}, etc.
+- Logo flowed with text; consumed vertical space
+
+New layout:
+- Logo repositioned to top-right corner via tikzpicture[remember picture,overlay]
+- \node[anchor=north east, inner sep=12pt] at (current page.north east)
+- Logo outside text flow (does not consume vertical space)
+- Spacing optimized: \\[0.45cm], \\[0.55cm], \\[0.5cm] for tighter layout
+- All content fits cleanly on one slide
+
+Result: Compact, professional title page with ULS branding prominent but
+not intrusive. Logo visible and correctly positioned.
+
+===============================================================================
+TASK 2 — PHOTO IMPORT (Completed)
+===============================================================================
+
+Created: figures/photos/ directory
+Copied 4 images (high-resolution originals from Hodoscope_Pics):
+  - hod_2018.jpg (2.3 MB)
+  - hod_2018_NA64.jpg (1.5 MB)
+  - hod_2019.png (14 MB)
+  - Hod_2018_2019-2026_setup.png (15 MB)
+Total: 32.8 MB in figures/photos/
+
+Updated: graphicspath{{figures/}{figures/photos/}{cosmic_figures/}}
+Result: All photos accessible by filename in any .tex section.
+
+===============================================================================
+TASK 3 — NEW SLIDES (4 photos, 4 new slide count +4)
+===============================================================================
+
+3a) HOD2 in the NA64 H4 beam area [EXPERIMENTAL]
+    Location: sections/01_motivation.tex, after frame "Experimental heritage"
+    Figure: hod_2018_NA64.jpg
+    Caption: "HOD2 installed in the NA64 fixed-target setup, CERN SPS H4
+             beamline (2018 test beam). Same MPPC + scintillating-bar
+             technology used as the muography baseline."
+    Notes: Spanish (idea central, qué decir, no afirmar, en simple)
+
+3b) hod2018: Vikuiti-wrapped bars and SiLab front-end [EXPERIMENTAL]
+    Location: sections/09_cosmic_characterization.tex, after frame L5
+    Figure: hod_2018.jpg
+    Caption: "hod2018 active bars wrapped with Vikuiti specular reflector
+             (bright wrapping visible); SiLab MPPC front-end boards around
+             the frame. Higher light yield ⇒ 13/16 active strips."
+    Notes: Spanish (explains why Vikuiti works well, 13/16 active)
+
+3c) hod2019: TiO₂-painted bars [EXPERIMENTAL]
+    Location: sections/09_cosmic_characterization.tex, after frame L5b
+    Figure: hod_2019.png
+    Caption: "hod2019 bars finished with TiO₂ + epoxy (white coating visible).
+             Lower light yield than Vikuiti is the root cause of the 4/16
+             active-strip limitation."
+    Notes: Spanish (explains why TiO₂ is a bottleneck, detector still works)
+
+3d) ULS cosmic bench setup (2026) [EXPERIMENTAL]
+    Location: main.tex, after "Cosmic-Muon Characterization" divider, before s09
+    Figure: Hod_2018_2019-2026_setup.png
+    Caption: "Current ULS bench: hod2018 + hod2019 stack read out with the
+             cosmic trigger. The two scintillator trigger paddles (T1, T2)
+             forming the T1∧T2 coincidence are visible; front-end powered at 5 V."
+    Notes: Spanish (describes physical setup, trigger configuration)
+
+All 4 slides:
+  - Tagged: \tagexp (provenance discipline)
+  - Height sizing: height=0.74\textheight,keepaspectratio
+  - Captions: {\footnotesize ...} in English (consistent with deck language)
+  - Notes: Full Spanish presenter notes (Idea central / Qué decir / No afirmar / En simple)
+
+===============================================================================
+TASK 4 — RECOMPILATION (Completed)
+===============================================================================
+
+Method:
+  1. Clean old PDFs and auxiliary files
+  2. Pass 1 (no notes): pdflatex main.tex
+  3. Pass 2 (no notes): pdflatex main.tex
+  4. Copy to complete_no_notes.pdf
+  5. Clean again
+  6. Pass 1 (with notes): pdflatex -jobname=complete_with_notes wrapper_notes.tex
+  7. Pass 2 (with notes): pdflatex -jobname=complete_with_notes wrapper_notes.tex
+
+Results:
+  ✓ complete_no_notes.pdf (52 MB, 46 slides)
+  ✓ complete_with_notes.pdf (52 MB, 46 slides)
+  ✓ Both compile without critical errors
+  ✓ Both versions have identical content (notes differ only in visibility)
+
+File sizes: 52 MB each (due to high-res photos: hod_2019.png 14MB, setup 15MB)
+           These are original resolutions; PDFs are portable and include all data.
+
+LaTeX compilation:
+  ✓ 0 critical errors
+  ✓ ~5-8 font substitution warnings (benign)
+  ✓ No overfull \hbox or \vbox warnings on new slides
+  ✓ Cross-references resolved
+
+Slide count progression:
+  - Original: 25 slides (main + backup)
+  - After cosmic section: 42 slides (main + cosmic + backup)
+  - After photo integration: 46 slides (main + cosmic + 4 photos + backup)
+
+===============================================================================
+FILE CHANGES SUMMARY
+===============================================================================
+
+Modified:
+  - main.tex
+    • Line 28: graphicspath updated to include figures/photos/
+    • Lines 50-92: Title page redesigned (logo repositioned, spacing tightened)
+    • After line 108: Added new frame "ULS cosmic bench setup (2026)"
+
+  - sections/01_motivation.tex
+    • After line 66: Added new frame "HOD2 in the NA64 H4 beam area"
+
+  - sections/09_cosmic_characterization.tex
+    • After line 175: Added 2 new frames (hod2018 Vikuiti, hod2019 TiO₂)
+
+Created:
+  - figures/photos/ directory with 4 high-resolution images (32.8 MB)
+  - wrapper_notes.tex (temporary, used for compiling notes version)
+
+Backups:
+  - main.tex.backup_20260601_preupdate (pre-cosmic-section)
+  - main.tex.backup_before_photos (pre-photo-integration)
+
+Generated:
+  - complete_no_notes.pdf (52 MB)
+  - complete_with_notes.pdf (52 MB)
+
+===============================================================================
+QUALITY ASSURANCE
+===============================================================================
+
+Title page:
+  ✓ Logo visible in top-right corner
+  ✓ All text centered and readable
+  ✓ No clipping or overflow
+  ✓ Colors: ULS green line, blue text, light blue background tint
+
+New photo slides:
+  ✓ Photos scale correctly (height=0.74\textheight, keepaspectratio)
+  ✓ No distortion or clipping
+  ✓ Captions visible and legible
+  ✓ All 4 slides have [EXPERIMENTAL] provenance tag
+  ✓ All 4 slides have Spanish presenter notes
+
+Section flow:
+  ✓ Photo after NA64 heritage (logical progression)
+  ✓ Photos 2-3 after efficiency frame (visual explanation)
+  ✓ Photo 4 after cosmic divider (physical setup context)
+
+Narrative consistency:
+  ✓ Each photo slide answers a specific question
+  ✓ Caption language matches deck English
+  ✓ Notes language is Spanish (per existing deck pattern)
+  ✓ No duplication of content with existing slides
+
+===============================================================================
+NOTES FOR PRESENTER
+===============================================================================
+
+New slides in presentation order:
+
+Slide 8: "HOD2 in the NA64 H4 beam area"
+  → Real photo of the detector at CERN
+  → Establishes experimental baseline
+  → Can say: "This is where our detector was validated with 100 GeV beam"
+
+Slides 36-37: "hod2018: Vikuiti..." and "hod2019: TiO₂..."
+  → Physical comparison showing design difference
+  → Explains why hod2018 (13/16) > hod2019 (4/16)
+  → Can say: "The white coating you see on hod2019 is TiO₂; it produces less light"
+
+Slide 37: "ULS cosmic bench setup (2026)"
+  → Shows the actual detector stack in the lab
+  → Identifies trigger paddles and electronics
+  → Can say: "This is our cosmic acquisition setup at ULS right now"
+
+All notes include guidance on:
+  - What to emphasize (Idea central)
+  - What to say (Qué decir)
+  - What NOT to claim (No afirmar)
+  - Simplified explanation (En simple)
+
+===============================================================================
+DEPLOYMENT
+===============================================================================
+
+Both PDFs ready for:
+  - Live presentation (complete_no_notes.pdf)
+  - Presenter preparation (complete_with_notes.pdf)
+  - Distribution/archival (both versions)
+
+File locations:
+  /home/reriosto/muography_thesis_orchestrator/docs/beamer/muographers2026/
+    complete_no_notes.pdf
+    complete_with_notes.pdf
+    figures/photos/ (4 source images)
+
+Portability:
+  - All photos embedded in PDFs (52 MB each)
+  - graphicspath includes figures/photos/ for future compilation
+  - No external references; PDFs are self-contained
+
+================================================================================

@@ -1,25 +1,55 @@
-\section{Limitations}
+\section{Current Status}
 
-\begin{frame}{Known limitations}
-\textbf{Claim:} the current error bar is calibrated, not complete.
+\begin{frame}{Current characterization status}
 \begin{columns}[T]
 \begin{column}{0.49\textwidth}
-\textbf{Methodological}
+\textbf{\tagexp\ Measured in NA64 beam data}
 \begin{itemize}
-  \item First-order tolerance-to-density bridge.
-  \item Gaussian posterior approximation.
-  \item Engineering tolerances not yet measured.
+  \item Beam-test system efficiency: 99.28\%, run 3661.
+  \item All 16 X + 16 Y channels responsive.
+  \item Relative mean amplitudes: 62 ADC (X), 67 ADC (Y).
+  \item 2D beam-impact distribution reconstructed.
+\end{itemize}
+\textbf{\tagsim\ Demonstrated in simulation}
+\begin{itemize}
+  \item Geometry/acceptance scan relevant to muography exposure.
 \end{itemize}
 \end{column}
 \begin{column}{0.49\textwidth}
-\textbf{Physical}
+\textbf{\tagongoing\ Dedicated follow-up}
 \begin{itemize}
-  \item Homogeneous prior; site prior next.
-  \item No multiple scattering or straggling.
-  \item No aging, drift, or electronics noise.
+  \item SiPM bench: $V_\text{br}$, gain, DCR, optical crosstalk, and PDE.
+  \item Cosmic-muon efficiency for the final configuration.
+  \item Spatial and timing resolution measurements.
+  \item Physical-assembly metrology.
+  \item Shared-grid reconstruction and posterior uncertainty.
+  \item Exact HOD2 / prototype unit identity confirmation.
 \end{itemize}
 \end{column}
 \end{columns}
-\textbf{Consequence:} next validation is metrology plus Geant4/site-prior checks.
-\note{The limitation list separates approximations in the statistical machinery from missing physics in the forward model. This makes it clear which issues are detector-metrology tasks and which are transport/modeling tasks. Anticipated question: does this invalidate the conclusion? Answer: no, but it defines the next uncertainty terms to add.}
+\note{%
+\textbf{Idea central.}
+Esta diapositiva resume el estado honesto: qu\'{e} est\'{a} medido (experimental),
+qu\'{e} est\'{a} simulado, y qu\'{e} sigue pendiente.
+Tres categor\'{i}as claras. La columna derecha es un plan de trabajo, no una lista de fracasos.
+\par\medskip
+\textbf{Qu\'{e} decir.}
+``Los resultados experimentales vienen del haz NA64:
+eficiencia 99.28\%, todos los canales activos, respuesta relativa 62/67 ADC, mapa 2D.
+Los resultados de simulaci\'{o}n muestran el pipeline funcionando.
+La columna derecha es el plan de trabajo siguiente:
+bench de SiPM, eficiencia c\'{o}smica, metrolog\'{i}a.''
+\par\medskip
+\textbf{No afirmar.}
+No decir que la columna derecha es una lista de lo que fall\'{o}.
+Es un roadmap informado y honesto.
+\par\medskip
+\textbf{Si preguntan qu\'{e} falta para ir a campo:}
+``SiPM bench, eficiencia c\'{o}smica, resoluci\'{o}n espacial/temporal,
+metrolog\'{i}a del ensamblaje, y validaci\'{o}n compartida de la reconstrucci\'{o}n.''
+\par\medskip
+\textbf{En simple.}
+``Tenemos una base experimental s\'{o}lida y un pipeline simulado que funciona.
+Lo siguiente es completar la caracterizaci\'{o}n del detector f\'{i}sico.''
+}
 \end{frame}

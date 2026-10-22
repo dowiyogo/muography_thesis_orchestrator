@@ -1,0 +1,161 @@
+\section{Detector Characterization}
+
+\begin{frame}{Beam-test system efficiency: 99.28\% \tagexp}
+\begin{columns}[T]
+\begin{column}{0.45\textwidth}
+\textbf{Beam-test system efficiency, run 3661:}
+\[
+  \varepsilon = \mathbf{99.28\%}
+\]
+\textbf{Definition:}
+\[
+\frac{N(\text{S2} \wedge \text{HOD2})}{N(\text{S2})}
+\]
+\end{column}
+\begin{column}{0.51\textwidth}
+\begin{itemize}
+  \item 126\,307 total events.
+  \item 100 GeV $e^-$, CERN H4, near-normal incidence.
+  \item S2 $>$ 700 ADC.
+  \item HOD2 hit $\equiv$ any X-strip $\wedge$ Y-strip $>$ 50 ADC.
+  \item Robust response under controlled NA64 beam conditions.
+\end{itemize}
+\end{column}
+\end{columns}
+
+\begin{alertblock}{\small Caveat}
+\footnotesize This is a beam-test system efficiency, not a cosmic-muon efficiency.\\
+\tagfuture\ A dedicated cosmic-muon measurement is still required for the final muography configuration.
+\end{alertblock}
+\note{%
+\textbf{Idea central.}
+El 99.28\% es la fracci\'{o}n de eventos con trigger S2 en los que HOD2
+tambi\'{e}n registr\'{o} un hit X+Y. Es un resultado experimental cerrado
+bajo condiciones de haz de electrones de 100 GeV. No se extrapola.
+\par\medskip
+\textbf{Qu\'{e} decir.}
+``Cuando el trigger S2 disparaba, HOD2 respond\'{i}a en el 99.28\% de los casos.
+Es una eficiencia de sistema de haz. No es la eficiencia para muones c\'{o}smicos,
+que requiere una medici\'{o}n dedicada.''
+\par\medskip
+\textbf{No afirmar.}
+No decir que es eficiencia para muones c\'{o}smicos.
+No decir que este n\'{u}mero aplica a la configuraci\'{o}n final de muograf\'{i}a.
+No extrapolar a campo.
+\par\medskip
+\textbf{Si preguntan por qu\'{e} no medir con muones:}
+``La medici\'{o}n c\'{o}smica dedicada est\'{a} en la lista de seguimiento.
+El haz nos da la validaci\'{o}n de la tecnolog\'{i}a en condiciones controladas.''
+\par\medskip
+\textbf{En simple.}
+``Casi no pierde golpes bajo condiciones de haz controlado.
+Para muones c\'{o}smicos, falta la medici\'{o}n dedicada.''
+}
+\end{frame}
+
+\begin{frame}{Relative response across active channels \tagexp}
+\begin{columns}[T]
+\begin{column}{0.43\textwidth}
+\textbf{Run 3661 channel response:}
+\begin{itemize}
+  \item Mean amplitude (raw SADC):
+    \begin{itemize}
+      \item HOD2X: $62 \pm 86$ ADC
+      \item HOD2Y: $67 \pm 60$ ADC
+    \end{itemize}
+  \item All 16 X + 16 Y channels active.
+  \item Entries (X): 1\,277\,597; (Y): 1\,192\,842.
+\end{itemize}
+\begin{block}{\small Interpretation}
+\footnotesize Relative response characterization across channels, not a complete absolute SiPM calibration.
+\end{block}
+\end{column}
+\begin{column}{0.54\textwidth}
+\centering
+\includegraphics[width=\linewidth]{hod2_strip_hits_X.png}
+
+\footnotesize \tagexp\ Beam profile: hits per X-strip (amp $>$ 50 ADC).\\
+Beam centred at strip $\sim$8 ($\approx$16--17 mm).\\
+Credit: R.\ Carrera; P.\ Ulloa et al.; NA64.
+\end{column}
+\end{columns}
+\note{%
+\textbf{Idea central.}
+Los 32 canales (16X + 16Y) estaban activos. Las amplitudes 62/67 ADC son
+valores relativos del SADC, no calibraciones absolutas de SiPM.
+El perfil de hits en X confirma que el haz estaba centrado alrededor de la tira 8.
+\par\medskip
+\textbf{Qu\'{e} decir.}
+``Todos los canales respondieron. La amplitud media var\'{i}a entre canales
+pero todos est\'{a}n activos. Los 62/67 ADC son relativos, no son una calibraci\'{o}n
+absoluta de ganancia ni de eficiencia de detecci\'{o}n de fotones.''
+\par\medskip
+\textbf{No afirmar.}
+No presentar las amplitudes como calibraci\'{o}n SiPM completa.
+No decir que hay ganancia absoluta medida.
+\par\medskip
+\textbf{En simple.}
+``Todos los canales funcionan y el haz se ve centrado en el detector.
+Esto confirma que el hodoscopio opera correctamente.''
+}
+\end{frame}
+
+% ─── Frame 3: 2D hit map / active-area imaging ───────────────────────────────
+
+\begin{frame}{2D hit map: active-area imaging \tagexp}
+\begin{columns}[T]
+\begin{column}{0.50\textwidth}
+\textbf{Experimental result:} the compact active area reconstructs the beam impact distribution.
+\begin{itemize}
+  \item Active area: $\approx33\times33$ mm$^2$ (design).
+  \item Beam spot mean: $(16.8,\;15.3)$ mm.
+  \item Beam spot Std Dev: $(5.0,\;5.7)$ mm.\\
+        \textbf{This is beam width, not spatial resolution.}
+  \item 117\,700 reconstructed 2D hits.
+  \item Position algorithm: nearest-neighbour on port 3 strips (2 mm pitch, 16 strips).
+\end{itemize}
+\begin{block}{\small Reconstruction note}
+\footnotesize Two physically offset layers (port 3 + port 5, 2 mm pitch each) provide a design effective granularity of 1 mm over 31 bins.
+\textbf{This map uses port 3 only.}
+\tagongoing\ Combined dual-port reconstruction is a follow-up check.
+\end{block}
+\end{column}
+\begin{column}{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]{hod2_2d_hitmap.png}
+
+\footnotesize \tagexp\ HOD2 2D hit map, run 3661, port 3.\\
+Axes: position [mm]; colour: entries/bin.\\
+Analysis: R.\ Carrera, 25 May 2026.\\
+Detector: P.\ Ulloa et al.\ (Chilean team), NA64.\\
+Data: NA64 Collaboration, 2018 H4, CERN SPS.
+\end{column}
+\end{columns}
+\note{%
+\textbf{Idea central.}
+El mapa 2D muestra la distribuci\'{o}n de impacto del haz sobre el \'{a}rea activa.
+La dispersi\'{o}n (5 mm en X, 5.7 mm en Y) es el tama\~{n}o del haz, no la
+resoluci\'{o}n del detector. El algoritmo de posici\'{o}n es vecino m\'{a}s cercano
+en el puerto 3, lo que produce la estructura de rejilla visible.
+\par\medskip
+\textbf{Qu\'{e} decir.}
+``Este mapa reconstruye d\'{o}nde golpea el haz. La estructura de grilla viene
+del algoritmo de vecino m\'{a}s cercano con separaci\'{o}n de 2 mm entre tiras.
+La dispersi\'{o}n de 5 mm es el tama\~{n}o del haz de electrones, no la
+resoluci\'{o}n espacial del detector.''
+\par\medskip
+\textbf{No afirmar.}
+No decir que 5 mm es la resoluci\'{o}n del detector.
+No decir que la resoluci\'{o}n espacial est\'{a} medida.
+No decir que la reconstrucci\'{o}n dual-puerto est\'{a} completa.
+\par\medskip
+\textbf{Si preguntan por la resoluci\'{o}n real:}
+``A\'{u}n no est\'{a} determinada desde estos datos.
+La desviaci\'{o}n est\'{a}ndar refleja el tama\~{n}o del haz.
+La resoluci\'{o}n requiere trayectorias de referencia independientes.''
+\par\medskip
+\textbf{En simple.}
+``Vemos d\'{o}nde peg\'{o} el haz sobre el detector.
+La borrosidad es el haz, no una limitaci\'{o}n del hodoscopio.''
+}
+\end{frame}

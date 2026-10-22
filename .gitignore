@@ -55,3 +55,11 @@ docs/beamer/*.pdf
 __pycache__/
 .pytest_cache/
 *:Zone.Identifier
+
+# Large photos and root acceptance plot duplicates
+docs/beamer/muographers2026/figures/photos/*.png
+heatmap_muon_density_z0.png
+heatmap_muon_density_z98.png
+summary_acceptance_viz.txt
+trigger_acceptance_3D.png
+trigger_acceptance_XZ.png

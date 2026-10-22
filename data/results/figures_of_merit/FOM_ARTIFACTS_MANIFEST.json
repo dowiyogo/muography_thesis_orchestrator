@@ -1,0 +1,116 @@
+{
+  "aggregator": "meiga/characterization/figures_of_merit/run_fom.py",
+  "artifact_root": "data/results/figures_of_merit",
+  "generated_at": "2026-05-31T05:44:38.685162+00:00",
+  "artifacts": [
+    {
+      "path": "fom_summary.csv",
+      "origin": "data/results/figures_of_merit/fom_summary.csv",
+      "copied_at": "2026-05-31T05:44:38.238613+00:00",
+      "size_bytes": 29753,
+      "sha256": "ca725a3941179d69c0b9dafd7fad01fdc106cae1afce5d00a80d6bc7ebb0100d",
+      "used_by": []
+    },
+    {
+      "path": "fom_summary.json",
+      "origin": "data/results/figures_of_merit/fom_summary.json",
+      "copied_at": "2026-05-31T05:44:38.277003+00:00",
+      "size_bytes": 76032,
+      "sha256": "392b9f659420832c1b7428428168d05c08a03d3c27c4ff7b07586b36c059efbb",
+      "used_by": [
+        "markdown_report"
+      ]
+    },
+    {
+      "path": "fom_report.md",
+      "origin": "data/results/figures_of_merit/fom_report.md",
+      "copied_at": "2026-05-31T05:44:38.311820+00:00",
+      "size_bytes": 35350,
+      "sha256": "293b4cb430666647ce3eb8488602b1d5f5c3ee7f84c4d16947ca54a41024616f",
+      "used_by": [
+        "markdown_report"
+      ]
+    },
+    {
+      "path": "figures/fom_vs_D.pdf",
+      "origin": "data/results/figures_of_merit/figures/fom_vs_D.pdf",
+      "copied_at": "2026-05-31T05:44:38.355989+00:00",
+      "size_bytes": 18074,
+      "sha256": "ab94b3c0785f771b5058c8bb5530d34a8d5ea0ab0f21b8a214e7283e7b18bf51",
+      "used_by": []
+    },
+    {
+      "path": "figures/fom_vs_D.png",
+      "origin": "data/results/figures_of_merit/figures/fom_vs_D.png",
+      "copied_at": "2026-05-31T05:44:38.399767+00:00",
+      "size_bytes": 146664,
+      "sha256": "4e0d109ff1e80bc82c206ce019f2ea7cc38b299edd33c3b20dcf2f89c09423dd",
+      "used_by": [
+        "beamer_backup"
+      ]
+    },
+    {
+      "path": "figures/forward_operator_sparsity.pdf",
+      "origin": "data/results/figures_of_merit/figures/forward_operator_sparsity.pdf",
+      "copied_at": "2026-05-31T05:44:38.441297+00:00",
+      "size_bytes": 10920,
+      "sha256": "ed2962c2cb08c899a7e8102dd0c75d7ef8b8e2efd497ec2f183868a847d2d425",
+      "used_by": []
+    },
+    {
+      "path": "figures/forward_operator_sparsity.png",
+      "origin": "data/results/figures_of_merit/figures/forward_operator_sparsity.png",
+      "copied_at": "2026-05-31T05:44:38.491262+00:00",
+      "size_bytes": 34668,
+      "sha256": "95d7eacd30a58283b556ad71f0f1c5587867dcca8f8a40f35aa15e8620afa3fe",
+      "used_by": [
+        "beamer_backup"
+      ]
+    },
+    {
+      "path": "figures/sensitivity_range_exposure.pdf",
+      "origin": "data/results/figures_of_merit/figures/sensitivity_range_exposure.pdf",
+      "copied_at": "2026-05-31T05:44:38.538345+00:00",
+      "size_bytes": 14598,
+      "sha256": "917ff651775edff1ee69d01fb106e90334a5d9e9b44fa3bd5bcbec6327da17cb",
+      "used_by": []
+    },
+    {
+      "path": "figures/sensitivity_range_exposure.png",
+      "origin": "data/results/figures_of_merit/figures/sensitivity_range_exposure.png",
+      "copied_at": "2026-05-31T05:44:38.587469+00:00",
+      "size_bytes": 94349,
+      "sha256": "88598320090b56379c49b10326472e95119a24e0a2191a8c53fec0deeb609d5c",
+      "used_by": [
+        "beamer_backup"
+      ]
+    },
+    {
+      "path": "figures/tolerance_budget_bar.pdf",
+      "origin": "data/results/figures_of_merit/figures/tolerance_budget_bar.pdf",
+      "copied_at": "2026-05-31T05:44:38.632460+00:00",
+      "size_bytes": 13719,
+      "sha256": "92b78937eecdb3eedd1957e02d7f636782b25b911eed967c0f280c8af6e798af",
+      "used_by": []
+    },
+    {
+      "path": "figures/tolerance_budget_bar.png",
+      "origin": "data/results/figures_of_merit/figures/tolerance_budget_bar.png",
+      "copied_at": "2026-05-31T05:44:38.678056+00:00",
+      "size_bytes": 45979,
+      "sha256": "76a777dc26954b6aeb79659ab015b6b4356d5c502d5b674c7a8b2a95d818006d",
+      "used_by": [
+        "beamer_backup"
+      ]
+    }
+  ],
+  "missing": [
+    "figures/reconstruction_fom.png"
+  ],
+  "beamer_figures": [
+    "fom_vs_D",
+    "tolerance_budget_bar",
+    "sensitivity_range_exposure",
+    "forward_operator_sparsity"
+  ]
+}

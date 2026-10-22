@@ -1,16 +1,108 @@
-\section{Motivation}
+\section{Motivation and Experimental Heritage}
+
+% ─── NA64 heritage frames ────────────────────────────────────────────────────
+
+\begin{frame}{Experimental heritage from NA64}
+\begin{columns}[T]
+\begin{column}{0.54\textwidth}
+\textbf{Experiment:} NA64, fixed-target at the CERN SPS H4 beamline.
+\begin{itemize}
+  \item 100 GeV electron beam; search for dark sector mediators.
+  \item \textbf{Hod2018 (HOD2):} 16 X + 16 Y MPPC-scintillator strips for beam tracking.
+  \item Built by the Chilean team (P. Ulloa et al.).
+  \item Beam-test characterization of a compact scintillating-bar hodoscope.
+\end{itemize}
+\vspace{0.15cm}
+\textbf{Role in this talk:} HOD2 data provide a controlled beam-test baseline for the detector technology later adapted toward muography.
+
+\vspace{0.15cm}
+\footnotesize \tagexp\ Data: NA64 Collaboration, 2018 H4 test beam, CERN SPS.\\
+Analysis: R.\ Carrera, 25 May 2026.\\
+\tagongoing\ Same detector lineage; exact unit identity/evolution is being checked.
+\end{column}
+\begin{column}{0.43\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.70, >=latex]
+  \fill[gray!12] (-3,0) rectangle (3,3.8);
+  \fill[blue!20,draw=blue!60,thick] (-2.6,0.3) rectangle (-2.0,3.5);
+  \node[font=\tiny,rotate=90] at (-2.3,1.9) {HOD2 (16X+16Y)};
+  \fill[gray!40,draw=gray,thick] (-1.5,0.8) rectangle (-1.1,3.0);
+  \node[font=\tiny,below] at (-1.3,0.8) {S2};
+  \draw[orange!80!black,very thick,->] (-3.2,1.9) -- (-0.5,1.9) node[right,font=\scriptsize] {$100\,\text{GeV}\,e^-$};
+  \fill[green!30,draw=green!60!black,thick] (-0.3,0.2) rectangle (0.5,3.6);
+  \node[font=\tiny,below] at (0.1,0.2) {ECAL};
+  \fill[gray!30,draw=gray,thick] (0.9,0.4) rectangle (2.8,3.4);
+  \node[font=\tiny,below] at (1.85,0.4) {HCAL/SRD};
+  \node[font=\scriptsize,above] at (0,3.9) {H4 beamline (schematic)};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\note{%
+\textbf{Idea central.}
+NA64 es un experimento en el CERN que busca mediadores de sector oscuro.
+El equipo chileno construy\'{o} HOD2, un hodoscopio compacto de barras centelladoras con MPPC,
+para rastrear el haz de electrones de 100 GeV.
+Los datos de ese haz son la base experimental controlada de toda la charla.
+\par\medskip
+\textbf{Qu\'{e} decir.}
+``HOD2 fue construido y operado en el CERN para rastrear part\'{i}culas.
+Sus datos de haz nos dan una validaci\'{o}n experimental real, bajo condiciones
+f\'{i}sicas controladas. A partir de esa tecnolog\'{i}a extendemos el dise\~{n}o hacia
+muograf\'{i}a.''
+\par\medskip
+\textbf{No afirmar.}
+No decir que HOD2 detect\'{o} muones c\'{o}smicos.
+No decir que la eficiencia de haz aplica directamente a muograf\'{i}a.
+No decir que el m\'{o}dulo f\'{i}sico es id\'{e}ntico al prototipo de muograf\'{i}a.
+\par\medskip
+\textbf{Si preguntan si es el mismo detector:}
+``Pertenece a la misma l\'{i}nea tecnol\'{o}gica de barras centelladoras compactas con MPPC.
+La identidad exacta del m\'{o}dulo f\'{i}sico est\'{a} bajo confirmaci\'{o}n.''
+\par\medskip
+\textbf{En simple.}
+``Ese detector naci\'{o} en el CERN para f\'{i}sica de part\'{i}culas.
+Ahora lo adaptamos a muograf\'{i}a, aprovechando los datos reales que ya tenemos.''
+}
+\end{frame}
+
+% ─── Photo: HOD2 in NA64 ────────────────────────────────────────────────
+
+\begin{frame}{HOD2 in the NA64 H4 beam area \tagexp}
+\centering
+\includegraphics[height=0.74\textheight,keepaspectratio]{hod_2018_NA64.jpg}
+\vfill
+{\footnotesize HOD2 installed in the NA64 fixed-target setup, CERN SPS H4 beamline (2018 test beam). Same MPPC + scintillating-bar technology used as the muography baseline.}
+\note{%
+\textbf{Idea central.}
+Foto real de HOD2 en la l\'{i}nea H4 del SPS (CERN).
+El detector que nos da la base experimental operó bajo condiciones controladas de haz
+de 100 GeV. La misma tecnología se extiende ahora a muografía cósmica.
+\par\medskip
+\textbf{Qué decir.}
+``Aquí está el detector HOD2 en el CERN, en la línea H4. Funcionó bajo haz de 100 GeV,
+produjo datos reales que validaron la tecnología de barras centelladoras con MPPC.
+Ahora usamos esa misma línea tecnológica para muografía.''
+\par\medskip
+\textbf{No afirmar.}
+Que sea idéntico al prototipo de muografía (misma línea tecnológica; identidad física en confirmación).
+\par\medskip
+\textbf{En simple.}
+``Aquí está el detector trabajando en el CERN.''
+}
+\end{frame}
+
+% ─── Original motivation frames ──────────────────────────────────────────────
 
 \begin{frame}{Why compact muography?}
 \begin{columns}[T]
 \begin{column}{0.52\textwidth}
-\textbf{Claim:} close targets move geometry into the error budget.
+\textbf{Motivation:} compact instruments make geometry characterization important.
 \begin{itemize}
-  \item Mining targets include veins, cavities, stopes, and pillars.
+  \item Mining targets: veins, cavities, stopes, and pillars.
   \item Boreholes and galleries demand compact, deployable telescopes.
-  \item As aperture shrinks, tolerance errors approach Poisson noise.
+  \item Smaller apertures increase the value of controlled alignment and acceptance studies.
 \end{itemize}
-\textbf{Consequence:} we must characterize the precision floor, not only the count rate.
-% TODO(traceability): requested ore-vein 0.5--2 m, cavity/stope 1--5 m, footprint <10 cm, and mass <50 kg numbers were not found in configs or REPORT files, so they are not shown.
+\textbf{Consequence:} detector response and geometry both matter along the path toward field validation.
 \end{column}
 \begin{column}{0.45\textwidth}
 \centering
@@ -27,42 +119,28 @@
 \end{tikzpicture}
 \end{column}
 \end{columns}
-\note{Large surface muography instruments are usually dominated by exposure, topography, or flux modeling. In a borehole-scale detector, the same mechanical tolerances that look small in the lab can shift the reconstructed ray geometry enough to matter. Anticipated question: why not just make the detector larger? Answer: the intended deployment environment is the constraint; the detector must fit close to the target.}
-\end{frame}
-
-\begin{frame}{Question for this detector}
-\Large\textbf{Where does the precision floor live?}
-
-\vspace{0.7cm}
-\normalsize
-For a hodoscope this compact: detector tolerances, counting statistics, or something else?
-
-\vspace{0.35cm}
-\textbf{Preview:} at 30-day exposure on a close target, $\sigma_D$ is already at the Poisson scale.
-\note{This question sets up the whole talk. The detector may have enough acceptance for the target, but that does not guarantee that the density estimate is limited by counting noise. Anticipated question: what is the observable? Answer: opacity $\gamma$, inferred from the angular count deficit and then inverted to density $\hat{\rho}$.}
-\end{frame}
-
-\begin{frame}{What we built}
-\centering
-\textbf{Claim:} every detector quantity is propagated to density uncertainty.
-
-\vspace{0.35cm}
-\begin{tikzpicture}[node distance=1.3cm, >=latex]
-  \tikzstyle{box}=[draw, rounded corners, align=center, minimum width=1.65cm, minimum height=0.75cm]
-  \node[box] (g) {Geometry};
-  \node[box, right of=g] (to) {$T,\Omega$};
-  \node[box, right of=to] (f) {$F$};
-  \node[box, right of=f] (ga) {$\gamma$};
-  \node[box, right of=ga] (map) {MAP};
-  \node[box, right of=map] (rho) {$\hat{\rho},\sigma_{\hat{\rho}}$};
-  \draw[->] (g) -- (to);
-  \draw[->] (to) -- (f);
-  \draw[->] (f) -- (ga);
-  \draw[->] (ga) -- (map);
-  \draw[->] (map) -- (rho);
-\end{tikzpicture}
-
-\vspace{0.35cm}
-\textbf{Consequence:} the final number is not only ``can we see it?'', but ``what sets the error bar?''
-\note{The point of the orchestrator is the controlled handoff: characterization computes $T$, $\Omega$, tolerance derivatives, and $F$; FUENTES supplies the forward and MAP machinery; the report combines them as NPZ artifacts. Anticipated question: are the two codebases merged? Answer: no, they remain independent and are called through explicit contracts.}
+\note{%
+\textbf{Idea central.}
+El argumento de compacidad es directo: los sondajes y galer\'{i}as mineras limitan
+el tama\~{n}o del instrumento. Un detector peque\~{n}o tiene que compensar con
+geometr\'{i}a bien caracterizada, porque cada muon que pierdes cuenta.
+\par\medskip
+\textbf{Qu\'{e} decir.}
+``En miner\'{i}a subterr\'{a}nea no hay espacio para un telescopio grande.
+La compacidad es una restricci\'{o}n real del entorno, no una elecci\'{o}n arbitraria.
+Por eso la geometr\'{i}a del detector importa: hay que caracterizarla con precisi\'{o}n.''
+\par\medskip
+\textbf{No afirmar.}
+No decir que el prototipo ya est\'{a} en un sondaje.
+No decir que hay resultados de campo.
+No decir que la compacidad est\'{a} optimizada matem\'{a}ticamente.
+\par\medskip
+\textbf{Si preguntan por qu\'{e} no hacer el detector m\'{a}s grande:}
+``El entorno de despliegue (sondaje o galer\'{i}a) limita la huella f\'{i}sica.
+La compacidad es la restricci\'{o}n, no la opci\'{o}n.''
+\par\medskip
+\textbf{En simple.}
+``Cabe donde uno grande no cabe, pero hay que entender bien su geometr\'{i}a
+para no perder informaci\'{o}n.''
+}
 \end{frame}

@@ -1,0 +1,196 @@
+================================================================================
+CHANGELOG — Beamer Final Integration (2 de junio de 2026)
+================================================================================
+
+UPDATE TYPE: Figure replacement + Layout reorganization + Overflow fixes
+
+CHANGES
+=======
+
+1. NEW FIGURES (Integrated from figs_for_beamer_20260531_194219/)
+
+   Replaced with cleaner versions:
+   - poisson_trigger_stats.png → poisson_clean.png (34 KB)
+   - fig7_timesync_confirmed.png → timesync_clean.png (36 KB)
+   - occupancy_hod2019X.png → occupancy_2018_vs_2019.png (18 KB) [shows 13/16 vs 4/16]
+   - Added: map2d_hod2018_XY.png (28 KB, dense 8073-event map)
+   - Added: track_display_candidates.png (23 KB, candidate-level tracks)
+   - Added: track_angles.png (14 KB, for backup)
+
+   OMITTED: map2d_hod2019_XY.png (3 events only, not in main deck)
+
+2. SECTION 09 RESTRUCTURED (8 slides instead of 6)
+
+   Split to avoid overflow and improve clarity:
+
+   L1: Poisson trigger statistics [EXPERIMENTAL]
+       Figure: poisson_clean.png
+
+   L2: hod2018 2D impact map [EXPERIMENTAL]
+       Figure: map2d_hod2018_XY.png (dense, 8073 events)
+       Message: Spatial distribution, spot RMS ~9mm
+
+   L3: hod2018 MIP spectrum [EXPERIMENTAL]
+       Figure: mip_spectrum.png
+       Message: Landau peak, 13/16 strips active
+
+   L4: Time-synchronization test [EXPERIMENTAL] ⭐ KEY
+       Figure: timesync_clean.png
+       Message: Both planes see muon at t=4170 ns (53σ)
+
+   L5: hod2019 efficiency non-uniformity [EXPERIMENTAL]
+       Figure: occupancy_2018_vs_2019.png
+       Message: 4/16 strips active (TiO₂ light-yield)
+
+   L6: Geometric acceptance (side view) [DESIGN/EXPERIMENTAL]
+       Figure: trigger_acceptance_XZ.png
+       Message: f_both=1.27% bottleneck
+
+   L7: Muon density at z=98.4mm [DESIGN/EXPERIMENTAL]
+       Figure: heatmap_muon_density_z98.png
+       Message: Flux concentration diagram
+
+   L8: Tracking attempt & corrective path [EXPERIMENTAL]
+       Figures: track_display_candidates.png + table
+       Message: N_3D=1 expected; Vikuiti → ~1480 projected
+
+3. FIGURE SIZING (Overflow fixes)
+
+   All \includegraphics now use:
+   [width=\linewidth,height=0.72\textheight,keepaspectratio]
+
+   Result: Proper scaling, no cutoff, readable legends
+
+4. MATH MODE & FORMATTING
+
+   Applied throughout:
+   - $\sigma$ instead of sigma (e.g., "53σ above background")
+   - $\Delta$ for differences
+   - $\theta$ for angles ($\cos^2\theta$)
+   - $\lambda$ for rate parameter
+   - $\tau$ for dead time
+
+   Text: \small where needed for dense slides
+
+5. SECTION REORDERING
+
+   Old flow:
+   [Motivation] → [NA64] → [Geometry] → [Simulation] → [Tolerances]
+   → [DDA] → [MAP] → [Limitations] → [Conclusions]
+   → [Cosmic divider] → [Cosmic section] → [Backup divider] → [Backup]
+
+   New flow:
+   [Motivation] → [NA64] → [Geometry] → [Simulation] → [Tolerances]
+   → [DDA] → [MAP] → [Limitations]
+   → [Cosmic divider] → [Cosmic section (8 slides)]
+   → [Conclusions/Take-home]
+   → [Backup divider] → [Backup material]
+
+   Rationale: Cosmic data validates detector → conclusions synthesize findings
+   → Backup contains exploratory/illustrative content
+
+6. BACKUP DIVIDER
+
+   Large centered "Backup" frame now cleanly separates main presentation
+   from fom_backup and fuentes_backup sections
+
+BACKUP CLEANUP
+==============
+
+All slides with "Backup" in title now appear AFTER the "Backup" divider.
+track_angles.png placed in backup section only (not in main flow).
+No backup content appears before the divider.
+
+PDF OUTPUT
+==========
+
+Two versions generated from identical .tex source:
+
+complete_no_notes.pdf       4.6 MB    42 slides
+complete_with_notes.pdf     4.6 MB    42 slides + presenter notes (right column)
+
+Both compiled with 2 pdflatex passes, full reference resolution.
+
+TESTING
+=======
+
+✓ 42 total slides (vs 40 prior)
+✓ All figures render without clipping
+✓ All math symbols display correctly
+✓ Cosmic section flows logically before conclusions
+✓ Backup divider visually clear
+✓ No overflow warnings in LaTeX log
+✓ Cross-references resolved
+✓ Speaker notes present in complete_with_notes.pdf
+
+FILE INVENTORY
+==============
+
+Updated files:
+  - main.tex (reordered includes, restored \ifdefined\shownotes)
+  - sections/09_cosmic_characterization.tex (8 slides, expanded)
+
+New figures (cosmic_figures/):
+  - map2d_hod2018_XY.png
+  - poisson_clean.png
+  - timesync_clean.png
+  - occupancy_2018_vs_2019.png
+  - track_display_candidates.png
+  - track_angles.png
+  (plus existing: trigger_acceptance_XZ.png, heatmap_muon_density_z98.png, etc.)
+
+Backups:
+  - main.tex.backup_20260601_preupdate
+  - sections/*.tex.backup (all sections)
+
+Generated:
+  - complete_no_notes.pdf
+  - complete_with_notes.pdf
+
+QUALITY ASSURANCE
+=================
+
+LaTeX compilation:
+  - Warnings: 5-6 font substitution (benign)
+  - Errors: 0 critical
+  - Pages: 42 (both versions)
+
+Visual inspection (no-notes PDF):
+  - Title page: ULS logo and colors intact
+  - All figures display
+  - Text proportions readable
+  - Slides 1-41: main content
+  - Slide 42: Backup divider
+  - Backup material (fom, fuentes) after divider
+
+Notes version (with-notes PDF):
+  - All speaker notes preserved
+  - Notes for new cosmic slides present
+  - Layout: slides left, notes right (beamer standard)
+
+STATISTICS
+==========
+
+Section changes:
+  - Main sections: 1-7 unchanged (motivation, NA64, geometry, sim, tol, DDA, MAP)
+  - Limitations (07): moved before cosmic (logical flow)
+  - Cosmic (09): 8 slides, all new/reorganized
+  - Conclusions (08): moved after cosmic (synthesizes findings)
+  - Backup divider: explicit visual marker
+  - Backup material: fom_backup + fuentes_backup (preserved)
+
+Figure count: +3 new (map2d_hod2018, track_display_candidates, track_angles)
+             +3 replacements (poisson, timesync, occupancy)
+             = 6 total figure updates
+
+Slide count: 25 (original) + 8 (cosmic) + 1 (divider) + 8 (backup) = 42 total
+
+NEXT STEPS
+==========
+
+1. Review both PDFs (especially new cosmic slides)
+2. Verify speaker notes (complete_with_notes.pdf) for accuracy
+3. Optional: Print to hardcopy if presentation is live
+4. Archive: Keep both PDF versions + main.tex backup for version control
+
+================================================================================

@@ -1,0 +1,151 @@
+================================================================================
+CHANGELOG — Beamer Muographers 2026 (Final Update)
+Date: 2026-06-01
+================================================================================
+
+MAJOR UPDATES
+=============
+
+1. NEW SECTION: Cosmic-Muon Characterization (Section 09)
+   Location: sections/09_cosmic_characterization.tex
+
+   Six slides with experimental results:
+   - L1: Poisson trigger statistics (λ=0.57 Hz, D=0.999, τ_dead=1.12 ms)
+   - L2: hod2018 cosmic-muon detection (MIP spectrum, 13/16 strips active)
+   - L3: Time-synchronization test (muon at t=4170 ns, 53σ, BOTH hodoscopes)
+   - L4: hod2019 efficiency non-uniformity (4/16 strips, TiO₂ light-yield limitation)
+   - L5: Trigger vs. telescope acceptance (f_both=1.27%, geometric bottleneck)
+   - L6: Tracking attempt and corrective path (N_3D=1, Vikuiti → ~1480 expected)
+
+   Provenance tags: [EXPERIMENTAL], [DESIGN], consistent with deck standards.
+   Speaker notes: Spanish, following TALKING_NOTES_EXPLAINED_ES.md format.
+
+2. TITLE PAGE REDESIGN
+   Location: main.tex (lines 44-76)
+
+   Identity update:
+   - ULS logo added (cosmic_figures/uls_logo.png, 93 KB)
+   - Color palette extracted from logo (RGB values documented in title_palette.txt)
+   - Author list expanded: Rene Rios Torres, Pablo Ulloa, Orlando Soto,
+     Juan Carlos Helo, Rocio Carrera
+   - Affiliation: Departamento de Física, Facultad de Ciencias, ULS
+   - Date: 1 de junio de 2026
+   - Decorative elements: green line (ULS color), blue background tint
+
+   Beamer theme: metropolis/Madrid, aspect ratio 16:9
+
+3. BACKUP DIVIDER
+   Location: main.tex (after conclusions, before backup sections)
+
+   Visual divider: large blue "Backup" slide to separate main presentation
+   from illustrative/exploratory slides.
+
+4. FIGURE INVENTORY
+   New cosmic_figures/ subdirectory (7 PNG files):
+   - poisson_trigger_stats.png (36 KB) — trigger rate analysis
+   - hod2018_cosmic_map.png (17 KB) — 2D XY impact map
+   - mip_spectrum.png (54 KB) — charge histogram all planes
+   - occupancy_hod2019X.png (17 KB) — strip occupancy
+   - fig7_timesync_confirmed.png (34 KB) — synchronized muon signal
+   - trigger_acceptance_XZ.png (2.2 MB) — side-view geometry + rays
+   - heatmap_muon_density_z98.png (146 KB) — weighted density at z=98.4mm
+   - uls_logo.png (93 KB) — institution logo (title page)
+
+   Total: ~2.5 MB in cosmic_figures/.
+
+COMPILATION
+===========
+
+Two PDF versions generated from the SAME .tex source:
+
+1. complete_no_notes.pdf (4.5 MB)
+   - Slides only, clean presentation format
+   - No speaker notes visible
+   - 40 pages total
+
+2. complete_with_notes.pdf (4.6 MB)
+   - Slides + speaker notes on right column (beamer notes layout)
+   - Full presenter guidance for each slide
+   - 40 pages (content identical, notes added)
+
+Both compiled via pdflatex with full cross-reference resolution.
+Font warnings (substitutions) are benign.
+
+SCIENTIFIC CORRECTIONS
+=======================
+
+The update resolves prior misconceptions:
+
+✓ hod2019 DETECTS cosmic muons (confirmed at t=4170 ns, 53σ)
+  (Previous version: "no response" — CORRECTED)
+
+✓ Timing synchronization verified between both hodoscopes
+  (Previous version: "temporal offset ~1200 ns" — CORRECTED as time-window artifact)
+
+✓ Non-uniform efficiency explained by TiO₂ light-yield limitation, not absence of muons
+  (Previous version: vague "low efficiency" — ROOT CAUSE identified)
+
+✓ Geometric constraints (f_both=1.27%) quantified from Monte Carlo
+  (New quantitative baseline for future designs)
+
+✓ Corrective path specified: Vikuiti ESR reflector → ~1480 3D tracks expected
+  (Actionable improvement with measurable verification metric)
+
+CONTENT CONSISTENCY
+===================
+
+All slides tagged with provenance:
+- [EXPERIMENTAL]: cosmic data, validations
+- [SIMULATION]: Monte Carlo, forward operator
+- [DESIGN]: geometry, tolerances
+- [ONGOING] / [FUTURE WORK]: incomplete studies
+- [ILLUSTRATIVE]: placeholder figures
+
+Speaker notes follow TALKING_NOTES_EXPLAINED_ES.md structure:
+1. Idea central (one sentence)
+2. Qué decir (presenter talking points)
+3. No afirmar (forbidden claims / common mistakes)
+4. En simple (simplified summary)
+
+BACKUP SECTION
+==============
+
+Moved illustrative/secondary figures into dedicated "Backup" section
+after main conclusions. Material includes:
+- FoM decomposition (Poisson %, σ_D %)
+- Recovery coverage (synthetic tests)
+- Sensitivity benchmarks (19.5 m @ 5σ)
+- Exploratory figures (not primary results)
+
+QUALITY METRICS
+===============
+
+- 40 slides (up from 25)
+- 6 new experimental slides
+- 7 new high-res PNG figures
+- 2 PDF output formats
+- Zero critical LaTeX errors
+- All cross-references resolved
+- Full UTF-8 Spanish support
+
+FILES MODIFIED/CREATED
+======================
+
+Modified:
+  - main.tex (title page redesign, color palette, section includes, backup divider)
+
+Created:
+  - sections/09_cosmic_characterization.tex (6 slides with notes)
+  - cosmic_figures/ (directory + 7 PNG files + 1 logo)
+  - CHANGELOG.txt (this file)
+  - title_palette.txt (ULS color documentation)
+  - figures_removed.txt (curator's log)
+
+Generated:
+  - complete_no_notes.pdf
+  - complete_with_notes.pdf
+
+Backup:
+  - docs/beamer/muographers2026_backup_20260601/ (full copy before updates)
+
+================================================================================

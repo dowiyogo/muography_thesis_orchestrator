@@ -1,0 +1,486 @@
+{
+  "generated_at": "2026-05-31T05:13:29Z",
+  "run_folder": "/home/reriosto/Inversion3D_Muography/DATA/run_01_gauss_10x10x10_vxls",
+  "selected_bundle": "/home/reriosto/Inversion3D_Muography/DATA/run_01_gauss_10x10x10_vxls/fase_2_outputs/fase_2.2_outputs",
+  "selected_bundle_label": "phase2_2",
+  "warnings": [],
+  "metrics": [
+    {
+      "name": "lambda_selected",
+      "value": 1e-15,
+      "unit": "",
+      "status": "available",
+      "source/input": "densidad_reconstruida.npz::lambda_prior",
+      "comment": "Serialized regularization value in the reconstruction output.",
+      "section": "[SIMULATION] Regularization / Bayesian diagnostics"
+    },
+    {
+      "name": "rho_true_shape",
+      "value": [
+        10,
+        10,
+        10
+      ],
+      "unit": "",
+      "status": "available",
+      "source/input": "volumen_voxelizado_con_anomalia.npz::density",
+      "comment": "Synthetic ground truth shape discovered from the serialized voxel volume.",
+      "section": "[SIMULATION] Available reconstruction metrics"
+    },
+    {
+      "name": "rho_reco_shape",
+      "value": [
+        10,
+        10,
+        10
+      ],
+      "unit": "",
+      "status": "available",
+      "source/input": "densidad_reconstruida.npz::rho_hat",
+      "comment": "Shape reconstructed from the serialized density output.",
+      "section": "[SIMULATION] Available reconstruction metrics"
+    },
+    {
+      "name": "rho_reco_min_g_cm3",
+      "value": -0.2012271136419114,
+      "unit": "g/cm^3",
+      "status": "available",
+      "source/input": "densidad_reconstruida.npz::rho_hat",
+      "comment": "Minimum reconstructed density.",
+      "section": "[SIMULATION] Available reconstruction metrics"
+    },
+    {
+      "name": "rho_reco_max_g_cm3",
+      "value": 2.65,
+      "unit": "g/cm^3",
+      "status": "available",
+      "source/input": "densidad_reconstruida.npz::rho_hat",
+      "comment": "Maximum reconstructed density.",
+      "section": "[SIMULATION] Available reconstruction metrics"
+    },
+    {
+      "name": "rho_reco_mean_g_cm3",
+      "value": 0.8411310281340153,
+      "unit": "g/cm^3",
+      "status": "available",
+      "source/input": "densidad_reconstruida.npz::rho_hat",
+      "comment": "Mean reconstructed density.",
+      "section": "[SIMULATION] Available reconstruction metrics"
+    },
+    {
+      "name": "rho_reco_std_g_cm3",
+      "value": 1.2290986785554383,
+      "unit": "g/cm^3",
+      "status": "available",
+      "source/input": "densidad_reconstruida.npz::rho_hat",
+      "comment": "Standard deviation of the reconstructed density.",
+      "section": "[SIMULATION] Available reconstruction metrics"
+    },
+    {
+      "name": "rho_prior_value_g_cm3",
+      "value": null,
+      "unit": "g/cm^3",
+      "status": "missing",
+      "source/input": "datos_para_inversion.npz::rho_prior",
+      "comment": "The serialized prior is a voxel vector, not a scalar prior density.",
+      "section": "[SIMULATION] Regularization / Bayesian diagnostics"
+    },
+    {
+      "name": "mae_g_cm3",
+      "value": 0.10192013307219738,
+      "unit": "g/cm^3",
+      "status": "available",
+      "source/input": "volumen_voxelizado_con_anomalia.npz::density + densidad_reconstruida.npz::rho_hat",
+      "comment": "Mean absolute error between reconstructed and true density on the shared voxel grid.",
+      "section": "[SIMULATION] Available reconstruction metrics"
+    },
+    {
+      "name": "rmse_g_cm3",
+      "value": 0.49688059471714835,
+      "unit": "g/cm^3",
+      "status": "available",
+      "source/input": "volumen_voxelizado_con_anomalia.npz::density + densidad_reconstruida.npz::rho_hat",
+      "comment": "Root-mean-square error between reconstructed and true density on the shared voxel grid.",
+      "section": "[SIMULATION] Available reconstruction metrics"
+    },
+    {
+      "name": "bias_g_cm3",
+      "value": -0.09166897186598459,
+      "unit": "g/cm^3",
+      "status": "available",
+      "source/input": "volumen_voxelizado_con_anomalia.npz::density + densidad_reconstruida.npz::rho_hat",
+      "comment": "Signed mean reconstruction bias.",
+      "section": "[SIMULATION] Available reconstruction metrics"
+    },
+    {
+      "name": "relative_rmse",
+      "value": 0.5326764523125519,
+      "unit": "ratio",
+      "status": "available",
+      "source/input": "volumen_voxelizado_con_anomalia.npz::density + densidad_reconstruida.npz::rho_hat",
+      "comment": "RMSE normalized by the mean absolute true density in g/cm^3.",
+      "section": "[SIMULATION] Available reconstruction metrics"
+    },
+    {
+      "name": "true_contrast_g_cm3",
+      "value": null,
+      "unit": "g/cm^3",
+      "status": "missing",
+      "source/input": "volumen_voxelizado_con_anomalia.npz",
+      "comment": "No explicit anomaly/host masks were serialized; masks are not inferred from zero-density voxels.",
+      "section": "[FUTURE WORK] Missing inputs and non-closed metrics"
+    },
+    {
+      "name": "reco_contrast_g_cm3",
+      "value": null,
+      "unit": "g/cm^3",
+      "status": "missing",
+      "source/input": "volumen_voxelizado_con_anomalia.npz",
+      "comment": "No explicit anomaly/host masks were serialized; masks are not inferred from zero-density voxels.",
+      "section": "[FUTURE WORK] Missing inputs and non-closed metrics"
+    },
+    {
+      "name": "contrast_recovery_fraction",
+      "value": null,
+      "unit": "ratio",
+      "status": "missing",
+      "source/input": "volumen_voxelizado_con_anomalia.npz",
+      "comment": "No explicit anomaly/host masks were serialized; masks are not inferred from zero-density voxels.",
+      "section": "[FUTURE WORK] Missing inputs and non-closed metrics"
+    },
+    {
+      "name": "contrast_bias_g_cm3",
+      "value": null,
+      "unit": "g/cm^3",
+      "status": "missing",
+      "source/input": "volumen_voxelizado_con_anomalia.npz",
+      "comment": "No explicit anomaly/host masks were serialized; masks are not inferred from zero-density voxels.",
+      "section": "[FUTURE WORK] Missing inputs and non-closed metrics"
+    },
+    {
+      "name": "cnr",
+      "value": null,
+      "unit": "ratio",
+      "status": "missing",
+      "source/input": "volumen_voxelizado_con_anomalia.npz",
+      "comment": "No explicit anomaly/host masks were serialized; masks are not inferred from zero-density voxels.",
+      "section": "[FUTURE WORK] Missing inputs and non-closed metrics"
+    },
+    {
+      "name": "anomaly_mean_true",
+      "value": null,
+      "unit": "g/cm^3",
+      "status": "missing",
+      "source/input": "volumen_voxelizado_con_anomalia.npz",
+      "comment": "No explicit anomaly/host masks were serialized; masks are not inferred from zero-density voxels.",
+      "section": "[FUTURE WORK] Missing inputs and non-closed metrics"
+    },
+    {
+      "name": "anomaly_mean_reco",
+      "value": null,
+      "unit": "g/cm^3",
+      "status": "missing",
+      "source/input": "volumen_voxelizado_con_anomalia.npz",
+      "comment": "No explicit anomaly/host masks were serialized; masks are not inferred from zero-density voxels.",
+      "section": "[FUTURE WORK] Missing inputs and non-closed metrics"
+    },
+    {
+      "name": "host_mean_true",
+      "value": null,
+      "unit": "g/cm^3",
+      "status": "missing",
+      "source/input": "volumen_voxelizado_con_anomalia.npz",
+      "comment": "No explicit anomaly/host masks were serialized; masks are not inferred from zero-density voxels.",
+      "section": "[FUTURE WORK] Missing inputs and non-closed metrics"
+    },
+    {
+      "name": "host_mean_reco",
+      "value": null,
+      "unit": "g/cm^3",
+      "status": "missing",
+      "source/input": "volumen_voxelizado_con_anomalia.npz",
+      "comment": "No explicit anomaly/host masks were serialized; masks are not inferred from zero-density voxels.",
+      "section": "[FUTURE WORK] Missing inputs and non-closed metrics"
+    },
+    {
+      "name": "n_tracks",
+      "value": 529,
+      "unit": "tracks",
+      "status": "available",
+      "source/input": "matriz_F.npz::matriz_F",
+      "comment": "Number of measurement rows in the forward matrix.",
+      "section": "[SIMULATION] Forward consistency"
+    },
+    {
+      "name": "n_voxels",
+      "value": 1000,
+      "unit": "voxels",
+      "status": "available",
+      "source/input": "matriz_F.npz::matriz_F",
+      "comment": "Number of reconstruction voxels in the forward matrix.",
+      "section": "[SIMULATION] Forward consistency"
+    },
+    {
+      "name": "nnz",
+      "value": 5819,
+      "unit": "nonzero_entries",
+      "status": "available",
+      "source/input": "matriz_F.npz::matriz_F",
+      "comment": "Non-zero entries in the dense forward matrix.",
+      "section": "[SIMULATION] Forward consistency"
+    },
+    {
+      "name": "sparsity",
+      "value": 0.989,
+      "unit": "ratio",
+      "status": "available",
+      "source/input": "matriz_F.npz::matriz_F",
+      "comment": "1 - nnz / (n_tracks * n_voxels).",
+      "section": "[SIMULATION] Forward consistency"
+    },
+    {
+      "name": "covered_voxels",
+      "value": 76,
+      "unit": "voxels",
+      "status": "available",
+      "source/input": "matriz_F.npz::matriz_F",
+      "comment": "Voxels crossed by at least one ray.",
+      "section": "[SIMULATION] Forward consistency"
+    },
+    {
+      "name": "voxel_coverage_fraction",
+      "value": 0.076,
+      "unit": "ratio",
+      "status": "available",
+      "source/input": "matriz_F.npz::matriz_F",
+      "comment": "covered_voxels / n_voxels.",
+      "section": "[SIMULATION] Forward consistency"
+    },
+    {
+      "name": "track_coverage_fraction",
+      "value": 1.0,
+      "unit": "ratio",
+      "status": "available",
+      "source/input": "matriz_F.npz::matriz_F",
+      "comment": "Tracks with at least one non-zero voxel intersection / total tracks.",
+      "section": "[SIMULATION] Forward consistency"
+    },
+    {
+      "name": "voxel_hits_per_voxel_stats",
+      "value": {
+        "min": 0.0,
+        "max": 276.0,
+        "mean": 5.819,
+        "median": 0.0,
+        "p95": 21.0,
+        "unit": "tracks_per_voxel"
+      },
+      "unit": "tracks_per_voxel",
+      "status": "available",
+      "source/input": "matriz_F.npz::matriz_F",
+      "comment": "Distribution of the number of rays per voxel.",
+      "section": "[SIMULATION] Forward consistency"
+    },
+    {
+      "name": "voxels_crossed_per_track_stats",
+      "value": {
+        "min": 10.0,
+        "max": 13.0,
+        "mean": 11.0,
+        "median": 11.0,
+        "p95": 12.0,
+        "unit": "voxels_per_track"
+      },
+      "unit": "voxels_per_track",
+      "status": "available",
+      "source/input": "matriz_F.npz::matriz_F",
+      "comment": "Distribution of the number of voxels crossed by each track.",
+      "section": "[SIMULATION] Forward consistency"
+    },
+    {
+      "name": "forward_residual_norm",
+      "value": 0.00019607448396342605,
+      "unit": "kg/m^2",
+      "status": "available",
+      "source/input": "matriz_F.npz::matriz_F + reconstruction + gamma_obs",
+      "comment": "Unweighted L2 norm of F rho_reco - gamma_obs.",
+      "section": "[SIMULATION] Forward consistency"
+    },
+    {
+      "name": "gamma_mae_g_cm2",
+      "value": 1.6259612842753006e-07,
+      "unit": "g/cm^2",
+      "status": "available",
+      "source/input": "matriz_F.npz::matriz_F + gamma bundle",
+      "comment": "Mean absolute forward-model residual after converting kg/m^2 to g/cm^2.",
+      "section": "[SIMULATION] Forward consistency"
+    },
+    {
+      "name": "gamma_rmse_g_cm2",
+      "value": 8.524977563627222e-07,
+      "unit": "g/cm^2",
+      "status": "available",
+      "source/input": "matriz_F.npz::matriz_F + gamma bundle",
+      "comment": "Root-mean-square forward-model residual after converting kg/m^2 to g/cm^2.",
+      "section": "[SIMULATION] Forward consistency"
+    },
+    {
+      "name": "reduced_chi2_gamma",
+      "value": 2.3919207446318326e-19,
+      "unit": "ratio",
+      "status": "available",
+      "source/input": "datos_para_inversion.npz::W_gamma",
+      "comment": "Computed from the diagonal sigma implied by W_gamma.",
+      "section": "[SIMULATION] Forward consistency"
+    },
+    {
+      "name": "data_misfit_norm",
+      "value": 0.00019607448396342605,
+      "unit": "kg/m^2",
+      "status": "available",
+      "source/input": "matriz_F.npz::matriz_F + gamma bundle",
+      "comment": "Unweighted L2 data misfit in gamma units.",
+      "section": "[SIMULATION] Regularization / Bayesian diagnostics"
+    },
+    {
+      "name": "regularization_norm",
+      "value": 17.604369136834233,
+      "unit": "g/cm^3",
+      "status": "available",
+      "source/input": "densidad_reconstruida.npz::rho_hat + prior",
+      "comment": "L2 norm of rho_reco - rho_prior in density units converted to g/cm^3.",
+      "section": "[SIMULATION] Regularization / Bayesian diagnostics"
+    },
+    {
+      "name": "prior_norm",
+      "value": 50.28021479667723,
+      "unit": "g/cm^3",
+      "status": "available",
+      "source/input": "datos_para_inversion.npz::rho_prior",
+      "comment": "L2 norm of the serialized prior density vector converted to g/cm^3.",
+      "section": "[SIMULATION] Regularization / Bayesian diagnostics"
+    },
+    {
+      "name": "lambda_selection_method",
+      "value": null,
+      "unit": "",
+      "status": "future_work",
+      "source/input": "densidad_reconstruida.npz",
+      "comment": "The reconstruction output does not serialize the lambda selection method.",
+      "section": "[FUTURE WORK] Missing inputs and non-closed metrics"
+    },
+    {
+      "name": "posterior_uncertainty_status",
+      "value": null,
+      "unit": "",
+      "status": "future_work",
+      "source/input": "densidad_reconstruida.npz",
+      "comment": "No posterior covariance consistent with the reconstruction grid was serialized.",
+      "section": "[FUTURE WORK] Missing inputs and non-closed metrics"
+    },
+    {
+      "name": "l_curve_points",
+      "value": null,
+      "unit": "points",
+      "status": "future_work",
+      "source/input": "missing",
+      "comment": "No lambda sweep or L-curve file was found in the selected bundle.",
+      "section": "[FUTURE WORK] Missing inputs and non-closed metrics"
+    }
+  ],
+  "figures": [
+    {
+      "name": "rho_true_vs_reco_scatter",
+      "status": "generated",
+      "paths": [
+        "/home/reriosto/Inversion3D_Muography/DATA/results/fuentes_diagnostics/figures/rho_true_vs_reco_scatter.png",
+        "/home/reriosto/Inversion3D_Muography/DATA/results/fuentes_diagnostics/figures/rho_true_vs_reco_scatter.pdf"
+      ],
+      "source/input": [
+        "/home/reriosto/Inversion3D_Muography/DATA/run_01_gauss_10x10x10_vxls/fase_1_outputs/volumen_voxelizado_con_anomalia.npz",
+        "/home/reriosto/Inversion3D_Muography/DATA/run_01_gauss_10x10x10_vxls/fase_2_outputs/fase_2.2_outputs/densidad_reconstruida.npz"
+      ]
+    },
+    {
+      "name": "rho_true_reco_maps",
+      "status": "generated",
+      "paths": [
+        "/home/reriosto/Inversion3D_Muography/DATA/results/fuentes_diagnostics/figures/rho_true_reco_maps.png",
+        "/home/reriosto/Inversion3D_Muography/DATA/results/fuentes_diagnostics/figures/rho_true_reco_maps.pdf"
+      ],
+      "source/input": [
+        "/home/reriosto/Inversion3D_Muography/DATA/run_01_gauss_10x10x10_vxls/fase_1_outputs/volumen_voxelizado_con_anomalia.npz",
+        "/home/reriosto/Inversion3D_Muography/DATA/run_01_gauss_10x10x10_vxls/fase_2_outputs/fase_2.2_outputs/densidad_reconstruida.npz"
+      ]
+    },
+    {
+      "name": "rho_residual_map",
+      "status": "generated",
+      "paths": [
+        "/home/reriosto/Inversion3D_Muography/DATA/results/fuentes_diagnostics/figures/rho_residual_map.png",
+        "/home/reriosto/Inversion3D_Muography/DATA/results/fuentes_diagnostics/figures/rho_residual_map.pdf"
+      ],
+      "source/input": [
+        "/home/reriosto/Inversion3D_Muography/DATA/run_01_gauss_10x10x10_vxls/fase_1_outputs/volumen_voxelizado_con_anomalia.npz",
+        "/home/reriosto/Inversion3D_Muography/DATA/run_01_gauss_10x10x10_vxls/fase_2_outputs/fase_2.2_outputs/densidad_reconstruida.npz"
+      ]
+    },
+    {
+      "name": "voxel_coverage_histogram",
+      "status": "generated",
+      "paths": [
+        "/home/reriosto/Inversion3D_Muography/DATA/results/fuentes_diagnostics/figures/voxel_coverage_histogram.png",
+        "/home/reriosto/Inversion3D_Muography/DATA/results/fuentes_diagnostics/figures/voxel_coverage_histogram.pdf"
+      ],
+      "source/input": [
+        "/home/reriosto/Inversion3D_Muography/DATA/run_01_gauss_10x10x10_vxls/fase_2_outputs/fase_2.2_outputs/matriz_F.npz"
+      ]
+    },
+    {
+      "name": "voxel_coverage_map",
+      "status": "generated",
+      "paths": [
+        "/home/reriosto/Inversion3D_Muography/DATA/results/fuentes_diagnostics/figures/voxel_coverage_map.png",
+        "/home/reriosto/Inversion3D_Muography/DATA/results/fuentes_diagnostics/figures/voxel_coverage_map.pdf"
+      ],
+      "source/input": [
+        "/home/reriosto/Inversion3D_Muography/DATA/run_01_gauss_10x10x10_vxls/fase_2_outputs/fase_2.2_outputs/matriz_F.npz",
+        "/home/reriosto/Inversion3D_Muography/DATA/run_01_gauss_10x10x10_vxls/fase_2_outputs/fase_2.2_outputs/densidad_reconstruida.npz"
+      ]
+    },
+    {
+      "name": "gamma_residuals",
+      "status": "generated",
+      "paths": [
+        "/home/reriosto/Inversion3D_Muography/DATA/results/fuentes_diagnostics/figures/gamma_residuals.png",
+        "/home/reriosto/Inversion3D_Muography/DATA/results/fuentes_diagnostics/figures/gamma_residuals.pdf"
+      ],
+      "source/input": [
+        "/home/reriosto/Inversion3D_Muography/DATA/run_01_gauss_10x10x10_vxls/fase_2_outputs/fase_2.2_outputs/matriz_F.npz",
+        "/home/reriosto/Inversion3D_Muography/DATA/run_01_gauss_10x10x10_vxls/fase_2_outputs/fase_2.2_outputs/densidad_reconstruida.npz",
+        "/home/reriosto/Inversion3D_Muography/DATA/run_01_gauss_10x10x10_vxls/fase_2_outputs/fase_2.2_outputs/gamma_medido_y_esperado.npz"
+      ]
+    },
+    {
+      "name": "contrast_recovery_summary",
+      "status": "future_work",
+      "paths": [],
+      "source/input": [],
+      "comment": "Required inputs were missing or not sufficiently explicit."
+    },
+    {
+      "name": "l_curve",
+      "status": "future_work",
+      "paths": [],
+      "source/input": [],
+      "comment": "Required inputs were missing or not sufficiently explicit."
+    },
+    {
+      "name": "posterior_sigma_map",
+      "status": "future_work",
+      "paths": [],
+      "source/input": [],
+      "comment": "Required inputs were missing or not sufficiently explicit."
+    }
+  ]
+}

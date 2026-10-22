@@ -1,0 +1,125 @@
+\section{Tolerances}
+
+\begin{frame}{First-order tolerance formalism \tagsim}
+\textbf{Simulation model:} small mechanical perturbations become variance in $\Omega$ [sr].
+
+\large
+\[
+  \sigma_\Omega^2 =
+  \sum_i \left(\frac{\partial \Omega}{\partial \xi_i}\sigma_{\xi_i}\right)^2
+\]
+
+\vspace{-0.1cm}
+\normalsize
+\begin{itemize}
+  \item Gaussian linearization around nominal geometry.
+  \item Independent tolerances from separate assembly steps.
+  \item $\partial\Omega/\partial\xi_i$ validated against finite differences (Phase B).
+\end{itemize}
+\textbf{Consequence:} these derivative columns quantify where geometry enters later forward-model studies.
+
+\footnotesize \tagsim\ characterization Phase B; inputs from \texttt{configs/thesis\_scenario.yaml}.
+\note{%
+\textbf{Idea central.}
+Las perturbaciones mec\'{a}nicas del detector (separaci\'{o}n $D$, inclinaci\'{o}n
+$\alpha$, posici\'{o}n lateral $dx$, $dy$) se traducen en varianza en $\Omega$.
+La suma cuadr\'{a}tica de las derivadas parciales por las tolerancias da la
+varianza total de primer orden bajo la suposici\'{o}n de linealidad local.
+\par\medskip
+\textbf{Qu\'{e} decir.}
+``Si el detector se ensambla con un error en la separaci\'{o}n $D$, eso cambia
+$\Omega$ en una cantidad que calculamos como $(\partial\Omega/\partial D)\cdot\sigma_D$.
+Si adem\'{a}s hay una inclinaci\'{o}n, a\~{n}ade otro error.
+La f\'{o}rmula suma todos esos efectos en cuadratura, asumiendo que son independientes.''
+\par\medskip
+\textbf{No afirmar.}
+No decir que las tolerancias son independientes en el detector real.
+No decir que el presupuesto de tolerancias est\'{a} validado experimentalmente.
+\par\medskip
+\textbf{Si preguntan por correlaciones:}
+``Si las tolerancias est\'{a}n correlacionadas, la suma cuadr\'{a}tica se convierte
+en $J\Sigma J^T$ donde $\Sigma$ es la matriz de covarianza entre errores.
+El orquestador lo permite; el escenario de tesis usa entradas independientes.''
+\par\medskip
+\textbf{En simple.}
+``Cada imperfeci\'{o}n mec\'{a}nica cambia un poco la geometr\'{i}a.
+Las sumamos en cuadratura para saber cu\'{a}nto cambia el resultado total.''
+}
+\end{frame}
+
+\begin{frame}{Derivative maps: $\partial\Omega/\partial\xi_i$ [sr/unit] \tagsim}
+\textbf{Claim:} each tolerance leaves a recognizable spatial fingerprint.
+
+\vspace{0.15cm}
+\centering
+\includegraphics[width=\linewidth]{derivative_maps_composite.png}
+
+\vspace{0.12cm}
+\footnotesize \tagsim\ Phase B. $D$ nearly uniform [sr/mm]; $\alpha_x$ stripes by $y$ lever arm [sr/mrad]; $x$ nearly cancels by translation symmetry [sr/mm].
+\note{%
+\textbf{Idea central.}
+Cada par\'{a}metro de tolerancia deja una huella espacial diferente en el mapa de $\Omega$.
+La separaci\'{o}n $D$ afecta uniformemente a todos los pares.
+La inclinaci\'{o}n $\alpha_x$ produce franjas verticales porque el brazo de palanca
+var\'{i}a con $y$.
+El desplazamiento lateral casi se cancela por simetr\'{i}a en pares centrados.
+\par\medskip
+\textbf{Qu\'{e} decir.}
+``Estos mapas de derivada dicen cu\'{a}les pares de p\'{i}xeles son m\'{a}s sensibles
+a cada tipo de error mec\'{a}nico. $\partial\Omega/\partial D$ es plano porque la
+separaci\'{o}n afecta a todos los pares por igual. $\partial\Omega/\partial\alpha_x$
+es rayado porque una rotaci\'{o}n en $x$ crea un brazo de palanca en $y$.''
+\par\medskip
+\textbf{No afirmar.}
+No decir que los mapas de derivada se midieron en el detector f\'{i}sico.
+\par\medskip
+\textbf{Si preguntan para qu\'{e} sirven los mapas:}
+``Determinan qu\'{e} modos sistem\'{a}ticos de error geom\'{e}trico afectan
+m\'{a}s a la reconstrucci\'{o}n, y por qu\'{e} pares de p\'{i}xeles entran en $F$.''
+\par\medskip
+\textbf{En simple.}
+``Cada error mec\'{a}nico tiene su propia firma espacial.
+$D$ afecta a todos; la inclinaci\'{o}n afecta m\'{a}s a los bordes.''
+}
+\end{frame}
+
+\begin{frame}{Tilt kernel bias check \tagsim}
+\begin{columns}[T]
+\begin{column}{0.38\textwidth}
+\textbf{Claim:} finite-tilt bias is safely subdominant.
+\begin{itemize}
+  \item Bias is zero at $\alpha=0$.
+  \item Symmetry gives $\alpha^2$ scaling.
+  \item At $\pm20$ mrad: 0.63\%.
+  \item At 5 mrad: $\sim0.04\%$ by scaling.
+\end{itemize}
+\textbf{Consequence:} general kernel is safe; first-order linearization holds for these tolerances.
+
+\footnotesize \tagsim\ Source: \texttt{REPORT\_phaseB.md}.
+\end{column}
+\begin{column}{0.60\textwidth}
+\centering
+\includegraphics[height=0.66\textheight,keepaspectratio]{tilt_kernel_validation.png}
+\end{column}
+\end{columns}
+\note{%
+\textbf{Idea central.}
+Para inclinaciones peque\~{n}as como las tolerancias del dise\~{n}o (5 mrad),
+el sesgo del kernel general es $\sim$0.04\%.
+Esto confirma que la aproximaci\'{o}n de primer orden es v\'{a}lida
+en el rango de tolerancias del dise\~{n}o.
+\par\medskip
+\textbf{Qu\'{e} decir.}
+``A 20 mrad (cuatro veces la tolerancia nominal) el sesgo es 0.63\%.
+A 5 mrad es $\sim$0.04\% por escalado cuadr\'{a}tico.
+El kernel general es suficientemente preciso para este an\'{a}lisis.
+Mostramos 20 mrad como test de estr\'{e}s para confirmar el comportamiento.''
+\par\medskip
+\textbf{No afirmar.}
+No decir que el test de sesgo valida el kernel en campo.
+\par\medskip
+\textbf{En simple.}
+``Para las inclinaciones que esperamos en el ensamblaje real,
+el error del m\'{e}todo es completamente despreciable.''
+}
+\end{frame}
