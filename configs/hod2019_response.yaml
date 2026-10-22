@@ -1,0 +1,88 @@
+hod2019_response:
+  seed: 20260531
+  n_events: 50000
+  scan_n_events: 12000
+
+  # No Hod2019 Geant4 optical simulation is present in this repository.
+  # This Moyal proxy approximates a Landau-like deposited-energy spectrum.
+  source_proxy:
+    mode: energy_deposit_proxy
+    energy_deposit_mpv_MeV: 1.0
+    energy_deposit_scale_MeV: 0.20
+    scintillation_photons_per_MeV: 10000.0
+
+  optical_collection:
+    # Effective nuisance parameter: transport x coupling x MPPC PDE.
+    epsilon_effective: 0.020
+
+  mppc:
+    number_per_channel: 1
+    optical_crosstalk_probability: 0.0
+    afterpulse_probability: 0.0
+    dark_count_rate_Hz: 0.0
+
+  electronics:
+    integration_window_samples: 12
+    sample_dt_ns: 15.38
+    gain_Q_ADCns_per_pe:
+      v7: 75.0
+      v8: 15.0
+    pedestal_sigma_Q_ADCns:
+      v7: 1606.0
+      v8: 83.0
+    natural_threshold_Q_ADCns:
+      v7: 12513.0
+      v8: 2346.0
+
+  trigger_level:
+    # Keep at one for the first response-only comparison. The analysis infers,
+    # but does not impose, the effective active fraction needed to explain data.
+    active_fraction: 1.0
+
+  experimental_constraints:
+    hod2018X:
+      v7:
+        pedestal_sigma_Q_ADCns: {value: 1712.0, source: summary_charge.txt}
+        MPV_Q_ADCns: {value: 20820.0, source: summary_charge.txt}
+        SNR_Q: {value: 12.2, source: summary_charge.txt}
+        SNR_ph_previous: {value: 19.7, source: summary_independent.txt}
+        natural_threshold_Q_ADCns: {value: 12378.0, source: summary_charge.txt}
+        efficiency_Q_natural_threshold: {value: 0.123, source: summary_charge.txt}
+      v8:
+        pedestal_sigma_Q_ADCns: {value: 87.0, source: summary_charge.txt}
+        MPV_Q_ADCns: {value: 3764.0, source: summary_charge.txt}
+        SNR_Q: {value: 43.2, source: summary_charge.txt}
+        SNR_ph_previous: {value: null, source: summary_independent.txt}
+        natural_threshold_Q_ADCns: {value: 1741.0, source: summary_charge.txt}
+        efficiency_Q_natural_threshold: {value: 0.025, source: summary_charge.txt}
+    hod2019X:
+      v7:
+        pedestal_sigma_Q_ADCns: {value: 1606.0, source: summary_charge.txt}
+        MPV_Q_ADCns: {value: 20926.0, source: summary_charge.txt}
+        SNR_Q: {value: 13.0, source: summary_charge.txt}
+        SNR_ph_previous: {value: 14.0, source: summary_independent.txt}
+        natural_threshold_Q_ADCns: {value: 12513.0, source: summary_charge.txt}
+        efficiency_Q_natural_threshold: {value: 0.149, source: summary_charge.txt}
+      v8:
+        pedestal_sigma_Q_ADCns: {value: 83.0, source: summary_charge.txt}
+        MPV_Q_ADCns: {value: 4131.0, source: summary_charge.txt}
+        SNR_Q: {value: 49.7, source: summary_charge.txt}
+        SNR_ph_previous: {value: 14.0, source: summary_independent.txt}
+        natural_threshold_Q_ADCns: {value: 2346.0, source: summary_charge.txt}
+        efficiency_Q_natural_threshold: {value: 0.021, source: summary_charge.txt}
+
+  scan:
+    epsilon_effective: [0.015, 0.020, 0.025, 0.030, 0.035]
+    gain_Q_ADCns_per_pe:
+      v7: [67.2, 75.6, 84.0, 92.4, 100.8]
+      v8: [13.2, 14.85, 16.5, 18.15, 19.8]
+    pedestal_sigma_Q_ADCns:
+      v7: [1445.4, 1606.0, 1766.6]
+      v8: [74.7, 83.0, 91.3]
+    threshold_Q_ADCns:
+      v7: [11261.7, 12513.0, 13764.3]
+      v8: [2111.4, 2346.0, 2580.6]
+    compatibility_relative_tolerance:
+      MPV_Q: 0.20
+      SNR_Q: 0.20
+      efficiency_Q: 0.30

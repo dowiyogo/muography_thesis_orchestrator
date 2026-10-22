@@ -8,7 +8,9 @@ version = "0.1.0"
 description = "NPZ-contract orchestrator for characterization and FUENTES muography pipelines."
 requires-python = ">=3.9"
 dependencies = [
+  "matplotlib",
   "numpy",
+  "openpyxl",
   "scipy",
   "pyyaml",
 ]

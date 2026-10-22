@@ -39,3 +39,19 @@ data/intermediate/
 
 # Machine-specific config (committed as .template instead)
 configs/paths.yaml
+
+# Phase 0 consolidation additions
+docs/beamer/**/*.pdf
+docs/beamer/*.pdf
+*.aux
+*.nav
+*.out
+*.snm
+*.toc
+*.log
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+__pycache__/
+.pytest_cache/
+*:Zone.Identifier

@@ -22,6 +22,8 @@ from orchestrator.contracts import (
     SystemMatrixArtifact,
     ToleranceBudgetArtifact,
 )
+from orchestrator.fom import render_fom_markdown
+from orchestrator.fuentes import render_fuentes_markdown
 from orchestrator.validators import validate
 
 LOGGER = logging.getLogger(__name__)
@@ -148,6 +150,7 @@ def main() -> None:
     parser.add_argument("--reconstruction", type=Path, required=True)
     parser.add_argument("--errors", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--fom-dir", type=Path)
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     for path, schema in ((args.acceptance, "AcceptanceArtifact"), (args.tolerance, "ToleranceBudgetArtifact"), (args.F, "SystemMatrixArtifact"), (args.observables, "ObservablesArtifact"), (args.reconstruction, "ReconstructionArtifact"), (args.errors, "ErrorPropagationArtifact")):
@@ -223,6 +226,12 @@ def main() -> None:
         "",
     ]
     lines.append(f"![FUENTES true vs reconstructed density]({_rel(fig, out)})" if fig.exists() else "_FUENTES figure not found for this run._")
+    fuentes_markdown = render_fuentes_markdown(out.parent / "fuentes_diagnostics", out)
+    if fuentes_markdown:
+        lines.extend(["", fuentes_markdown.rstrip()])
+    fom_markdown = render_fom_markdown(args.fom_dir or out.parent / "figures_of_merit", out)
+    if fom_markdown:
+        lines.extend(["", fom_markdown.rstrip()])
     lines.extend(["", "## Maintenance Surface", "", "- characterization `DetectorGeometry`, `forward.trajectories.fast_pair_kinematics`, `solid_angle.omega_analytical`, `tolerances.error_budget.jacobian_matrix`, `forward.voxel_grid.VoxelGrid`, and `forward.system_matrix.build_F` signatures remain compatible.", "- FUENTES `scripts/muographers2026_run_smoke_test.py` keeps its CLI options and output filenames.", "- FUENTES smoke densities remain kg/m^3 so the adapter converts to g/cm^3.", "- FUENTES output metadata JSON files keep `lambda_prior` and `fuentes_output_dir` semantics."])
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")
     LOGGER.info("Wrote %s", out)

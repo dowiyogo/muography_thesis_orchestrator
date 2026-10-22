@@ -3,6 +3,7 @@ CONFIG ?= configs/thesis_scenario.yaml
 PATHS ?= configs/paths.yaml
 INTERMEDIATE := data/intermediate
 RESULTS := data/results
+FUENTES_DIR := $(RESULTS)/fuentes_diagnostics
 
 ACC := $(INTERMEDIATE)/s01_acceptance.npz
 TOL := $(INTERMEDIATE)/s02_tolerance_budget.npz
@@ -11,10 +12,24 @@ OBS := $(INTERMEDIATE)/s03_observables.npz
 RECO := $(INTERMEDIATE)/s04_reconstruction.npz
 ERR := $(INTERMEDIATE)/s05_error_to_density.npz
 REPORT := $(RESULTS)/REPORT.md
+FOM_DIR := $(RESULTS)/figures_of_merit
+BEAMER_DIR := docs/beamer/muographers2026
 
-.PHONY: thesis s01 s02 s03 s04 s05 s06 clean lint test
+.PHONY: thesis fom fuentes hod2019-response hod2019-efficiency-audit s01 s02 s03 s04 s05 s06 clean lint test
 
-thesis: $(REPORT)
+thesis: fom fuentes $(REPORT)
+
+fom:
+	$(PYTHON) -m orchestrator.stages.s00_import_fom --paths $(PATHS) --output-dir $(FOM_DIR) --beamer-dir $(BEAMER_DIR)
+
+fuentes:
+	$(PYTHON) -m orchestrator.stages.s00_import_fuentes --paths $(PATHS) --output-dir $(FUENTES_DIR) --beamer-dir $(BEAMER_DIR)
+
+hod2019-response:
+	bash scripts/run_hod2019_response_calibration.sh
+
+hod2019-efficiency-audit:
+	bash scripts/run_hod2019_efficiency_audit.sh
 
 s01: $(ACC)
 s02: $(TOL)
@@ -38,8 +53,8 @@ $(RECO): $(OBS) $(F) $(CONFIG)
 $(ERR): $(TOL) $(RECO)
 	$(PYTHON) -m orchestrator.stages.s05_error_to_density --tolerance $(TOL) --reconstruction $(RECO) --output $@
 
-$(REPORT): $(ACC) $(TOL) $(F) $(OBS) $(RECO) $(ERR)
-	$(PYTHON) -m orchestrator.stages.s06_final_report --acceptance $(ACC) --tolerance $(TOL) --F $(F) --observables $(OBS) --reconstruction $(RECO) --errors $(ERR) --output $@
+$(REPORT): fom fuentes $(ACC) $(TOL) $(F) $(OBS) $(RECO) $(ERR)
+	$(PYTHON) -m orchestrator.stages.s06_final_report --acceptance $(ACC) --tolerance $(TOL) --F $(F) --observables $(OBS) --reconstruction $(RECO) --errors $(ERR) --fom-dir $(FOM_DIR) --output $@
 
 lint:
 	ruff check orchestrator/
@@ -49,3 +64,4 @@ test:
 
 clean:
 	rm -f $(INTERMEDIATE)/*.npz $(RESULTS)/REPORT.md
+	rm -rf $(FUENTES_DIR) docs/beamer/muographers2026/sections/fuentes_backup_generated.tex docs/beamer/muographers2026/figures/fuentes
